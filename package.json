@@ -61,7 +61,7 @@
         }
       ],
       "files": [
-        "!node_modules/koffi/{src,vendor,doc}/**"
+        "!node_modules/koffi/{vendor,doc}/**"
       ]
     },
     "nsis": {
