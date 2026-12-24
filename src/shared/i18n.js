@@ -296,6 +296,49 @@
     "“{0}” updated": "Đã cập nhật “{0}”",
     "“{0}” imported": "Đã nhập “{0}”",
   };
+  // Presets of the wallpaper collection, by video file: their name in English and Vietnamese.
+  const COLLECTION = {
+    "9046_4K.mp4": ["Video 9046", "Video 9046"],
+    "4921_4K.mp4": ["Video 4921", "Video 4921"],
+    "lone-ronin.mp4": ["Lone ronin", "Ronin cô độc"],
+    "samurai-spirit-under-the-moon.mp4": ["Samurai under the moon", "Samurai dưới trăng"],
+    "wandering-samurai.mp4": ["Wanderer", "Lãng khách"],
+    "full-moon-samurai.mp4": ["Full moon", "Trăng tròn"],
+    "silent-swordswoman.mp4": ["Swordswoman", "Nữ kiếm sĩ"],
+    "miyamoto-musashi.mp4": ["Miyamoto Musashi", "Miyamoto Musashi"],
+    "monochrome-gothic-beauty.mp4": ["Monochrome gothic", "Gothic đơn sắc"],
+    "crimson-moon-samurai.mp4": ["Blood moon", "Trăng máu"],
+    "oni-mask-warrior.mp4": ["Oni mask", "Mặt nạ Oni"],
+    "dark-angel-rising.mp4": ["Dark angel", "Thiên thần tối"],
+    "astronaut-near-planet.mp4": ["Astronaut", "Phi hành gia"],
+    "lake-and-mountain-in-snow.mp4": ["Snowy lake", "Hồ tuyết"],
+    "misty-mountain-lake.mp4": ["Misty lake", "Hồ sương"],
+    "full-moon.mp4": ["Girl and the moon", "Cô gái và trăng"],
+    "japanese-garden-rain.mp4": ["Rainy Japanese garden", "Vườn Nhật mưa"],
+    "tokyo-rain-reflections.mp4": ["Tokyo after rain", "Tokyo sau mưa"],
+    "sakura-miko.mp4": ["Sakura Miko", "Sakura Miko"],
+    "arlecchino-night-train.mp4": ["Night train", "Chuyến tàu đêm"],
+    "japanese-train.mp4": ["Pink train", "Tàu hồng"],
+    "torii-gate-ghostwire-tokyo.mp4": ["Torii gate", "Cổng Torii"],
+    "blue-forest-waterfalls.mp4": ["Night waterfall", "Thác đêm"],
+    "black-hole2.mp4": ["Black hole", "Hố đen"],
+    "anime-girl-rain.mp4": ["Rainy street", "Phố mưa"],
+    "fall-forest.mp4": ["Autumn forest", "Rừng thu"],
+    "japanese-village.mp4": ["Japanese village", "Làng Nhật"],
+    "sunset-cat.mp4": ["Sunset cat", "Mèo hoàng hôn"],
+    "glowing-christmas-tree.mp4": ["Christmas night", "Đêm Giáng sinh"],
+    "tranquil-japan-lake-view.mp4": ["Still lake", "Hồ tĩnh lặng"],
+    "hydrangeas-rain.mp4": ["Hydrangea station", "Ga mưa cẩm tú cầu"],
+    "witch-on-the-holy-night.mp4": ["Red umbrella", "Ô đỏ"],
+    "moonlit-solitude.mp4": ["Moongazing cat", "Mèo ngắm trăng"],
+    "waiting-with-stars.mp4": ["Waiting stop", "Trạm chờ"],
+    "cloud-towers-above-tokyo.mp4": ["Tokyo clouds", "Mây Tokyo"],
+    "urban-calm-cat.mp4": ["Purple night", "Đêm tím"],
+    "autumn-stillness-in-japan.mp4": ["Kyoto autumn", "Thu Kyoto"],
+    "whispering-lights-forest.mp4": ["Firefly forest", "Rừng đom đóm"],
+    "columbina-moonlit-requiem.mp4": ["Moon song", "Nguyệt ca"],
+    "moon-cat.mp4": ["Moon cat", "Mèo trăng"],
+  };
   const DICTIONARIES = { en: {}, vi };
   let current = "en";
   const has = (map, key) => Object.prototype.hasOwnProperty.call(map, key);
@@ -307,5 +350,17 @@
   }
   const tr = (text, ...values) => (has(DICTIONARIES[current], text) ? DICTIONARIES[current][text] : text)
     .replace(/\{(\d)\}/g, (all, i) => (i < values.length ? values[i] : all));
-  return { tr, setLanguage, language: () => current, DICTIONARIES };
+  // The English original of a text that was saved in another language.
+  const original = (text) => {
+    for (const map of Object.values(DICTIONARIES)) for (const key in map) if (map[key] === text) return key;
+    return text;
+  };
+  // The name of a collection preset in the current language, or null for a preset the user made or renamed.
+  function collectionName(preset) {
+    const { type, props } = preset.wallpaper, src = type === "video" && props.video && props.video.src;
+    const file = String(src || "").split(/[\\/]/).pop();
+    if (!has(COLLECTION, file) || !COLLECTION[file].includes(preset.name)) return null;
+    return COLLECTION[file][current === "vi" ? 1 : 0];
+  }
+  return { tr, original, collectionName, COLLECTION, setLanguage, language: () => current, DICTIONARIES };
 });

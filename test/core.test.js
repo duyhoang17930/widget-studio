@@ -159,3 +159,23 @@ test("every label in the schema has a Vietnamese translation", () => {
   assert.equal(tr("toString"), "toString");
   setLanguage("en");
 });
+
+test("collection presets follow the language whichever language they were saved in", () => {
+  const I18n = require("../src/shared/i18n");
+  const pack = require("../presets/wallpapers.json");
+  const { DICTIONARIES: { vi } } = I18n;
+  try {
+    for (const p of pack) {
+      const [en, viName] = I18n.COLLECTION[path.basename(p.wallpaper.props.video.src)];
+      for (const name of [en, viName]) {
+        I18n.setLanguage("en");
+        assert.equal(I18n.collectionName({ ...p, name }), en);
+        I18n.setLanguage("vi");
+        assert.equal(I18n.collectionName({ ...p, name }), viName);
+      }
+      assert.equal(I18n.collectionName({ ...p, name: "My own" }), null);
+      for (const w of p.widgets) for (const key of ["title", "items"]) if (w.props[key] && vi[w.props[key]]) assert.equal(I18n.original(vi[w.props[key]]), w.props[key]);
+    }
+    assert.equal(I18n.collectionName({ name: "Full moon", wallpaper: { type: "aurora", props: {} } }), null);
+  } finally { I18n.setLanguage("en"); }
+});

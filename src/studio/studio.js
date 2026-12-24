@@ -225,17 +225,17 @@
     minis.push(scale);
     return thumb;
   }
-  // Built-in looks follow the chosen language: their dates and sample text too. Saved ones stay as saved.
+  // Built-in looks and the wallpaper collection follow the chosen language: their dates and sample text too.
+  // Presets the user made stay as saved.
   const builtIn = (p) => S.PRESETS.includes(p) || S.LAYOUTS.includes(p);
-  const nameOf = (p) => (builtIn(p) ? tr(p.name) : p.name);
+  const nameOf = (p) => (builtIn(p) ? tr(p.name) : I18n.collectionName(p) || p.name);
   const localise = (w) => {
-    if (I18n.language() === "en") return w;
     const props = { ...w.props };
     if (props.locale) props.locale = I18n.language();
-    for (const key of ["title", "items", "text"]) if (props[key]) props[key] = tr(props[key]);
+    for (const key of ["title", "items", "text"]) if (props[key]) props[key] = tr(I18n.original(props[key]));
     return { ...w, props };
   };
-  const widgetsOf = (p) => (builtIn(p) ? p.widgets.map(localise) : p.widgets);
+  const widgetsOf = (p) => (builtIn(p) || I18n.collectionName(p) ? p.widgets.map(localise) : p.widgets);
   let minis = [], group = "All";
   const rescale = () => minis.forEach((f) => f());
   document.fonts.addEventListener("loadingdone", rescale);
@@ -358,7 +358,7 @@
       const label = name.value.trim();
       if (!label) return name.focus();
       const p = clone({ name: label, wallpaper: { ...config.wallpaper, props: { [config.wallpaper.type]: config.wallpaper.props[config.wallpaper.type] } }, widgets: config.widgets });
-      const at = config.presets.findIndex((x) => x.name === label);
+      const at = config.presets.findIndex((x) => nameOf(x) === label);
       if (at < 0) config.presets.push(p); else config.presets[at] = p;
       changed(); render();
       showStatus(tr(at < 0 ? "“{0}” saved" : "“{0}” updated", label));
@@ -377,8 +377,8 @@
       el("button", { className: "btn primary wide", onclick: save }, "Save current look"),
       el("div", { className: "btnrow" }, el("button", { className: "btn", onclick: load }, "Import from file")),
       ...(config.presets.length ? [el("h3", {}, "Manage")] : []),
-      ...config.presets.map((p, i) => el("div", { className: "layer" }, el("button", { onclick: () => applyPreset(p) }, raw(p.name)),
-        el("button", { onclick: async () => { if (await api.exportPreset(p)) showStatus(tr("Preset exported")); } }, "Export"),
+      ...config.presets.map((p, i) => el("div", { className: "layer" }, el("button", { onclick: () => applyPreset(p) }, raw(nameOf(p))),
+        el("button", { onclick: async () => { if (await api.exportPreset({ ...p, name: nameOf(p), widgets: widgetsOf(p) })) showStatus(tr("Preset exported")); } }, "Export"),
         el("button", { title: "Delete", onclick: () => { config.presets.splice(i, 1); changed(); render(); } }, "✕")))];
   }
   function render() {
@@ -391,7 +391,12 @@
     const views = {
       wallpaper: () => [wallpaperLibrary(), wallpaperInspector()], widgets: () => [widgetLibrary(), widgetInspector()], layouts: () => [layoutLibrary(), widgetInspector()],
       presets: () => [presetLibrary(), presetInspector()],
-      settings: () => [[el("h2", {}, "Settings"), ...fields(S.SETTINGS, config.settings, () => { const before = I18n.language(); changed(); if (before !== I18n.language()) render(); })],
+      settings: () => [[el("h2", {}, "Settings"), ...fields(S.SETTINGS, config.settings, () => { const before = I18n.language(); changed();
+        if (before === I18n.language()) return;
+        // Widgets already on the desktop switch too. Text the user wrote is not in the dictionary and stays.
+        config.widgets = config.widgets.map(localise);
+        changed(); render();
+      })],
         [el("h2", {}, "Running in the background"), el("p", { className: "hint" }, "The wallpaper and widgets keep running when you close this window. Reopen it, pause or quit from the tray icon.")]],
     };
     minis = [];
