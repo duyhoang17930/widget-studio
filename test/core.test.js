@@ -112,3 +112,19 @@ test("weather is shaped, cached and fails softly", async () => {
   assert.ok((await new Weather(async () => { throw new Error(); }).get("x")).error);
   assert.equal(await w.get(" "), null);
 });
+test("ignored titles are skipped and long pauses hidden", () => {
+  const { Music } = require("../src/main/music");
+  const rec = (...f) => f.join("\x1f") + "\x1e\n";
+  const tab = rec("chrome", "Playing", "0", "0", "", "abc | TikTok", "", ""), song = rec("spotify", "Paused", "0", "0", "", "Bài", "", "");
+  const m = new Music();
+  m.configure({ ignore: " TikTok, ,facebook", idle: 5 });
+  assert.equal(parse(tab, m.ignore), null);
+  const p = parse(tab + song, m.ignore);
+  assert.equal(p.player, "spotify");
+  assert.equal(m.visible(p, 0), p);
+  assert.equal(m.visible(p, 299999), p);
+  assert.equal(m.visible(p, 300000), null);
+  const playing = { ...p, status: "Playing" };
+  assert.equal(m.visible(playing, 400000), playing);
+  assert.equal(m.visible(p, 500000), p);
+});

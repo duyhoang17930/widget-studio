@@ -110,7 +110,7 @@
       if (value) row.append(el("button", { className: "btn", title: "Bỏ chọn", onclick: () => { update(""); render(); } }, "Bỏ"));
       return el("div", { className: "field" }, label, row);
     }
-    const input = prop.multiline ? el("textarea", { id, value }) : el("input", { id, type: "text", value, spellcheck: false, placeholder: { url: "https://", city: "Ví dụ: Hà Nội" }[prop.key] || "" });
+    const input = prop.multiline ? el("textarea", { id, value }) : el("input", { id, type: "text", value, spellcheck: false, placeholder: { ignore: "TikTok, Facebook", url: "https://", city: "Ví dụ: Hà Nội" }[prop.key] || "" });
     input.oninput = () => update(input.value);
     return el("div", { className: "field" }, label, input);
   }

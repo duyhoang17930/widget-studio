@@ -154,6 +154,7 @@ function applyConfig(previousType) {
 }
 // Nothing is captured or measured unless something on screen shows it.
 function updateSources() {
+  music.configure(store.config.settings);
   const { wallpaper, widgets } = store.config;
   const props = wallpaper.props[wallpaper.type];
   audio.setEnabled(!live.paused && (wallpaper.type === "spectrum" || props.audio > 0 || widgets.some((w) => w.type === "visualizer")));

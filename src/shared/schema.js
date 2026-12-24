@@ -146,6 +146,8 @@
       ["maximized", "Có cửa sổ phóng to"], ["never", "Không bao giờ"]]),
     select("video", "Chất lượng video", "screen", [["original", "Tệp gốc (tốn nhất)"], ["screen", "Vừa màn hình"],
       ["900", "900p"], ["720", "720p (nhẹ nhất)"]]),
+    text("ignore", "Bỏ qua nhạc nếu tên có chứa (cách nhau bằng dấu phẩy)", "TikTok, Facebook, Instagram"),
+    range("idle", "Ẩn bài đã tạm dừng quá (0 = không ẩn)", 5, 0, 60, 1, " phút"),
     toggle("battery", "Tạm dừng khi dùng pin", true),
     toggle("autostart", "Mở cùng máy tính", false),
   ];
