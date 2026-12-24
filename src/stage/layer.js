@@ -1,34 +1,51 @@
 (async () => {
   const role = new URLSearchParams(location.search).get("role");
-  const stage = new Stage(document.getElementById("root"), { layer: role });
+  const root = document.getElementById("root");
+  const stage = new Stage(root, { layer: role });
+  let config = null, region = null;
+  const apply = () => {
+    if (!config || (role === "widgets" && !region)) return;
+    stage.setConfig(region ? { ...config, widgets: config.widgets.filter((w) => region.ids.includes(w.id)) } : config);
+  };
   if (role === "widgets") {
     stage.vignette.remove();
     let sent = "", queued = false;
-    const report = (force) => {
+    const report = () => {
       if (queued) return;
       queued = true;
       setTimeout(() => { // not rAF: it never fires while the window is hidden
         queued = false;
-        const pad = 14;
-        const rects = [...stage.nodes.values()].map((n) => n.el.getBoundingClientRect()).filter((r) => r.width)
-          .map((r) => ({ x: Math.max(0, r.x - pad), y: Math.max(0, r.y - pad), width: r.width + pad * 2, height: r.height + pad * 2 }))
-          .map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Math.round(v)])));
+        const pad = 14, origin = root.getBoundingClientRect();
+        const rects = [...stage.nodes].map(([id, n]) => {
+          const r = n.el.getBoundingClientRect();
+          if (!r.width) return { id, x: 0, y: 0, width: 0, height: 0 };
+          const x = Math.max(0, Math.round(r.x - origin.x - pad)), y = Math.max(0, Math.round(r.y - origin.y - pad));
+          return { id, x, y, width: Math.round(r.right - origin.x + pad) - x, height: Math.round(r.bottom - origin.y + pad) - y };
+        });
         const key = JSON.stringify(rects);
-        if (key === sent && force !== true) return;
+        if (key === sent) return;
         sent = key;
         api.shape(rects);
       }, 16);
     };
     stage.onlayout = report;
-    api.on("reshape", () => report(true));
     document.fonts.addEventListener("loadingdone", report);
+    // The window shows a cut-out of the screen, so the full-size stage is shifted to match.
+    api.on("region", (r) => {
+      region = r;
+      Object.assign(root.style, { position: "absolute", width: `${r.width}px`, height: `${r.height}px`, left: `${-r.x}px`, top: `${-r.y}px` });
+      stage.resize();
+      apply();
+    });
   }
   // Listen before asking for the first state, so nothing that changes in between is lost.
   stage.connect();
-  api.on("config", (c) => stage.setConfig(c));
-  const { config, live } = await api.init();
+  api.on("config", (c) => { config = c; apply(); });
+  const { config: first, live } = await api.init();
   stage.live.music = live.music;
   stage.live.cover = live.cover;
-  if (!stage.config) stage.setConfig(config);
+  config = config || first;
+  if (role === "widgets") await api.region();
+  apply();
   stage.setPaused(live.paused);
 })();

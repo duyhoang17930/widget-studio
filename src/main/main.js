@@ -9,6 +9,7 @@ const { Audio } = require("./audio");
 const { System } = require("./system");
 const { VideoCache } = require("./video");
 const { Stacking, xprop } = require("./stacking");
+const { split } = require("./regions");
 
 const SRC = path.join(__dirname, "..");
 const ASSETS = path.join(SRC, "..", "assets");
@@ -58,9 +59,9 @@ function lockDown(win) {
 }
 const prefs = () => ({ preload: path.join(SRC, "preload.js"), backgroundThrottling: false });
 
-function createLayer(role, display) {
+function createLayer(role, display, bounds = display.bounds) {
   const win = new BrowserWindow({
-    ...display.bounds, type: "desktop", frame: false, resizable: false, movable: false, show: false,
+    ...bounds, type: "desktop", frame: false, resizable: false, movable: false, show: false,
     skipTaskbar: true, hasShadow: false, transparent: role === "widgets",
     backgroundColor: role === "widgets" ? "#00000000" : "#000000",
     title: `Widget Studio ${role}`, webPreferences: prefs(),
@@ -70,17 +71,59 @@ function createLayer(role, display) {
   if (role === "wallpaper") win.setIgnoreMouseEvents(true);
   win.loadFile(path.join(SRC, "stage", "layer.html"), { query: { role } });
   if (role === "wallpaper") win.once("ready-to-show", () => { win.showInactive(); win.setBounds(display.bounds); });
-  const layer = { role, win, display };
+  const layer = { role, win, display, bounds, ids: [] };
   win.on("closed", () => { layers = layers.filter((l) => l !== layer); });
   layers.push(layer);
+  return layer;
 }
+// ---------- widget windows ----------
+let rects = new Map(); // widget id → where it is on screen
+let regionTimer = null;
+const widgetLayers = () => layers.filter((l) => l.role === "widgets");
+function sendRegion(layer) {
+  const { width, height } = layer.display.bounds;
+  layer.win.webContents.send("region", { x: layer.bounds.x - layer.display.bounds.x, y: layer.bounds.y - layer.display.bounds.y, width, height, ids: layer.ids });
+}
+function arrange() {
+  regionTimer = null;
+  const display = screen.getPrimaryDisplay(), wanted = store.config.widgets.map((w) => w.id);
+  const known = wanted.filter((id) => rects.has(id)).map((id) => ({ id, ...rects.get(id) }));
+  const visible = widgetsHidden ? [] : known.filter((r) => r.width);
+  const groups = split(visible, display.bounds);
+  // Widgets not measured yet, or showing nothing now, stay loaded in the first window so they can report.
+  const rest = wanted.filter((id) => !groups.some((g) => g.ids.includes(id)));
+  if (!groups.length) groups.push({ ids: [], bounds: null });
+  groups[0].ids.push(...rest);
+  const current = widgetLayers();
+  for (const extra of current.splice(groups.length)) extra.win.destroy();
+  groups.forEach((g, i) => {
+    const b = g.bounds && { ...g.bounds, x: g.bounds.x + display.bounds.x, y: g.bounds.y + display.bounds.y };
+    const layer = current[i] || createLayer("widgets", display, b || { ...display.bounds, width: 32, height: 32 });
+    layer.ids = g.ids;
+    if (b) layer.bounds = b;
+    layer.shape = visible.filter((r) => g.ids.includes(r.id)).map((r) => ({ x: r.x - g.bounds.x, y: r.y - g.bounds.y, width: r.width, height: r.height }));
+    sendRegion(layer);
+    place(layer);
+  });
+}
+function place({ win, bounds, shape }) {
+  // Only the widgets themselves catch clicks; the rest of the window lets them through.
+  // An empty shape would mean "the whole window", so hide it instead.
+  if (!shape.length) return win.hide();
+  const now = win.getBounds();
+  if (["x", "y", "width", "height"].some((k) => now[k] !== bounds[k])) win.setBounds(bounds);
+  win.setShape(shape);
+  if (!win.isVisible()) { win.showInactive(); win.setBounds(bounds); win.setShape(shape); }
+}
+const arrangeSoon = () => { regionTimer = regionTimer || setTimeout(arrange, 100); };
 function rebuildLayers() {
   for (const { win } of [...layers]) win.destroy();
   layers = [];
   if (store.config.wallpaper.type !== "none") {
     for (const display of screen.getAllDisplays()) createLayer("wallpaper", display);
   }
-  createLayer("widgets", screen.getPrimaryDisplay());
+  rects = new Map();
+  arrange();
 }
 function openStudio() {
   if (studio) { studio.show(); studio.focus(); return; }
@@ -99,6 +142,7 @@ function applyConfig(previousType) {
   if (previousType !== undefined && (previousType === "none") !== (wallpaper.type === "none")) rebuildLayers();
   updateSources();
   setAutostart(settings.autostart);
+  arrangeSoon();
 }
 // Nothing is captured or measured unless something on screen shows it.
 function updateSources() {
@@ -209,7 +253,7 @@ function buildTray() {
     { label: "Mở trình chỉnh sửa", click: openStudio },
     { type: "separator" },
     { label: "Tạm dừng hình nền", type: "checkbox", checked: userPaused, click: (i) => { userPaused = i.checked; refreshPaused(); } },
-    { label: "Ẩn widget", type: "checkbox", checked: widgetsHidden, click: (i) => { widgetsHidden = i.checked; broadcast("reshape"); } },
+    { label: "Ẩn widget", type: "checkbox", checked: widgetsHidden, click: (i) => { widgetsHidden = i.checked; arrange(); } },
     { type: "separator" },
     { label: "Thoát", click: () => app.quit() },
   ]));
@@ -229,20 +273,21 @@ handle("init", () => {
 });
 handle("config:set", (event, next) => {
   if (!fromStudio(event)) return;
-  const before = store.config.wallpaper.type;
+  const before = store.config.wallpaper.type, { video, fps } = store.config.settings;
   const config = store.set(next);
   applyConfig(before);
   broadcast("config", config, event.sender);
+  const w = config.wallpaper;
+  if (w.type === "video" && (video !== config.settings.video || fps !== config.settings.fps)) broadcast("video", w.props.video.src);
 });
 handle("music", (_, action, value) => music.control(action, value));
-handle("shape", (event, rects) => {
-  const layer = layers.find((l) => l.win.webContents === event.sender);
-  if (!layer || layer.role !== "widgets" || !Array.isArray(rects)) return;
-  // Only the widgets themselves catch clicks; the rest of the window lets them through.
-  // An empty shape would mean "the whole window", so hide it instead.
-  if (widgetsHidden || !rects.length) return layer.win.hide();
-  layer.win.setShape(rects.slice(0, 60).map((r) => ({ x: r.x | 0, y: r.y | 0, width: Math.max(1, r.width | 0), height: Math.max(1, r.height | 0) })));
-  if (!layer.win.isVisible()) { layer.win.showInactive(); layer.win.setBounds(layer.display.bounds); }
+handle("shape", (event, list) => {
+  const layer = widgetLayers().find((l) => l.win.webContents === event.sender);
+  if (!layer || !Array.isArray(list)) return;
+  for (const r of list.slice(0, 60)) {
+    if (layer.ids.includes(r.id)) rects.set(r.id, { x: r.x | 0, y: r.y | 0, width: Math.max(0, r.width | 0), height: Math.max(0, r.height | 0) });
+  }
+  arrangeSoon();
 });
 const FILTERS = {
   image: [{ name: "Ảnh", extensions: ["jpg", "jpeg", "png", "webp", "gif", "avif", "bmp", "svg"] }],
@@ -260,10 +305,15 @@ handle("folder", async (_, dir) => {
     return names.filter((n) => IMAGE.test(n)).sort().slice(0, 2000).map((n) => pathToFileURL(path.join(dir, n)).href);
   } catch { return []; }
 });
+handle("region", (event) => {
+  const layer = widgetLayers().find((l) => l.win.webContents === event.sender);
+  if (layer) sendRegion(layer);
+});
 handle("video", (_, src) => {
-  if (!store.config.settings.optimize) return src;
+  const { video, fps } = store.config.settings;
+  if (video === "original") return src;
   const tallest = Math.max(...screen.getAllDisplays().map((d) => Math.round(d.bounds.height * d.scaleFactor)));
-  return videos.best(String(src), tallest, Number(store.config.settings.fps));
+  return videos.best(String(src), video === "screen" ? tallest : Math.min(tallest, Number(video)), Number(fps));
 });
 handle("preset:export", async (_, preset) => {
   const clean = cleanPreset(preset);

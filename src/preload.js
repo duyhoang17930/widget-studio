@@ -1,10 +1,11 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-const EVENTS = ["config", "music", "cover", "audio", "system", "mouse", "paused", "reshape", "video"];
+const EVENTS = ["config", "music", "cover", "audio", "system", "mouse", "paused", "region", "video"];
 contextBridge.exposeInMainWorld("api", {
   init: () => ipcRenderer.invoke("init"),
   setConfig: (config) => ipcRenderer.invoke("config:set", config),
   music: (action, value) => ipcRenderer.invoke("music", action, value),
+  region: () => ipcRenderer.invoke("region"),
   shape: (rects) => ipcRenderer.invoke("shape", rects),
   pick: (kind) => ipcRenderer.invoke("pick", kind),
   folder: (dir) => ipcRenderer.invoke("folder", dir),

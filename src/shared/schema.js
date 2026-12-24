@@ -127,7 +127,8 @@
     select("quality", "Độ phân giải hiệu ứng", "1", [["0.5", "Thấp"], ["0.75", "Vừa"], ["1", "Gốc"]]),
     select("pause", "Tạm dừng hình nền khi", "fullscreen", [["fullscreen", "Có cửa sổ toàn màn hình"],
       ["maximized", "Có cửa sổ phóng to"], ["never", "Không bao giờ"]]),
-    toggle("optimize", "Tạo bản nhẹ cho video 4K", true),
+    select("video", "Chất lượng video", "screen", [["original", "Tệp gốc (tốn nhất)"], ["screen", "Vừa màn hình"],
+      ["900", "900p"], ["720", "720p (nhẹ nhất)"]]),
     toggle("battery", "Tạm dừng khi dùng pin", true),
     toggle("autostart", "Mở cùng máy tính", false),
   ];

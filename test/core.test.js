@@ -75,3 +75,14 @@ test("layers are reordered only when they are wrong", () => {
   assert.deepEqual(moves([1, 3, 2], 2, [1], [3]), [[3, 2, 0]]);
   assert.deepEqual(moves([1, 3], 2, [1], [3]), []);
 });
+test("widget windows cover little empty space and never overlap", () => {
+  const { split } = require("../src/main/regions");
+  const screen = { width: 1920, height: 1080 };
+  const r = (id, x, y, width, height) => ({ id, x, y, width, height });
+  const two = split([r("a", 100, 40, 500, 60), r("b", 1500, 50, 300, 120), r("c", 700, 800, 520, 150)], screen);
+  assert.deepEqual(two.map((g) => g.ids.sort()), [["a", "b"], ["c"]]);
+  for (const g of two) assert.ok(g.bounds.width <= 1920 && g.bounds.x % 32 === 0);
+  assert.equal(split([r("a", 100, 100, 300, 300), r("b", 150, 150, 300, 300)], screen).length, 1);
+  assert.deepEqual(split([], screen), []);
+  assert.deepEqual(split([r("a", -50, 1000, 3000, 500)], screen)[0].bounds, { x: 0, y: 992, width: 1920, height: 88 });
+});
