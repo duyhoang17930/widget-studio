@@ -1,8 +1,6 @@
 name: Windows
 on:
   workflow_dispatch:
-  push:
-    branches: [windows]
 permissions:
   contents: read
 jobs:

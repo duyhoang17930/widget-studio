@@ -4,6 +4,14 @@ Hình nền động và widget cho desktop Linux, chỉnh trực tiếp trên gi
 
 ![Trình chỉnh sửa](docs/screenshot.jpg)
 
+## Cài trên Windows
+
+Dành cho Windows 10/11 64-bit. Tải `widget-studio-setup-<phiên bản>.exe` ở mục Releases rồi chạy. Bộ cài chưa có chữ ký số nên SmartScreen sẽ cảnh báo: chọn **More info → Run anyway**.
+
+- Hình nền nằm sau icon desktop, widget nằm trên icon và dưới mọi cửa sổ khác.
+- Cài thêm [ffmpeg](https://ffmpeg.org) vào PATH thì app tự tạo bản video nhẹ vừa màn hình. Không có thì phát thẳng file gốc, tốn VRAM hơn.
+- Tự đóng gói trên máy Windows: `npm ci`, rồi `npm run dist:win`. Workflow `Windows` trên GitHub Actions đóng gói và chạy thử trên desktop thật.
+
 ## Có gì
 
 - **15 loại hình nền:** gradient, ảnh, trình chiếu thư mục, video, trang web/HTML, ảnh bìa bài đang phát, phổ âm thanh, cực quang, sóng lụa, tinh vân, synthwave, hạt kết nối, bay giữa sao, tuyết/mưa/hoa anh đào/đom đóm, mưa ma trận. Ngoài ra có thể giữ hình nền hiện tại và chỉ dùng widget.
