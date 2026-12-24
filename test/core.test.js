@@ -86,3 +86,29 @@ test("widget windows cover little empty space and never overlap", () => {
   assert.deepEqual(split([], screen), []);
   assert.deepEqual(split([r("a", -50, 1000, 3000, 500)], screen)[0].bounds, { x: 0, y: 992, width: 1920, height: 88 });
 });
+test("gallery styles and layouts hold only valid values", () => {
+  for (const s of S.STYLES) {
+    const w = S.makeWidget(s.type, {}, s.props);
+    for (const [k, v] of Object.entries(s.props)) assert.equal(w.props[k], v, `${s.name}.${k}`);
+  }
+  for (const l of S.LAYOUTS) assert.deepEqual(S.cleanPreset(l).widgets, l.widgets);
+});
+test("ticking a to-do changes only that line, both ways", () => {
+  assert.equal(S.toggleTodo("a\n\nb\n[x] c", 1), "a\n\n[x] b\n[x] c");
+  assert.equal(S.toggleTodo("a\n\nb\n[x] c", 2), "a\n\nb\nc");
+  assert.equal(S.toggleTodo("a", 5), "a");
+});
+test("weather is shaped, cached and fails softly", async () => {
+  const { Weather, kind } = require("../src/main/weather");
+  assert.deepEqual([0, 2, 3, 45, 61, 75, 95].map(kind), ["clear", "partly", "cloudy", "fog", "rain", "snow", "storm"]);
+  let calls = 0;
+  const reply = (body) => ({ ok: true, json: async () => body });
+  const w = new Weather(async (url) => (calls++, url.includes("geocoding") ? reply({ results: [{ name: "Huế", latitude: 1, longitude: 2 }] }) : reply({
+    current: { temperature_2m: 20, apparent_temperature: 19, relative_humidity_2m: 80, wind_speed_10m: 5, weather_code: 61, is_day: 1 },
+    daily: { time: ["2026-01-01"], weather_code: [0], temperature_2m_max: [25], temperature_2m_min: [18] } })));
+  assert.equal((await w.get("Hue")).kind, "rain");
+  await w.get(" hue ");
+  assert.equal(calls, 2);
+  assert.ok((await new Weather(async () => { throw new Error(); }).get("x")).error);
+  assert.equal(await w.get(" "), null);
+});

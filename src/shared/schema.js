@@ -19,6 +19,10 @@
     ["JetBrains Mono Variable", "JetBrains Mono"],
     ["Bebas Neue", "Bebas Neue"],
     ["Orbitron Variable", "Orbitron"],
+    ["Anton", "Anton"],
+    ["Dancing Script Variable", "Dancing Script"],
+    ["Great Vibes", "Great Vibes"],
+    ["Kaushan Script", "Kaushan Script"],
   ];
   const font = (def = "Montserrat Variable") => select("font", "Phông chữ", def, FONTS);
   const FIT = select("fit", "Cách lấp đầy", "cover", [["cover", "Phủ kín"], ["contain", "Vừa khung"], ["fill", "Kéo giãn"]]);
@@ -26,6 +30,8 @@
   const audio = range("audio", "Phản ứng âm thanh", 0.5, 0, 2, 0.05);
   const LOCALE = select("locale", "Ngôn ngữ", "en", [["en", "English"], ["vi", "Tiếng Việt"]]);
   const accent = [color("accent", "Màu nhấn", "#cf2037"), toggle("coverAccent", "Màu nhấn theo ảnh bìa", false)];
+
+  const gradient = [toggle("gradient", "Chữ chuyển màu", false), color("color2", "Màu thứ hai", "#7aa2ff")];
 
   const WALLPAPERS = {
     none: { name: "Không dùng", group: "Cơ bản", hint: "Giữ hình nền hiện tại, chỉ hiện widget", props: [] },
@@ -67,7 +73,7 @@
       color("bg", "Màu nền", "#020207"), color("c1", "Màu sao", "#ffffff"),
       range("count", "Số sao", 700, 50, 2000, 10), speed, audio] },
     snow: { name: "Tuyết / mưa", group: "Hiệu ứng", props: [
-      select("kind", "Kiểu", "snow", [["snow", "Tuyết"], ["rain", "Mưa"], ["fireflies", "Đom đóm"]]),
+      select("kind", "Kiểu", "snow", [["snow", "Tuyết"], ["rain", "Mưa"], ["petals", "Hoa anh đào"], ["fireflies", "Đom đóm"]]),
       color("bg", "Nền trên", "#0a1020"), color("bg2", "Nền dưới", "#28395c"), color("c1", "Màu hạt", "#ffffff"),
       range("count", "Số lượng", 260, 20, 1000, 10), range("wind", "Gió", 0.3, -2, 2, 0.05), speed] },
     matrix: { name: "Mưa ma trận", group: "Hiệu ứng", props: [
@@ -80,21 +86,25 @@
     range("saturate", "Bão hòa", 100, 0, 250, 1, "%"), range("hue", "Xoay màu", 0, 0, 360, 1, "°"),
     range("blur", "Làm nhòe", 0, 0, 60, 1, "px"), range("vignette", "Tối viền", 25, 0, 100, 1, "%"),
     range("parallax", "Trôi theo chuột", 0, 0, 80, 1, "px"),
+    select("overlay", "Lớp phủ", "none", [["none", "Không"], ["rain", "Mưa"], ["snow", "Tuyết"], ["petals", "Hoa anh đào"], ["fireflies", "Đom đóm"]]),
+    range("overlayCount", "Mật độ lớp phủ", 80, 10, 400, 10),
   ];
 
   const WIDGETS = {
     music: { name: "Trình phát nhạc", props: [
-      select("layout", "Bố cục", "classic", [["classic", "Cổ điển"], ["card", "Thẻ kính"], ["vinyl", "Đĩa than"], ["minimal", "Tối giản"]]),
+      select("layout", "Bố cục", "classic", [["classic", "Cổ điển"], ["card", "Thẻ kính"], ["pill", "Gọn một dòng"], ["vinyl", "Đĩa than"], ["minimal", "Tối giản"]]),
       font(), color("color", "Màu chữ", "#ffffff"), ...accent, range("width", "Độ rộng", 520, 260, 1000, 10, "px"),
       toggle("controls", "Nút điều khiển", true), toggle("progress", "Thanh tiến trình", true),
       toggle("hideIdle", "Ẩn khi không có nhạc", false)] },
     clock: { name: "Đồng hồ", props: [
-      select("layout", "Kiểu", "digital", [["digital", "Số ngang"], ["stacked", "Số dọc"], ["analog", "Kim"]]),
-      font(), color("color", "Màu", "#ffffff"), ...accent, range("size", "Cỡ", 120, 30, 400, 2, "px"),
+      select("layout", "Kiểu", "digital", [["digital", "Số ngang"], ["stacked", "Số dọc"], ["analog", "Kim"], ["card", "Thẻ ngày"], ["greeting", "Lời chào"]]),
+      font(), color("color", "Màu", "#ffffff"), ...gradient, ...accent, LOCALE, range("size", "Cỡ", 120, 30, 400, 2, "px"),
       range("weight", "Độ đậm", 700, 100, 900, 100), toggle("h24", "24 giờ", true), toggle("seconds", "Hiện giây", false)] },
-    date: { name: "Ngày tháng", props: [font(), color("color", "Màu chữ", "#ffffff"), ...accent, LOCALE,
+    date: { name: "Ngày tháng", props: [select("layout", "Kiểu", "classic", [["classic", "Cổ điển"], ["poster", "Poster"], ["line", "Một dòng"]]),
+      font(), color("color", "Màu chữ", "#ffffff"), ...gradient, ...accent, LOCALE,
       toggle("time", "Kèm giờ", true), toggle("h24", "24 giờ", false)] },
-    weekday: { name: "Thứ trong tuần", props: [font(), color("color", "Màu", "#ffffff"), LOCALE,
+    weekday: { name: "Thứ trong tuần", props: [font(), color("color", "Màu", "#ffffff"), ...gradient, LOCALE,
+      toggle("upper", "Viết hoa", true), toggle("vertical", "Xếp dọc", false),
       range("size", "Cỡ chữ", 44, 16, 240, 1, "px"), range("spacing", "Giãn chữ", 0.45, 0, 1.5, 0.05, "em"),
       range("weight", "Độ đậm", 500, 100, 900, 100)] },
     text: { name: "Chữ / trích dẫn", props: [
@@ -104,12 +114,19 @@
       select("align", "Căn lề", "left", [["left", "Trái"], ["center", "Giữa"], ["right", "Phải"]]),
       range("rotate", "Luân phiên sau", 60, 5, 3600, 5, "s")] },
     visualizer: { name: "Visualizer", props: [
-      select("layout", "Kiểu", "bars", [["bars", "Cột"], ["mirror", "Cột đối xứng"], ["wave", "Sóng"], ["circle", "Vòng tròn"]]),
+      select("layout", "Kiểu", "bars", [["bars", "Cột"], ["mirror", "Cột đối xứng"], ["reflect", "Cột phản chiếu"], ["wave", "Sóng"], ["soft", "Sóng mềm"], ["bubbles", "Bong bóng"], ["circle", "Vòng tròn"]]),
       color("color", "Màu 1", "#ffffff"), ...accent, range("width", "Rộng", 600, 100, 1900, 10, "px"),
       range("height", "Cao", 160, 40, 900, 10, "px"), range("bars", "Số cột", 48, 8, 96, 1), range("gain", "Độ nhạy", 1, 0.2, 3, 0.05, "×")] },
     system: { name: "Hệ thống", props: [font("Space Grotesk Variable"), color("color", "Màu chữ", "#ffffff"), ...accent,
       range("width", "Độ rộng", 260, 160, 600, 10, "px"), toggle("cpu", "CPU", true), toggle("ram", "RAM", true), toggle("net", "Mạng", true)] },
-    calendar: { name: "Lịch tháng", props: [font("Space Grotesk Variable"), color("color", "Màu chữ", "#ffffff"), ...accent, LOCALE,
+    weather: { name: "Thời tiết", props: [select("layout", "Kiểu", "compact", [["compact", "Gọn"], ["card", "Thẻ 5 ngày"]]),
+      text("city", "Thành phố", ""), font("Space Grotesk Variable"), color("color", "Màu chữ", "#ffffff"), ...accent, LOCALE,
+      range("size", "Cỡ chữ", 16, 10, 40, 1, "px")] },
+    todo: { name: "Việc cần làm", props: [text("title", "Tiêu đề", "Hôm nay"),
+      text("items", "Mỗi dòng một việc, [x] là đã xong", "Uống đủ nước\nHọc 30 phút\n[x] Dọn bàn", true),
+      font("Space Grotesk Variable"), color("color", "Màu chữ", "#ffffff"), ...accent,
+      range("size", "Cỡ chữ", 17, 10, 40, 1, "px"), range("width", "Độ rộng", 280, 140, 800, 10, "px")] },
+    calendar: { name: "Lịch tháng", props: [select("titleFont", "Phông tiêu đề", "", [["", "Như nội dung"], ...FONTS]), font("Space Grotesk Variable"), color("color", "Màu chữ", "#ffffff"), ...accent, LOCALE,
       range("size", "Cỡ chữ", 16, 10, 40, 1, "px")] },
     image: { name: "Ảnh / logo", props: [file("src", "Tệp ảnh", "image"), range("width", "Rộng", 240, 20, 1600, 10, "px"),
       range("radius", "Bo góc", 16, 0, 400, 2, "px")] },
@@ -149,6 +166,16 @@
     const v = values && typeof values === "object" ? values : {};
     return Object.fromEntries(props.map((p) => [p.key, clean(p, v[p.key])]));
   };
+
+  // Moves one line of a to-do list between done and not done.
+  function toggleTodo(items, index) {
+    const lines = items.split("\n");
+    let seen = -1;
+    return lines.map((line) => {
+      if (!line.trim() || ++seen !== index) return line;
+      return /^\s*\[x\]/i.test(line) ? line.replace(/^\s*\[x\]\s*/i, "") : `[x] ${line}`;
+    }).join("\n");
+  }
 
   let counter = 0;
   const newId = () => `w${Date.now().toString(36)}${(counter++).toString(36)}`;
@@ -217,5 +244,72 @@
       makeWidget("calendar", { x: 90, y: 83 }, { accent: "#2f6bff", panel: 35 })] },
   ];
 
-  return { WALLPAPERS, WIDGETS, EFFECTS, LAYOUT, SETTINGS, PRESETS, FONTS, cleanConfig, cleanPreset, cleanProps, makeWidget, newId };
+  // Ready-made looks shown in the widget gallery.
+  const look = (group, name, type, props) => ({ group, name, type, props });
+  const STYLES = [
+    look("Đồng hồ", "Số đậm", "clock", {}),
+    look("Đồng hồ", "Xếp dọc", "clock", { layout: "stacked", font: "Anton", weight: 400, size: 150 }),
+    look("Đồng hồ", "Viết tay", "clock", { font: "Kaushan Script", weight: 400, size: 150 }),
+    look("Đồng hồ", "Lời chào", "clock", { layout: "greeting", locale: "vi", font: "Kaushan Script", weight: 400, size: 110 }),
+    look("Đồng hồ", "Thẻ ngày", "clock", { layout: "card", locale: "vi", size: 76, accent: "#4d9fff", panel: 40 }),
+    look("Đồng hồ", "Chuyển màu", "clock", { font: "Montserrat Variable", weight: 200, size: 150, gradient: true, color: "#a7f08c", color2: "#2fa8a0" }),
+    look("Đồng hồ", "Kim", "clock", { layout: "analog", seconds: true }),
+    look("Đồng hồ", "Kỹ thuật số", "clock", { font: "Orbitron Variable", seconds: true, size: 90, color: "#7df9ff" }),
+    look("Ngày tháng", "Cổ điển", "date", {}),
+    look("Ngày tháng", "Poster đen", "date", { layout: "poster", font: "Montserrat Variable", accent: "#0c0c10" }),
+    look("Ngày tháng", "Poster đỏ", "date", { layout: "poster" }),
+    look("Ngày tháng", "Một dòng", "date", { layout: "line", font: "Be Vietnam Pro", locale: "vi", time: false }),
+    look("Ngày tháng", "Thứ giãn chữ", "weekday", {}),
+    look("Ngày tháng", "Thứ viết tay", "weekday", { font: "Great Vibes", upper: false, spacing: 0, size: 110, weight: 400 }),
+    look("Ngày tháng", "Thứ xếp dọc", "weekday", { vertical: true, size: 30, gradient: true, color: "#a7f08c", color2: "#2fa8a0" }),
+    look("Ngày tháng", "Lịch tháng", "calendar", { titleFont: "Great Vibes", accent: "#e8b923" }),
+    look("Ngày tháng", "Lịch thẻ kính", "calendar", { locale: "vi", panel: 45, accent: "#4d9fff" }),
+    look("Âm nhạc", "Cổ điển", "music", {}),
+    look("Âm nhạc", "Thẻ kính", "music", { layout: "card", coverAccent: true, width: 460 }),
+    look("Âm nhạc", "Gọn một dòng", "music", { layout: "pill", width: 460, coverAccent: true }),
+    look("Âm nhạc", "Đĩa than", "music", { layout: "vinyl", width: 380 }),
+    look("Âm nhạc", "Sóng cột", "visualizer", {}),
+    look("Âm nhạc", "Phản chiếu", "visualizer", { layout: "reflect", accent: "#ffffff", bars: 40 }),
+    look("Âm nhạc", "Sóng thoại", "visualizer", { layout: "mirror", color: "#8cc4ff", accent: "#4d9fff", bars: 36, height: 120 }),
+    look("Âm nhạc", "Sóng mềm", "visualizer", { layout: "soft", color: "#ffb3c7", accent: "#7d7dff" }),
+    look("Âm nhạc", "Bong bóng", "visualizer", { layout: "bubbles", accent: "#ffffff", bars: 28, height: 200 }),
+    look("Âm nhạc", "Vòng tròn", "visualizer", { layout: "circle", width: 420, height: 420, bars: 80 }),
+    look("Tiện ích", "Thời tiết gọn", "weather", {}),
+    look("Tiện ích", "Thời tiết 5 ngày", "weather", { layout: "card", panel: 45, locale: "vi", accent: "#ffc04d" }),
+    look("Tiện ích", "Việc cần làm", "todo", { panel: 45, accent: "#5fd39a" }),
+    look("Tiện ích", "Hệ thống", "system", {}),
+    look("Tiện ích", "Trích dẫn", "text", { align: "center" }),
+    look("Tiện ích", "Chữ viết tay", "text", { text: "stay a little longer", font: "Great Vibes", size: 90, color: "#ffffff" }),
+    look("Tiện ích", "Ảnh / logo", "image", {}),
+  ];
+
+  // Widget arrangements that leave the wallpaper alone.
+  const put = (type, x, y, props) => makeWidget(type, { x, y }, props);
+  const LAYOUTS = [
+    { name: "Tạp chí", widgets: [
+      put("weekday", 50, 17, { font: "Great Vibes", upper: false, spacing: 0, size: 150, weight: 400 }), put("clock", 50, 31, { font: "Anton", weight: 400, size: 110 }),
+      put("date", 87, 25, { layout: "poster" }), put("visualizer", 17, 50, { layout: "soft", color: "#ffb3c7", accent: "#7d7dff" }),
+      put("calendar", 13, 80, { titleFont: "Great Vibes", accent: "#e8b923" }), put("music", 83, 88, { layout: "pill", width: 460 })] },
+    { name: "Kính xanh", widgets: [
+      put("clock", 14, 17, { layout: "card", locale: "vi", size: 76, accent: "#4d9fff", panel: 40 }), put("system", 11.5, 43, { accent: "#4d9fff", panel: 40, width: 330 }),
+      put("calendar", 89, 20, { locale: "vi", accent: "#4d9fff", panel: 40 }), put("todo", 89, 52, { accent: "#4d9fff", panel: 40 }),
+      put("music", 50, 90, { layout: "card", accent: "#4d9fff", width: 480 })] },
+    { name: "Lời chào", widgets: [
+      put("clock", 50, 38, { layout: "greeting", locale: "vi", font: "Kaushan Script", weight: 400, size: 190 }),
+      put("visualizer", 50, 93, { layout: "bars", color: "#ffffff", accent: "#ffffff", width: 900, height: 90, bars: 72 })] },
+    { name: "Bạc hà", widgets: [
+      put("weekday", 5, 27, { vertical: true, size: 40, gradient: true, color: "#a7f08c", color2: "#2fa8a0" }),
+      put("clock", 21, 20, { weight: 200, size: 150, gradient: true, color: "#a7f08c", color2: "#2fa8a0" }),
+      put("date", 18, 31, { layout: "line", time: false, color: "#a7f08c" }),
+      put("music", 50, 91, { layout: "minimal", accent: "#5fd39a" })] },
+    { name: "Góc nhạc", widgets: [
+      put("music", 16, 68, { layout: "vinyl", coverAccent: true, width: 400 }), put("visualizer", 64, 90, { layout: "reflect", coverAccent: true, width: 1100, height: 170, bars: 72 }),
+      put("clock", 90, 12, { layout: "stacked", font: "Anton", weight: 400, size: 110, coverAccent: true })] },
+    { name: "Tối giản", widgets: [put("clock", 50, 45, { weight: 200, size: 170 }), put("date", 50, 57, { layout: "line", time: false })] },
+  ];
+  const PALETTES = [["Trắng", "#ffffff", "#ffffff"], ["Đỏ", "#ffffff", "#cf2037"], ["Biển", "#e6f2ff", "#4d9fff"], ["Hoàng hôn", "#fff0e6", "#ff7a59"],
+    ["Ngân hà", "#f0eaff", "#9b7bff"], ["Bạc hà", "#e9fff4", "#3ecf8e"], ["Vàng kim", "#fff8e1", "#e8b923"], ["Mực đen", "#0c0c10", "#0c0c10"]]
+    .map(([name, color, accent]) => ({ name, color, accent }));
+
+  return { STYLES, LAYOUTS, PALETTES, toggleTodo, WALLPAPERS, WIDGETS, EFFECTS, LAYOUT, SETTINGS, PRESETS, FONTS, cleanConfig, cleanPreset, cleanProps, makeWidget, newId };
 });

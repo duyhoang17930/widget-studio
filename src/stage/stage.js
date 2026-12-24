@@ -13,6 +13,7 @@ class Stage {
     const div = (cls, parent) => { const el = document.createElement("div"); el.className = cls; parent.append(el); return el; };
     this.back = div("wallpaper", root);
     this.drift = div("fill drift", this.back);
+    this.over = div("fill", root);
     this.vignette = div("fill vignette", root);
     this.front = div("widgets", root);
     new ResizeObserver(() => this.resize()).observe(root);
@@ -24,13 +25,21 @@ class Stage {
   // Runs the frame loop only while something moves: a video or a photo needs none.
   wake() {
     if (this.raf || this.paused || !this.config) return;
-    if ((this.scene && this.scene.frame) || this.audioDirty) this.raf = requestAnimationFrame(this.loop);
+    if ((this.scene && this.scene.frame) || this.overlay || this.audioDirty) this.raf = requestAnimationFrame(this.loop);
   }
   setConfig(config) {
     this.config = config;
     if (this.layer !== "widgets") this.applyWallpaper(config.wallpaper);
     if (this.layer !== "wallpaper") this.applyWidgets(config.widgets);
     this.wake();
+  }
+  applyOverlay(e) {
+    const kind = e.overlay;
+    if (kind === "none" || this.sceneType === "none") { this.over.replaceChildren(); this.overlay = this.overlayCtx = null; return; }
+    const p = { kind, count: e.overlayCount, wind: 0.3, speed: 1, clear: true, c1: { petals: "#ffc2d6", fireflies: "#ffe48a" }[kind] || "#ffffff" };
+    if (this.overlay) { this.overlayCtx.p = p; return; }
+    this.overlay = Scenes.overlay(this.over, (this.overlayCtx = { p }));
+    this.sizeScene();
   }
   resize() {
     const w = this.root.clientWidth, h = this.root.clientHeight;
@@ -43,9 +52,11 @@ class Stage {
     if (this.config && this.layer !== "widgets") this.applyEffects(this.config.wallpaper.effects);
   }
   sizeScene() {
-    if (!this.scene || !this.scene.resize) return;
+    if (!this.config) return;
     const dpr = (window.devicePixelRatio || 1) * Number(this.config.settings.quality);
-    this.scene.resize(Math.round(this.root.clientWidth), Math.round(this.root.clientHeight), dpr);
+    for (const s of [this.scene, this.overlay]) {
+      if (s && s.resize) s.resize(Math.round(this.root.clientWidth), Math.round(this.root.clientHeight), dpr);
+    }
   }
 
   // ---------- wallpaper ----------
@@ -71,6 +82,7 @@ class Stage {
     }
     this.sceneKey = key;
     this.quality = quality;
+    this.applyOverlay(w.effects);
     this.applyEffects(w.effects);
   }
   applyEffects(e) {
@@ -96,7 +108,7 @@ class Stage {
   // ---------- widgets ----------
   applyWidgets(list) {
     const alive = new Set(list.map((w) => w.id));
-    for (const [id, node] of this.nodes) if (!alive.has(id)) { node.el.remove(); this.nodes.delete(id); }
+    for (const [id, node] of this.nodes) if (!alive.has(id)) { if (node.on.destroy) node.on.destroy(); node.el.remove(); this.nodes.delete(id); }
     list.forEach((w, i) => {
       let node = this.nodes.get(w.id);
       const key = w.type + JSON.stringify(w.props);
@@ -113,6 +125,7 @@ class Stage {
     this.changed();
   }
   mount(node, w) {
+    if (node.on && node.on.destroy) node.on.destroy();
     const p = w.props, el = node.el;
     el.className = "widget";
     el.replaceChildren();
@@ -126,7 +139,17 @@ class Stage {
     if (p.shadow) body.style.filter = `drop-shadow(0 3px 10px rgba(0,0,0,${p.shadow / 100}))`;
     node.body = body;
     this.accent(node);
-    node.on = Widgets[w.type](body, p, { preview: this.preview, control: (a, v) => { if (!this.preview) window.api.music(a, v); } });
+    if (p.gradient) {
+      body.classList.add("gradient");
+      body.style.setProperty("--gradient", `linear-gradient(100deg, ${p.color}, ${p.color2})`);
+    }
+    node.on = Widgets[w.type](body, p, {
+      preview: this.preview,
+      control: (a, v) => { if (!this.preview) window.api.music(a, v); },
+      weather: this.sampleWeather ? async () => this.sampleWeather : (city) => window.api.weather(city),
+      todo: (index) => { if (!this.preview) window.api.todo(w.id, index); },
+      changed: () => this.changed(),
+    });
     if (node.on.second) node.on.second(new Date());
     if (node.on.music) node.on.music(this.live.music, this.live.cover);
     if (node.on.audio) node.on.audio(this.audio.length ? this.audio : new Array(48).fill(0));
@@ -171,6 +194,7 @@ class Stage {
     const dt = Math.min(0.1, (now - this.last) / 1000);
     this.last = now;
     if (this.scene && this.scene.frame) this.scene.frame(dt);
+    if (this.overlay) this.overlay.frame(dt);
     if (this.audioDirty) { this.audioDirty = false; this.each("audio", this.audio); }
   }
   connect() {

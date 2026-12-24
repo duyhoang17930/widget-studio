@@ -2,7 +2,7 @@ const { app, BrowserWindow, ipcMain, screen, dialog, Tray, Menu, nativeImage, ne
 const fs = require("fs");
 const path = require("path");
 const { fileURLToPath, pathToFileURL } = require("url");
-const { cleanPreset } = require("../shared/schema");
+const { cleanPreset, toggleTodo } = require("../shared/schema");
 const { Store } = require("./store");
 const { Music } = require("./music");
 const { Audio } = require("./audio");
@@ -10,6 +10,7 @@ const { System } = require("./system");
 const { VideoCache } = require("./video");
 const { Stacking, xprop } = require("./stacking");
 const { split } = require("./regions");
+const { Weather } = require("./weather");
 
 const SRC = path.join(__dirname, "..");
 const ASSETS = path.join(SRC, "..", "assets");
@@ -33,6 +34,7 @@ const live = { music: null, cover: null, paused: false };
 const music = new Music();
 const audio = new Audio();
 audio.on("data", (levels) => { if (!live.paused) broadcast("audio", levels); });
+const weather = new Weather((url, options) => net.fetch(url, options));
 const stacking = new Stacking();
 const videos = new VideoCache(path.join(app.getPath("userData"), "video-cache"), (src) => broadcast("video", src));
 const system = new System((data) => broadcast("system", data));
@@ -304,6 +306,13 @@ handle("folder", async (_, dir) => {
     const names = await fs.promises.readdir(dir);
     return names.filter((n) => IMAGE.test(n)).sort().slice(0, 2000).map((n) => pathToFileURL(path.join(dir, n)).href);
   } catch { return []; }
+});
+handle("weather", (_, city) => weather.get(city));
+handle("todo", (_, id, index) => {
+  const next = structuredClone(store.config), widget = next.widgets.find((w) => w.id === id && w.type === "todo");
+  if (!widget) return;
+  widget.props.items = toggleTodo(widget.props.items, index);
+  broadcast("config", store.set(next));
 });
 handle("region", (event) => {
   const layer = widgetLayers().find((l) => l.win.webContents === event.sender);

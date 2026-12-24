@@ -16,7 +16,7 @@
 .widget .panel { padding: 22px 26px; border-radius: 22px; }
 .widget .accent { color: var(--accent); }
 .widget .bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.22); overflow: hidden; }
-.widget .bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.widget .bar i { display: block; width: 0; height: 100%; border-radius: 4px; background: var(--accent); }
 .widget .empty { padding: 28px; border: 2px dashed rgba(255,255,255,.5); border-radius: 14px; }
 
 .music { display: flex; gap: 20px; align-items: center; }
@@ -69,3 +69,31 @@
 .calendar .grid { display: grid; grid-template-columns: repeat(7, 2.3em); text-align: center; line-height: 2.1em; }
 .calendar em { font-style: normal; font-size: .85em; opacity: .55; }
 .calendar .today { background: var(--accent); border-radius: .6em; font-weight: 700; }
+.gradient .ink { background: var(--gradient); background-clip: text; color: transparent; padding: 0 .08em; }
+.clock .head, .todo .head { display: flex; justify-content: space-between; align-items: baseline; gap: 2em; }
+.clock-card, .clock-greeting { line-height: 1.1; }
+.clock .top, .clock .foot { font-size: 20px; line-height: 1.5; font-weight: 500; font-family: "Be Vietnam Pro", sans-serif; }
+.clock-card .top { color: var(--accent); font-weight: 600; } .clock-card .head.foot { font-size: 14px; opacity: .75; }
+.clock .bar { margin: 14px 0 6px; } .clock-greeting { text-align: center; } .clock-greeting .top, .clock-greeting .foot { font-size: 24px; }
+.date-poster { position: relative; text-align: left; width: 420px; height: 270px; }
+.date-poster .day { position: absolute; left: 40px; top: -20px; font: 400 250px/1.1 "Anton"; }
+.date-poster .month { position: absolute; left: 92px; top: 124px; margin: 0; font-size: 50px; line-height: 1.1; text-transform: uppercase; }
+.date-poster .line { position: absolute; left: 96px; top: 182px; font-weight: 700; }
+.date-poster .week { position: absolute; left: -60px; top: 0; writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .35em; font-size: 14px; text-transform: uppercase; opacity: 1; }
+.date-line { font-size: 30px; font-weight: 500; }
+.weekday .vertical { writing-mode: vertical-rl; text-orientation: upright; letter-spacing: .1em; }
+.music-pill { gap: 14px; padding: 10px 18px 10px 10px; border-radius: 60px; background: rgba(14,14,20,.62); }
+.music-pill.panel { padding: 10px 18px 10px 10px; border-radius: 60px; }
+.music-pill .art { width: 58px; border-radius: 50%; } .music-pill .now, .music-pill .times { display: none; }
+.music-pill .title { font-size: 17px; } .music-pill .artist { font-size: 13px; } .music-pill .bar { margin-top: 6px; height: 3px; }
+.music-pill .controls { gap: 4px; margin: 0; }
+.dim { opacity: .65; }
+.weather .main { display: flex; align-items: center; gap: 1em; white-space: pre; } .weather .sky { width: 6em; } .weather .sky svg { display: block; }
+.weather .temp { font-size: 2.8em; font-weight: 600; line-height: 1.1; }
+.weather .days { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6em; margin-top: 1.1em; padding-top: 1em; border-top: 1px solid rgba(255,255,255,.16); text-align: center; }
+.weather .days .sky { width: 2.6em; margin: .3em auto; }
+.todo strong { font-size: 1.2em; } .todo .head { margin-bottom: .5em; }
+.todo button { display: flex; align-items: center; gap: .7em; width: 100%; padding: .38em 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.todo u { flex: none; width: 1.15em; height: 1.15em; border: 2px solid var(--accent); border-radius: .35em; }
+.todo .done u { background: var(--accent); } .todo .done span { text-decoration: line-through; opacity: .55; }
+.clock-greeting .head { display: block; }

@@ -47,3 +47,9 @@ header { display: flex; gap: 8px; align-items: center; min-height: 38px; } #stat
 .field input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: #3a3a47; }
 .field input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; background: var(--red); }
 aside { scrollbar-width: thin; scrollbar-color: #3a3a47 transparent; }
+.mini { position: relative; background: linear-gradient(140deg, #3c3a4a, #23222c) !important; display: block !important; color: #fff; pointer-events: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.chips button { border: 0; border-radius: 8px; background: none; color: var(--dim); padding: 5px 9px; font-size: 13px; cursor: pointer; }
+.chips button:hover { color: var(--text); } .chips button[aria-pressed=true] { background: var(--field); color: var(--text); }
+.palettes { display: flex; flex-wrap: wrap; gap: 8px; } .palettes button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #555563; cursor: pointer; padding: 0; }
+.palettes button:hover { box-shadow: 0 0 0 2px var(--red); }

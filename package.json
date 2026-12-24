@@ -46,13 +46,17 @@
     }
   },
   "dependencies": {
+    "@fontsource-variable/dancing-script": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource-variable/montserrat": "^5.3.1",
     "@fontsource-variable/orbitron": "^5.3.1",
     "@fontsource-variable/playfair-display": "^5.3.1",
     "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
     "@fontsource/be-vietnam-pro": "^5.3.1",
-    "@fontsource/bebas-neue": "^5.3.1"
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/great-vibes": "^5.3.1",
+    "@fontsource/kaushan-script": "^5.3.1"
   },
   "devDependencies": {
     "electron": "^44.4.5",

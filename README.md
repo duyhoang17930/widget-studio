@@ -6,9 +6,10 @@ Hình nền động và widget cho desktop Linux, chỉnh trực tiếp trên gi
 
 ## Có gì
 
-- **15 loại hình nền:** gradient, ảnh, trình chiếu thư mục, video, trang web/HTML, ảnh bìa bài đang phát, phổ âm thanh, cực quang, sóng lụa, tinh vân, synthwave, hạt kết nối, bay giữa sao, tuyết/mưa/đom đóm, mưa ma trận. Ngoài ra có thể giữ hình nền hiện tại và chỉ dùng widget.
-- **Hậu kỳ:** độ sáng, tương phản, bão hòa, xoay màu, làm nhòe, tối viền, trôi theo chuột.
-- **9 widget:** trình phát nhạc (4 bố cục), đồng hồ, ngày tháng, thứ, chữ/trích dẫn, visualizer, hệ thống, lịch, ảnh. Kéo thả để đặt vị trí; đổi font, màu, cỡ, góc xoay, nền kính.
+- **15 loại hình nền:** gradient, ảnh, trình chiếu thư mục, video, trang web/HTML, ảnh bìa bài đang phát, phổ âm thanh, cực quang, sóng lụa, tinh vân, synthwave, hạt kết nối, bay giữa sao, tuyết/mưa/hoa anh đào/đom đóm, mưa ma trận. Ngoài ra có thể giữ hình nền hiện tại và chỉ dùng widget.
+- **Hậu kỳ:** độ sáng, tương phản, bão hòa, xoay màu, làm nhòe, tối viền, trôi theo chuột, phủ mưa/tuyết/hoa anh đào/đom đóm lên bất kỳ hình nền nào.
+- **11 widget, 34 mẫu có sẵn:** trình phát nhạc, đồng hồ, ngày tháng, thứ, chữ/trích dẫn, visualizer, thời tiết, việc cần làm, hệ thống, lịch, ảnh. Kéo thả để đặt vị trí; đổi font, màu, cỡ, góc xoay, nền kính.
+- **Bố cục và bộ màu:** thay toàn bộ widget hoặc đổi màu tất cả bằng một lần bấm, hình nền giữ nguyên.
 - **Preset:** 6 bộ có sẵn, tự lưu thêm, xuất và nhập bằng tệp JSON.
 - **Tiết kiệm tài nguyên:** giới hạn FPS, giảm độ phân giải hiệu ứng, tự dừng hình nền khi có cửa sổ toàn màn hình hoặc khi dùng pin. Video nặng được tạo một bản sao nhẹ (vừa màn hình, 900p hoặc 720p; cần `ffmpeg`), tệp gốc giữ nguyên.
 
@@ -32,6 +33,10 @@ Trên Ubuntu 24.04 trở lên, lần đầu cần chạy thêm `npm run setup:sa
 Đóng cửa sổ chỉnh sửa thì hình nền vẫn chạy. Mở lại hoặc thoát từ biểu tượng trên thanh hệ thống. Cấu hình nằm ở `~/.config/widget-studio/config.json`.
 
 `npm test` chạy kiểm thử, `npm run dist` đóng gói `.deb`.
+
+## Kết nối mạng
+
+App chỉ ra mạng khi bạn dùng thứ cần mạng: widget thời tiết gửi tên thành phố bạn nhập tới [Open-Meteo](https://open-meteo.com), hình nền web tải trang bạn chọn, và ảnh bìa tải từ địa chỉ trình phát nhạc cung cấp.
 
 ## Giới hạn
 

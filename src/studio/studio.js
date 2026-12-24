@@ -33,6 +33,8 @@
     if (text) showStatus.timer = setTimeout(() => showStatus(), 4000);
   };
   showStatus();
+  // The desktop can change things too: ticking off a to-do.
+  api.on("config", (c) => { config = c; settled = clone(c); stage.setConfig(c); render(); });
 
   // ---------- state ----------
   const past = [], future = [];
@@ -108,7 +110,7 @@
       if (value) row.append(el("button", { className: "btn", title: "Bỏ chọn", onclick: () => { update(""); render(); } }, "Bỏ"));
       return el("div", { className: "field" }, label, row);
     }
-    const input = prop.multiline ? el("textarea", { id, value }) : el("input", { id, type: "text", value, spellcheck: false, placeholder: "https://" });
+    const input = prop.multiline ? el("textarea", { id, value }) : el("input", { id, type: "text", value, spellcheck: false, placeholder: { url: "https://", city: "Ví dụ: Hà Nội" }[prop.key] || "" });
     input.oninput = () => update(input.value);
     return el("div", { className: "field" }, label, input);
   }
@@ -136,7 +138,7 @@
   const PLAIN = { none: "Trong suốt", image: "JPG, PNG, WebP", slideshow: "Thư mục", video: "MP4, WebM", web: "URL, HTML", cover: "Ảnh bìa" };
 
   // ---------- panels ----------
-  const TABS = { wallpaper: "Hình nền", widgets: "Widget", presets: "Preset", settings: "Cài đặt" };
+  const TABS = { wallpaper: "Hình nền", layouts: "Bố cục", widgets: "Widget", presets: "Preset", settings: "Cài đặt" };
   function select(id) {
     selected = id;
     for (const [key, node] of stage.nodes) node.el.classList.toggle("sel", key === id);
@@ -189,8 +191,68 @@
     changed(); render();
   }
   function addWidget(w) { config.widgets.push(w); changed(); select(w.id); render(); }
+  // Gallery pictures are the real widgets, mounted once with sample data and scaled to fit.
+  const SAMPLE = {
+    music: { status: "Paused", position: 74, length: 203, title: "Chiều nay mưa nhẹ", artist: "Widget Studio" },
+    cover: { accent: "#ff8a6b", src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#ff9a76"/><stop offset="1" stop-color="#6a3fb5"/></linearGradient></defs><rect width="90" height="90" fill="url(#g)"/><circle cx="62" cy="30" r="13" fill="#ffe0b8"/><path d="M0 68l26-24 20 18 16-12 28 22v18H0z" fill="#2b1a4d"/></svg>') },
+    audio: Array.from({ length: 48 }, (_, i) => 0.18 + 0.62 * Math.abs(Math.sin(i * 0.42 + 0.6) * Math.cos(i * 0.13)) * (1 - i / 90)),
+    sys: { cpu: 0.32, mem: { used: 11 * 2 ** 30, total: 32 * 2 ** 30 }, down: 2.4e6, up: 3.1e5 },
+    weather: { city: "Đà Lạt", temp: 19, feels: 18, humidity: 74, wind: 7, kind: "partly", night: false,
+      days: ["partly", "rain", "clear", "storm", "cloudy"].map((kind, i) => ({ date: `2026-01-0${i + 1}`, kind, max: 24 - i, min: 15 })) },
+  };
+  function mini(widgets, single) {
+    const thumb = el("div", { className: "thumb mini stage" }), front = el("div", { className: "widgets" });
+    thumb.append(front);
+    const fake = Object.assign(Object.create(Stage.prototype), { front, preview: true, nodes: new Map(), audio: SAMPLE.audio, sys: SAMPLE.sys,
+      live: { music: SAMPLE.music, cover: SAMPLE.cover }, sampleWeather: SAMPLE.weather });
+    fake.applyWidgets(widgets.map((w) => (single ? { ...w, x: 50, y: 50 } : w)));
+    const scale = () => {
+      if (!thumb.isConnected) return;
+      const w = thumb.clientWidth, h = thumb.clientHeight;
+      let k = h / 1080;
+      if (single) {
+        const node = [...fake.nodes.values()][0].el;
+        k = Math.min(1.1, (w * 0.84) / node.offsetWidth, (h * 0.8) / node.offsetHeight);
+      }
+      Object.assign(front.style, { width: `${w / k}px`, height: `${h / k}px`, transform: `scale(${k})` });
+    };
+    fake.onlayout = scale;
+    minis.push(scale);
+    return thumb;
+  }
+  let minis = [], group = "Tất cả";
+  const rescale = () => minis.forEach((f) => f());
+  document.fonts.addEventListener("loadingdone", rescale);
+  new ResizeObserver(rescale).observe($("library"));
+
+  function gallery() {
+    const names = ["Tất cả", ...new Set(S.STYLES.map((s) => s.group))];
+    const chips = el("div", { className: "chips" }, ...names.map((name) => {
+      const b = el("button", { onclick: () => { group = name; render(); } }, name);
+      b.setAttribute("aria-pressed", name === group);
+      return b;
+    }));
+    const tiles = S.STYLES.filter((s) => group === "Tất cả" || s.group === group).map((s) => el("button", { className: "tile", title: `Thêm ${s.name}`,
+      onclick: () => addWidget(S.makeWidget(s.type, {}, s.props)) }, mini([S.makeWidget(s.type, {}, s.props)], true), s.name));
+    return [chips, el("div", { className: "tiles" }, ...tiles)];
+  }
+  function palettes() {
+    return el("div", { className: "palettes" }, ...S.PALETTES.map((p) => {
+      const b = el("button", { title: p.name, onclick: () => {
+        for (const { props } of config.widgets) {
+          if (props.color) props.color = p.color;
+          if (props.accent) Object.assign(props, { accent: p.accent, coverAccent: false });
+          if (props.color2) props.color2 = p.accent;
+        }
+        changed(); render();
+        showStatus(`Đã đổi màu mọi widget sang “${p.name}”`);
+      } });
+      b.setAttribute("aria-label", p.name);
+      b.style.background = `linear-gradient(135deg, ${p.color} 50%, ${p.accent} 50%)`;
+      return b;
+    }));
+  }
   function widgetLibrary() {
-    const add = Object.entries(S.WIDGETS).map(([type, def]) => el("button", { className: "btn", onclick: () => addWidget(S.makeWidget(type)) }, def.name));
     // Topmost first, like any layers list.
     const rows = config.widgets.map((w, i) => {
       const move = () => { config.widgets.splice(i, 1); config.widgets.splice(i + 1, 0, w); changed(); render(); };
@@ -200,8 +262,22 @@
       row.append(el("button", { title: "Xóa", onclick: () => removeWidget(w.id) }, "✕"));
       return row;
     }).reverse();
-    return [el("h2", {}, "Widget"), el("h3", {}, "Thêm vào desktop"), el("div", { className: "adders" }, ...add), el("h3", {}, "Đang dùng"),
-      ...(rows.length ? rows : [el("p", { className: "hint" }, "Chưa có widget nào. Chọn một loại ở trên để thêm.")])];
+    return [el("h2", {}, "Widget"),
+      ...(rows.length ? [el("h3", {}, "Đang dùng"), ...rows, el("h3", {}, "Đổi màu tất cả"), palettes()] : []),
+      el("h3", {}, "Bấm để thêm"), ...gallery()];
+  }
+  function layoutLibrary() {
+    const use = (l) => {
+      const list = S.cleanPreset({ widgets: clone(l.widgets) }).widgets;
+      list.forEach((w) => { w.id = S.newId(); });
+      config.widgets = list;
+      select(null);
+      changed(); render();
+      showStatus(`Đã dùng bố cục “${l.name}”`);
+    };
+    const tiles = (list) => el("div", { className: "tiles" }, ...list.map((l) => el("button", { className: "tile", onclick: () => use(l) }, mini(l.widgets, false), l.name)));
+    return [el("h2", {}, "Bố cục"), el("p", { className: "hint" }, "Thay toàn bộ widget, giữ nguyên hình nền."), tiles(S.LAYOUTS), el("h3", {}, "Lấy từ preset"),
+      tiles([...S.PRESETS, ...config.presets])];
   }
   function widgetInspector() {
     const w = current();
@@ -261,14 +337,16 @@
     renderTabs();
     const lib = $("library"), ins = $("inspector"), keep = lib.scrollTop;
     const views = {
-      wallpaper: () => [wallpaperLibrary(), wallpaperInspector()], widgets: () => [widgetLibrary(), widgetInspector()],
+      wallpaper: () => [wallpaperLibrary(), wallpaperInspector()], widgets: () => [widgetLibrary(), widgetInspector()], layouts: () => [layoutLibrary(), widgetInspector()],
       presets: () => [presetLibrary(), presetInspector()],
       settings: () => [[el("h2", {}, "Cài đặt"), ...fields(S.SETTINGS, config.settings)],
         [el("h2", {}, "Chạy nền"), el("p", { className: "hint" }, "Đóng cửa sổ này thì hình nền và widget vẫn chạy. Mở lại, tạm dừng hoặc thoát từ biểu tượng trên thanh hệ thống.")]],
     };
+    minis = [];
     const [a, b] = views[tab]();
     lib.replaceChildren(...a);
     ins.replaceChildren(...b);
+    rescale();
     lib.scrollTop = render.tab === tab ? keep : 0;
     ins.scrollTop = 0;
     render.tab = tab;

@@ -164,9 +164,12 @@ void main(){ vec2 uv=gl_FragCoord.xy/res; vec3 c=scene(uv,(gl_FragCoord.xy-.5*re
     return (g, w, h, dt, p) => {
       t += dt * p.speed;
       fit(flakes, p.count, () => ({ x: R() * w, y: R() * h, s: 0.25 + R() * 0.75, o: R() * 6.28 }));
-      const sky = g.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, p.bg); sky.addColorStop(1, p.bg2);
-      g.fillStyle = sky; g.fillRect(0, 0, w, h);
+      if (p.clear) g.clearRect(0, 0, w, h);
+      else {
+        const sky = g.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, p.bg); sky.addColorStop(1, p.bg2);
+        g.fillStyle = sky; g.fillRect(0, 0, w, h);
+      }
       g.fillStyle = g.strokeStyle = p.c1;
       const step = dt * p.speed;
       for (const f of flakes) {
@@ -175,6 +178,16 @@ void main(){ vec2 uv=gl_FragCoord.xy/res; vec3 c=scene(uv,(gl_FragCoord.xy-.5*re
           f.x += vx * step; f.y += vy * step;
           g.globalAlpha = f.s * 0.45; g.lineWidth = f.s * 1.6;
           g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(f.x - vx * 0.022, f.y - vy * 0.022); g.stroke();
+        } else if (p.kind === "petals") {
+          f.x += (p.wind * 110 + 25 + Math.sin(t * 0.9 + f.o) * 35) * f.s * step; f.y += 70 * f.s * step;
+          const size = 13 * f.s;
+          g.save();
+          g.translate(f.x, f.y); g.rotate(t * 0.8 * f.s + f.o); g.scale(1, 0.45 + 0.5 * Math.abs(Math.sin(t * 1.1 + f.o)));
+          g.globalAlpha = 0.45 + f.s * 0.5;
+          g.beginPath(); g.moveTo(0, -size);
+          g.bezierCurveTo(size * 0.9, -size * 0.7, size * 0.8, size * 0.5, 0, size);
+          g.bezierCurveTo(-size * 0.8, size * 0.5, -size * 0.9, -size * 0.7, 0, -size);
+          g.fill(); g.restore();
         } else if (p.kind === "fireflies") {
           f.x += (Math.sin(t * 0.7 + f.o) * 26 + p.wind * 20) * step; f.y += Math.cos(t * 0.5 + f.o * 2) * 22 * step;
           const glow = Math.max(0, Math.sin(t * 1.3 + f.o * 3));
@@ -410,6 +423,7 @@ void main(){ vec2 uv=gl_FragCoord.xy/res; vec3 c=scene(uv,(gl_FragCoord.xy-.5*re
   }
 
   window.Scenes = {
+    overlay: snow,
     none: () => ({}), gradient, image, slideshow, video, web, cover, particles, starfield, snow, matrix, spectrum,
     ...Object.fromEntries(Object.entries(SHADERS).map(([k, v]) => [k, shader(v)])),
   };

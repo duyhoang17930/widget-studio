@@ -5,6 +5,8 @@ contextBridge.exposeInMainWorld("api", {
   init: () => ipcRenderer.invoke("init"),
   setConfig: (config) => ipcRenderer.invoke("config:set", config),
   music: (action, value) => ipcRenderer.invoke("music", action, value),
+  weather: (city) => ipcRenderer.invoke("weather", city),
+  todo: (id, index) => ipcRenderer.invoke("todo", id, index),
   region: () => ipcRenderer.invoke("region"),
   shape: (rects) => ipcRenderer.invoke("shape", rects),
   pick: (kind) => ipcRenderer.invoke("pick", kind),
