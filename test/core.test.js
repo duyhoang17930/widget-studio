@@ -1,0 +1,64 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("fs"), os = require("os"), path = require("path");
+const S = require("../src/shared/schema");
+const { parse } = require("../src/main/music");
+const { bands, SIZE, RATE, BANDS } = require("../src/main/audio");
+const { netBytes, memory } = require("../src/main/system");
+const { Store } = require("../src/main/store");
+
+test("a missing or damaged config becomes a complete valid one", () => {
+  for (const bad of [null, 5, "x", [], {}, { widgets: "no", wallpaper: { type: "constructor" } }]) {
+    const c = S.cleanConfig(bad);
+    assert.ok(S.WALLPAPERS[c.wallpaper.type]);
+    assert.ok(c.wallpaper.props[c.wallpaper.type]);
+    assert.ok(Array.isArray(c.widgets));
+  }
+});
+test("values are clamped, unknown widgets dropped, duplicate ids replaced", () => {
+  const c = S.cleanConfig({ wallpaper: { type: "aurora", props: { aurora: { speed: 99, c1: "red;}" } } },
+    widgets: [{ id: "a", type: "clock", x: -5 }, { id: "a", type: "clock" }, { type: "toString" }] });
+  assert.equal(c.wallpaper.props.aurora.speed, 4);
+  assert.equal(c.wallpaper.props.aurora.c1, "#cf2037");
+  assert.equal(c.widgets.length, 2);
+  assert.equal(c.widgets[0].x, 0);
+  assert.notEqual(c.widgets[0].id, c.widgets[1].id);
+});
+test("cleaning is stable", () => { const c = S.cleanConfig(null); assert.deepEqual(S.cleanConfig(c), c); });
+test("built-in presets already hold only valid values", () => {
+  for (const p of S.PRESETS) {
+    const c = S.cleanPreset(p);
+    assert.deepEqual(c.widgets, p.widgets);
+    assert.equal(c.wallpaper.type, p.wallpaper.type);
+  }
+});
+test("the playing player wins over a paused one", () => {
+  const rec = (...f) => f.join("\x1f") + "\x1e\n";
+  const out = rec("vlc", "Paused", "0", "1000000", "", "A", "", "") + rec("spotify", "Playing", "2500000", "9000000", "file:///x", "Tên | bài", "Ca sĩ", "");
+  const s = parse(out);
+  assert.equal(s.player, "spotify");
+  assert.equal(s.position, 2.5);
+  assert.equal(s.title, "Tên | bài");
+  assert.equal(parse(""), null);
+});
+test("a pure tone lands in the matching band", () => {
+  const f = 1000, tone = Float64Array.from({ length: SIZE }, (_, i) => 0.5 * Math.sin((2 * Math.PI * f * i) / RATE));
+  const v = bands(tone), top = v.indexOf(Math.max(...v)), expected = (Math.log(f / 40) / Math.log(250)) * BANDS;
+  assert.ok(Math.abs(top - expected) < 2, `${top} vs ${expected}`);
+  assert.ok(bands(new Float64Array(SIZE)).every((x) => x === 0));
+});
+test("system readings", () => {
+  assert.deepEqual(netBytes("h\n lo: 9 0 0 0 0 0 0 0 9\n eth0: 100 0 0 0 0 0 0 0 40 0\n docker0: 7 0 0 0 0 0 0 0 7\n"), { rx: 100, tx: 40 });
+  assert.deepEqual(memory("MemTotal: 10 kB\nMemAvailable: 4 kB\n"), { total: 10240, used: 6144 });
+});
+test("store round-trips and keeps an unreadable file", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ws-"));
+  const a = new Store(dir);
+  a.config.settings.fps = "60";
+  a.flush();
+  assert.equal(new Store(dir).config.settings.fps, "60");
+  fs.writeFileSync(path.join(dir, "config.json"), "{oops");
+  new Store(dir);
+  assert.equal(fs.readFileSync(path.join(dir, "config.json.broken"), "utf8"), "{oops");
+  fs.rmSync(dir, { recursive: true });
+});

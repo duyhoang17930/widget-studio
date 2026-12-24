@@ -1,0 +1,71 @@
+.stage { position: relative; overflow: hidden; }
+.stage * { box-sizing: border-box; }
+.fill { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.wallpaper { position: absolute; }
+.wallpaper .fill { overflow: hidden; }
+.wallpaper .drift { transition: transform .25s ease-out; overflow: visible; }
+.photo { background-position: center; background-repeat: no-repeat; width: auto; height: auto; }
+.kenburns { animation: kenburns 60s ease-in-out infinite alternate; }
+@keyframes kenburns { to { transform: scale(1.18) translate(1.5%, -1.5%); } }
+.vignette { pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, #000 125%); }
+.paused .kenburns, .paused .art { animation-play-state: paused !important; }
+
+.widgets { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.widget { position: absolute; width: max-content; font-family: "Be Vietnam Pro", sans-serif; line-height: 1.25; user-select: none; }
+.widget .body { --accent: #cf2037; }
+.widget .panel { padding: 22px 26px; border-radius: 22px; }
+.widget .accent { color: var(--accent); }
+.widget .bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.22); overflow: hidden; }
+.widget .bar i { display: block; height: 100%; border-radius: 4px; background: var(--accent); }
+.widget .empty { padding: 28px; border: 2px dashed rgba(255,255,255,.5); border-radius: 14px; }
+
+.music { display: flex; gap: 20px; align-items: center; }
+.music .art { flex: none; width: 124px; aspect-ratio: 1; border-radius: 10px; background: #1c1c24 center/cover; }
+.music .info { flex: 1; min-width: 0; }
+.music .now { font-size: 11px; font-weight: 600; letter-spacing: .32em; color: var(--accent); margin-bottom: 6px; }
+.music .title { font-size: 23px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music .artist { font-size: 15px; opacity: .68; min-height: 1.25em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.music .bar { margin-top: 14px; cursor: pointer; }
+.music .times { display: flex; justify-content: space-between; margin-top: 5px; font-size: 12px; opacity: .7; font-variant-numeric: tabular-nums; }
+.music .controls { display: flex; justify-content: center; align-items: center; gap: 26px; margin-top: 4px; }
+.music button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; opacity: .85; }
+.music button:hover { color: var(--accent); opacity: 1; }
+.music svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.music svg.solid { width: 27px; fill: currentColor; stroke: none; }
+.music-card { padding: 18px; border-radius: 24px; background: rgba(14,14,20,.62); border: 1px solid rgba(255,255,255,.1); }
+.music-card.panel { padding: 18px; }
+.music-card .now { display: none; }
+.music-vinyl { flex-direction: column; text-align: center; }
+.music-vinyl .info { width: 100%; }
+.music-vinyl .art { width: 68%; border-radius: 50%; border: 0; animation: spin 14s linear infinite paused;
+  box-shadow: 0 0 0 26px #0d0d10, 0 0 0 27px #2a2a30, 0 0 0 40px #0d0d10, 0 0 0 41px #2a2a30, 0 0 0 54px #0d0d10; margin: 56px; position: relative; }
+.music-vinyl .art::after { content: ""; position: absolute; inset: 45%; border-radius: 50%; background: #0d0d10; }
+.music-vinyl.playing .art { animation-play-state: running; }
+.music-vinyl .now { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.music-minimal { text-align: center; }
+.music-minimal .now { display: none; }
+
+.clock { line-height: .95; font-variant-numeric: tabular-nums; }
+.clock-stacked { text-align: center; }
+.clock .small { font-size: .28em; margin-top: .3em; opacity: .7; }
+.face { position: relative; width: 2.4em; height: 2.4em; border-radius: 50%; border: .025em solid currentColor; }
+.face u { position: absolute; inset: .08em calc(50% - .012em); }
+.face u::before { content: ""; display: block; width: .024em; height: .13em; background: currentColor; opacity: .6; }
+.face b { position: absolute; bottom: 50%; left: 50%; transform-origin: 50% 100%; border-radius: 1em; background: currentColor; }
+.face .hour { width: .06em; height: .6em; margin-left: -.03em; }
+.face .minute { width: .04em; height: .92em; margin-left: -.02em; }
+.face .second { width: .018em; height: 1em; margin-left: -.009em; background: var(--accent); }
+
+.date { text-align: right; }
+.date .day { font-size: 88px; font-weight: 900; line-height: 1; }
+.date .month { font-size: 30px; font-weight: 900; margin-left: 14px; }
+.date .line { font-size: 15px; } .date .week { opacity: .72; }
+.weekday { white-space: nowrap; line-height: 1.15; }
+.text { white-space: pre-line; max-width: 1500px; line-height: 1.55; }
+.system .row { display: flex; justify-content: space-between; font-size: 15px; font-variant-numeric: tabular-nums; white-space: pre; }
+.system .bar { margin: 6px 0 14px; } .system .bar i { transition: width .6s; }
+.calendar strong { display: block; font-size: 1.25em; margin-bottom: .6em; }
+.calendar .grid { display: grid; grid-template-columns: repeat(7, 2.3em); text-align: center; line-height: 2.1em; }
+.calendar em { font-style: normal; font-size: .85em; opacity: .55; }
+.calendar .today { background: var(--accent); border-radius: .6em; font-weight: 700; }

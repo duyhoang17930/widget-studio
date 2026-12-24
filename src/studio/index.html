@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; font-src file: data:; img-src file: data:; media-src file:; frame-src file: http: https:">
+<title>Widget Studio</title>
+<link rel="stylesheet" href="../stage/fonts.css"><link rel="stylesheet" href="../stage/stage.css"><link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<nav id="tabs" aria-label="Khu vực"></nav>
+<aside id="library"></aside>
+<main>
+  <header><span id="status" role="status"></span><button id="undo">Hoàn tác</button><button id="redo">Làm lại</button></header>
+  <div id="holder"><div id="frame"><div id="preview"></div><div id="overlay"><i id="gx"></i><i id="gy"></i></div></div></div>
+</main>
+<aside id="inspector"></aside>
+<script src="../shared/schema.js"></script><script src="../stage/scenes.js"></script><script src="../stage/widgets.js"></script><script src="../stage/stage.js"></script><script src="studio.js"></script>
+</body>
+</html>

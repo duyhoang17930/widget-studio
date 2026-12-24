@@ -1,0 +1,49 @@
+# Widget Studio
+
+Hình nền động và widget cho desktop Linux, chỉnh trực tiếp trên giao diện.
+
+![Trình chỉnh sửa](docs/screenshot.jpg)
+
+## Có gì
+
+- **15 loại hình nền:** gradient, ảnh, trình chiếu thư mục, video, trang web/HTML, ảnh bìa bài đang phát, phổ âm thanh, cực quang, sóng lụa, tinh vân, synthwave, hạt kết nối, bay giữa sao, tuyết/mưa/đom đóm, mưa ma trận. Ngoài ra có thể giữ hình nền hiện tại và chỉ dùng widget.
+- **Hậu kỳ:** độ sáng, tương phản, bão hòa, xoay màu, làm nhòe, tối viền, trôi theo chuột.
+- **9 widget:** trình phát nhạc (4 bố cục), đồng hồ, ngày tháng, thứ, chữ/trích dẫn, visualizer, hệ thống, lịch, ảnh. Kéo thả để đặt vị trí; đổi font, màu, cỡ, góc xoay, nền kính.
+- **Preset:** 6 bộ có sẵn, tự lưu thêm, xuất và nhập bằng tệp JSON.
+- **Tiết kiệm tài nguyên:** giới hạn FPS, giảm độ phân giải hiệu ứng, tự dừng hình nền khi có cửa sổ toàn màn hình hoặc khi dùng pin.
+
+## Yêu cầu
+
+Phiên X11 (đã thử trên Ubuntu, GNOME 46), Node.js 22 trở lên và:
+
+```bash
+sudo apt install playerctl pulseaudio-utils x11-utils
+```
+
+## Chạy
+
+```bash
+npm install
+npm start
+```
+
+Trên Ubuntu 24.04 trở lên, lần đầu cần chạy thêm `npm run setup:sandbox`. Lệnh này dùng `sudo` để cấp quyền cho sandbox của Electron.
+
+Đóng cửa sổ chỉnh sửa thì hình nền vẫn chạy. Mở lại hoặc thoát từ biểu tượng trên thanh hệ thống. Cấu hình nằm ở `~/.config/widget-studio/config.json`.
+
+`npm test` chạy kiểm thử, `npm run dist` đóng gói `.deb`.
+
+## Giới hạn
+
+- Chưa hỗ trợ Wayland.
+- Hình nền của app che các icon trên desktop. Chọn hình nền "Không dùng" nếu cần thấy icon.
+- Nhiều màn hình dùng chung một hình nền; widget chỉ hiện ở màn hình chính.
+- Một số trang web chặn nhúng nên không dùng làm hình nền được.
+- Không đọc được hình nền tải từ Wallpaper Engine.
+
+## Cấu trúc
+
+- `src/shared/schema.js`: khai báo mọi hình nền, widget và tùy chọn. Giao diện chỉnh sửa tự sinh từ đây.
+- `src/stage/`: phần vẽ, dùng chung cho desktop và khung xem trước.
+- `src/studio/`: trình chỉnh sửa.
+- `src/main/`: cửa sổ, nhạc, âm thanh, thông số hệ thống, lưu cấu hình.
