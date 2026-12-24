@@ -116,7 +116,7 @@ test("ignored titles are skipped and long pauses hidden", () => {
   const { Music } = require("../src/main/music");
   const rec = (...f) => f.join("\x1f") + "\x1e\n";
   const tab = rec("chrome", "Playing", "0", "0", "", "abc | TikTok", "", ""), song = rec("spotify", "Paused", "0", "0", "", "Bài", "", "");
-  const m = new Music();
+  const m = new Music({ stop() {} });
   m.configure({ ignore: " TikTok, ,facebook", idle: 5 });
   assert.equal(parse(tab, m.ignore), null);
   const p = parse(tab + song, m.ignore);
@@ -127,4 +127,16 @@ test("ignored titles are skipped and long pauses hidden", () => {
   const playing = { ...p, status: "Playing" };
   assert.equal(m.visible(playing, 400000), playing);
   assert.equal(m.visible(p, 500000), p);
+});
+test("windows helpers: netstat in any language, file urls", () => {
+  const { netstatBytes } = require("../src/main/system");
+  assert.deepEqual(netstatBytes("Interface Statistics\r\n\r\n                Received   Sent\r\n\r\nBytes       3853   994\r\nUnicast 1 2\r\n"), { rx: 3853, tx: 994 });
+  assert.deepEqual(netstatBytes(""), { rx: 0, tx: 0 });
+  global.window = {};
+  require("../src/stage/scenes");
+  const { fileUrl } = window.Util;
+  delete global.window;
+  assert.equal(fileUrl("/a b/c#.mp4"), "file:///a%20b/c%23.mp4");
+  assert.equal(fileUrl("C:\\Video ẩn\\x.mp4"), "file:///C:/Video%20%E1%BA%A9n/x.mp4");
+  assert.equal(fileUrl("\\\\nas\\v\\x.mp4"), "file://nas/v/x.mp4");
 });

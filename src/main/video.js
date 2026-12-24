@@ -3,9 +3,10 @@
 const { execFile, spawn } = require("child_process");
 const crypto = require("crypto");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
-const run = (cmd, args) => new Promise((resolve) => execFile(cmd, args, { timeout: 15000 }, (e, out) => resolve(e ? "" : out)));
+const run = (cmd, args) => new Promise((resolve) => execFile(cmd, args, { timeout: 15000, windowsHide: true }, (e, out) => resolve(e ? "" : out)));
 
 // Returns the ffmpeg filter to apply, or null when the file is already light enough.
 function plan({ width, height, fps }, maxHeight, maxFps) {
@@ -35,9 +36,10 @@ class VideoCache {
     if (!filter) { this.jobs.delete(id); this.failed.add(id); return src; }
     fs.mkdirSync(this.dir, { recursive: true });
     const tmp = path.join(this.dir, `${id}.part`);
-    const job = spawn("nice", ["-n", "19", "ffmpeg", "-v", "error", "-nostdin", "-y", "-i", `file:${src}`, "-map", "0:v:0", "-map", "0:a:0?",
+    const job = spawn("ffmpeg", ["-v", "error", "-nostdin", "-y", "-i", `file:${src}`, "-map", "0:v:0", "-map", "0:a:0?",
       "-vf", filter, "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-threads", "4",
-      "-c:a", "aac", "-movflags", "+faststart", "-f", "mp4", tmp], { stdio: "ignore" });
+      "-c:a", "aac", "-movflags", "+faststart", "-f", "mp4", tmp], { stdio: "ignore", windowsHide: true });
+    if (job.pid) try { os.setPriority(job.pid, os.constants.priority.PRIORITY_LOW); } catch {}
     this.jobs.set(id, job);
     let done = false;
     const end = (code) => {

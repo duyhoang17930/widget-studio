@@ -1,5 +1,4 @@
-// Captures what the speakers are playing (PulseAudio/PipeWire monitor) and turns it into frequency bands.
-const { spawn } = require("child_process");
+// Turns what the speakers are playing into frequency bands.
 const { EventEmitter } = require("events");
 
 const RATE = 22050, SIZE = 1024, HOP = 735, BANDS = 48;
@@ -45,26 +44,31 @@ function bands(samples) {
 }
 
 class Audio extends EventEmitter {
-  proc = null;
   wanted = false;
+  constructor(capture) { super(); this.capture = capture; }
   setEnabled(on) {
     if (on === this.wanted) return;
     this.wanted = on;
-    if (on) this.spawn();
+    if (on) this.start();
     else {
       clearTimeout(this.retry);
-      if (this.proc) this.proc.kill();
+      if (this.stop) this.stop();
     }
   }
-  spawn() {
-    if (this.proc) return;
+  start() {
+    if (this.stop) return;
     const ring = new Float64Array(SIZE);
     let pending = Buffer.alloc(0);
     let level = new Array(BANDS).fill(0);
-    let silent = false;
-    const proc = (this.proc = spawn("parec", ["-d", "@DEFAULT_MONITOR@", "--format=s16le", `--rate=${RATE}`,
-      "--channels=1", "--latency-msec=30", "--client-name=Widget Studio"], { stdio: ["ignore", "pipe", "ignore"] }));
-    proc.stdout.on("data", (chunk) => {
+    let silent = false, ended = false;
+    const onFrame = (samples) => {
+      const next = bands(samples);
+      level = level.map((old, i) => Math.max(next[i], old * 0.82 - 0.004, 0));
+      const quiet = level.every((v) => v < 0.005);
+      if (!(quiet && silent)) this.emit("data", level.map((v) => Math.round(v * 1000) / 1000));
+      silent = quiet;
+    };
+    const onPcm = (chunk) => {
       pending = Buffer.concat([pending, chunk]);
       // After a stall only the newest audio matters.
       if (pending.length > HOP * 2 * 6) pending = pending.subarray((pending.length - HOP * 2) & ~1);
@@ -72,22 +76,19 @@ class Audio extends EventEmitter {
         ring.copyWithin(0, HOP);
         for (let i = 0; i < HOP; i++) ring[SIZE - HOP + i] = pending.readInt16LE(i * 2) / 32768;
         pending = pending.subarray(HOP * 2);
-        const next = bands(ring);
-        level = level.map((old, i) => Math.max(next[i], old * 0.82 - 0.004, 0));
-        const quiet = level.every((v) => v < 0.005);
-        if (!(quiet && silent)) this.emit("data", level.map((v) => Math.round(v * 1000) / 1000));
-        silent = quiet;
+        onFrame(ring);
       }
-    });
-    let ended = false;
-    const end = () => {
+    };
+    const onEnd = (reason) => {
       if (ended) return;
       ended = true;
-      this.proc = null;
-      if (this.wanted) this.retry = setTimeout(() => this.wanted && this.spawn(), 3000);
+      this.stop = null;
+      this.lastEnd = reason;
+      clearTimeout(this.retry);
+      if (this.wanted) this.retry = setTimeout(() => this.wanted && this.start(), 3000);
     };
-    proc.on("error", end);
-    proc.on("exit", end);
+    const stop = this.capture({ onPcm, onFrame, onEnd });
+    if (!ended) this.stop = stop;
   }
 }
 module.exports = { Audio, bands, BANDS, SIZE, RATE };

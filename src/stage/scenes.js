@@ -4,7 +4,13 @@
 (function () {
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const rgba = (hex, a) => `rgba(${rgb(hex).map((c) => Math.round(c * 255)).join(",")},${a})`;
-  const fileUrl = (p) => (p ? "file://" + p.split("/").map(encodeURIComponent).join("/") : "");
+  const fileUrl = (p) => {
+    if (!p) return "";
+    const windows = /^([a-z]:)?[\\/]/i.test(p) && (p[1] === ":" || p.startsWith("\\\\"));
+    if (!windows) return "file://" + p.split("/").map(encodeURIComponent).join("/");
+    const parts = p.replace(/\\/g, "/").split("/").map((s, i) => (i === 0 ? s : encodeURIComponent(s)));
+    return (p[1] === ":" ? "file:///" : "file:") + parts.join("/");
+  };
   const FITS = { cover: "cover", contain: "contain", fill: "100% 100%" };
   const add = (host, tag, cls) => {
     const el = document.createElement(tag);

@@ -13,16 +13,27 @@ function playerctl(args) {
 
 // Prefers whichever player is actually playing, then a paused one.
 // Players whose title contains an ignored word (a TikTok tab, say) are skipped.
-function parse(stdout, ignore = []) {
-  const players = stdout.split(RS).map((r) => r.replace(/^\n/, "")).filter(Boolean).map((record) => {
+function choose(all, ignore = []) {
+  const players = all.filter((p) => !ignore.some((word) => p.title.toLowerCase().includes(word)));
+  return players.find((p) => p.status === "Playing") || players.find((p) => p.status === "Paused") || players[0] || null;
+}
+function read(stdout) {
+  return stdout.split(RS).map((r) => r.replace(/^\n/, "")).filter(Boolean).map((record) => {
     const [player, status, position, length, art, title, artist, album] = record.split(FS);
     return { player, status, position: Number(position) / 1e6 || 0, length: Number(length) / 1e6 || 0,
       art: art || "", title: title || "", artist: artist || "", album: album || "" };
-  }).filter((p) => !ignore.some((word) => p.title.toLowerCase().includes(word)));
-  return players.find((p) => p.status === "Playing") || players.find((p) => p.status === "Paused") || players[0] || null;
+  });
+}
+const parse = (stdout, ignore) => choose(read(stdout), ignore);
+
+class Playerctl {
+  async poll() { return read(await playerctl(["-a", "metadata", "--format", FORMAT])); }
+  control(player, action, value) { return playerctl(["-p", player, ...(action === "seek" ? ["position", String(value)] : [action])]); }
+  stop() {}
 }
 
 class Music extends EventEmitter {
+  constructor(backend) { super(); this.backend = backend; }
   state = null;
   target = null; // what the buttons control, even while a long-paused song is hidden
   ignore = [];
@@ -40,8 +51,9 @@ class Music extends EventEmitter {
   start() {
     const poll = this.poll = async () => {
       clearTimeout(this.timer);
-      this.target = parse(await playerctl(["-a", "metadata", "--format", FORMAT]), this.ignore);
+      this.target = choose(await this.backend.poll(), this.ignore);
       this.state = this.visible(this.target);
+      if (this.stopped) return;
       this.emit("change", this.state);
       this.timer = setTimeout(poll, this.slow ? 5000 : 1000);
     };
@@ -52,12 +64,11 @@ class Music extends EventEmitter {
     this.slow = on;
     if (!on) this.poll();
   }
-  stop() { clearTimeout(this.timer); }
+  stop() { this.stopped = true; clearTimeout(this.timer); this.backend.stop(); }
   async control(action, value) {
     if (!this.target) return;
-    const target = ["-p", this.target.player];
-    if (["previous", "play-pause", "next"].includes(action)) await playerctl([...target, action]);
-    else if (action === "seek" && Number.isFinite(value) && value >= 0) await playerctl([...target, "position", String(value)]);
+    const seek = action === "seek" && Number.isFinite(value) && value >= 0;
+    if (seek || ["previous", "play-pause", "next"].includes(action)) await this.backend.control(this.target.player, action, value);
   }
 }
-module.exports = { Music, parse, FORMAT };
+module.exports = { Music, Playerctl, parse, FORMAT };

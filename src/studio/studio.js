@@ -102,7 +102,7 @@
       return el("div", { className: "field" }, label, input);
     }
     if (prop.type === "file") {
-      const shown = el("span", {}, value ? value.split("/").pop() : "Chưa chọn");
+      const shown = el("span", {}, value ? value.split(/[\\/]/).pop() : "Chưa chọn");
       shown.title = value;
       const pick = el("button", { id, className: "btn" }, "Chọn");
       pick.onclick = async () => { const p = await api.pick(prop.kind); if (p) { update(p); render(); } };
@@ -299,6 +299,25 @@
     changed(); render();
     showStatus(`Đã áp dụng “${p.name}”`);
   }
+  // Without ffmpeg the page takes the picture itself, one video at a time.
+  const stills = new Map();
+  let stillQueue = Promise.resolve();
+  function still(src) {
+    if (!stills.has(src)) stills.set(src, (stillQueue = stillQueue.then(() => new Promise((resolve) => {
+      const v = document.createElement("video"), done = (url) => { clearTimeout(timer); v.removeAttribute("src"); v.load(); resolve(url); };
+      const timer = setTimeout(done, 5000, "");
+      v.muted = true;
+      v.onerror = () => done("");
+      v.onloadeddata = () => { v.currentTime = Math.min(1, v.duration / 2 || 0); };
+      v.onseeked = () => {
+        const c = document.createElement("canvas");
+        c.width = 360; c.height = Math.round((360 * v.videoHeight) / v.videoWidth) || 200;
+        try { c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); done(c.toDataURL("image/jpeg", 0.8)); } catch { done(""); }
+      };
+      v.src = Util.fileUrl(src);
+    }))));
+    return stills.get(src);
+  }
   function presetTile(p) {
     const { type, props } = p.wallpaper, src = (props[type] || {}).src;
     const picture = mini(p.widgets, false), plain = PLAIN[type] ? "" : thumb(type, props[type]);
@@ -310,7 +329,7 @@
     };
     node.querySelector(".thumb").replaceWith(picture);
     if (type === "image") show(src);
-    if (type === "video" && src) api.poster(src).then(show);
+    if (type === "video" && src) api.poster(src).then((file) => (file ? show(file) : still(src).then((url) => url && paint(`url("${url}") center/cover`))));
     return node;
   }
   function presetLibrary() {

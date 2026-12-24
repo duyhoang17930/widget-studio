@@ -8,7 +8,7 @@ const { Music } = require("./music");
 const { Audio } = require("./audio");
 const { System } = require("./system");
 const { VideoCache } = require("./video");
-const { Stacking, xprop } = require("./stacking");
+const platform = require("./platform");
 const { split } = require("./regions");
 const { Weather } = require("./weather");
 
@@ -23,7 +23,7 @@ app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
 // Memory: the wallpaper, widget and editor pages share one renderer process, no idle spare one is kept.
 app.commandLine.appendSwitch("process-per-site");
 app.commandLine.appendSwitch("enable-features", "NetworkServiceInProcess2");
-app.commandLine.appendSwitch("disable-features", "SpareRendererForSitePerProcess");
+app.commandLine.appendSwitch("disable-features", ["SpareRendererForSitePerProcess", ...platform.disabledFeatures].join(","));
 app.commandLine.appendSwitch("js-flags", "--optimize-for-size --max-semi-space-size=1");
 app.commandLine.appendSwitch("disk-cache-size", "20000000");
 
@@ -31,13 +31,12 @@ let store, studio, tray;
 let layers = []; // [{ role: "wallpaper" | "widgets", win }]
 let userPaused = false, autoPaused = false, widgetsHidden = false;
 const live = { music: null, cover: null, paused: false };
-const music = new Music();
-const audio = new Audio();
+const music = new Music(platform.music);
+const audio = new Audio(platform.captureAudio);
 audio.on("data", (levels) => { if (!live.paused) broadcast("audio", levels); });
 const weather = new Weather((url, options) => net.fetch(url, options));
-const stacking = new Stacking();
 const videos = new VideoCache(path.join(app.getPath("userData"), "video-cache"), (src) => broadcast("video", src));
-const system = new System((data) => broadcast("system", data));
+const system = new System(platform, (data) => broadcast("system", data));
 
 // ---------- messaging ----------
 function broadcast(channel, data, except) {
@@ -63,7 +62,7 @@ const prefs = () => ({ preload: path.join(SRC, "preload.js"), backgroundThrottli
 
 function createLayer(role, display, bounds = display.bounds) {
   const win = new BrowserWindow({
-    ...bounds, type: "desktop", frame: false, resizable: false, movable: false, show: false,
+    ...bounds, ...platform.windowOptions(role), frame: false, resizable: false, movable: false, show: false,
     skipTaskbar: true, hasShadow: false, transparent: role === "widgets",
     backgroundColor: role === "widgets" ? "#00000000" : "#000000",
     title: `Widget Studio ${role}`, webPreferences: prefs(),
@@ -78,7 +77,11 @@ function createLayer(role, display, bounds = display.bounds) {
     win.setBackgroundColor("#01000000");
     win.setBackgroundColor("#00000000");
   });
-  if (role === "wallpaper") win.once("ready-to-show", () => { win.showInactive(); win.setBounds(display.bounds); });
+  if (role === "wallpaper") win.once("ready-to-show", () => {
+    win.showInactive();
+    win.setBounds(display.bounds);
+    platform.attach(role, win, display.bounds);
+  });
   const layer = { role, win, display, bounds, ids: [] };
   win.on("closed", () => { layers = layers.filter((l) => l !== layer); });
   layers.push(layer);
@@ -121,7 +124,7 @@ function place({ win, bounds, shape }) {
   const now = win.getBounds();
   if (["x", "y", "width", "height"].some((k) => now[k] !== bounds[k])) win.setBounds(bounds);
   win.setShape(shape);
-  if (!win.isVisible()) { win.showInactive(); win.setBounds(bounds); win.setShape(shape); }
+  if (!win.isVisible()) { win.showInactive(); win.setBounds(bounds); win.setShape(shape); platform.attach("widgets", win, bounds); }
 }
 const arrangeSoon = () => { regionTimer = regionTimer || setTimeout(arrange, 100); };
 function rebuildLayers() {
@@ -164,13 +167,7 @@ let autostart = null;
 function setAutostart(on) {
   if (on === autostart) return;
   autostart = on;
-  const file = path.join(app.getPath("appData"), "autostart", "widget-studio.desktop");
-  if (!on) return fs.rmSync(file, { force: true });
-  const quote = (s) => `"${s.replace(/(["`$\\])/g, "\\$1").replace(/%/g, "%%")}"`;
-  const command = [process.execPath, ...(app.isPackaged ? [] : [app.getAppPath()])].map(quote).join(" ");
-  const entry = `[Desktop Entry]\nType=Application\nName=Widget Studio\nExec=${command} --hidden\nTerminal=false\nX-GNOME-Autostart-enabled=true\n`;
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, entry);
+  platform.setAutostart(on);
 }
 
 // ---------- cover art ----------
@@ -182,7 +179,8 @@ async function loadCover(url) {
     const res = await net.fetch(url, { signal: AbortSignal.timeout(6000) });
     if (!res.ok) return null;
     bytes = Buffer.from(await res.arrayBuffer());
-  } else return null;
+  } else if (url.startsWith("data:image/")) bytes = Buffer.from(url.slice(url.indexOf(",") + 1), "base64");
+  else return null;
   if (bytes.length > 15e6) return null;
   let image = nativeImage.createFromBuffer(bytes);
   if (image.isEmpty()) {
@@ -220,22 +218,11 @@ music.on("change", (state) => {
 });
 
 // ---------- auto pause ----------
-const ids = (role) => layers.filter((l) => l.role === role && l.win.isVisible()).map((l) => l.win.getNativeWindowHandle().readUInt32LE(0));
+const shown = (role) => layers.filter((l) => l.role === role && l.win.isVisible()).map((l) => l.win);
 async function checkPause() {
   const { pause, battery } = store.config.settings;
-  let result = battery && powerMonitor.isOnBatteryPower();
-  const root = await xprop(["-root", "_NET_ACTIVE_WINDOW", "_NET_CLIENT_LIST_STACKING"]);
-  const [active = "", order = ""] = root.split("\n");
-  await stacking.fix(order.slice(order.indexOf("#")), ids("wallpaper"), ids("widgets"));
-  if (!result && pause !== "never") {
-    const id = (active.match(/0x[0-9a-f]+/i) || [])[0];
-    if (id && !/^0x0+$/.test(id)) {
-      const state = await xprop(["-id", id, "_NET_WM_STATE"]);
-      const hidden = state.includes("_HIDDEN");
-      const maximized = state.includes("MAXIMIZED_VERT") && state.includes("MAXIMIZED_HORZ");
-      result = !hidden && (state.includes("_FULLSCREEN") || (pause === "maximized" && maximized));
-    }
-  }
+  const covered = await platform.check(pause, { wallpapers: shown("wallpaper"), widgets: shown("widgets"), rebuild: rebuildLayers }).catch(() => false);
+  const result = covered || (battery && powerMonitor.isOnBatteryPower());
   autoPaused = Boolean(result);
   // Widgets are covered too, unless the pause is only about the battery.
   music.setSlow(autoPaused && !(battery && powerMonitor.isOnBatteryPower()) && !studio);
@@ -352,7 +339,7 @@ handle("preset:import", async () => {
 // ---------- lifecycle ----------
 app.on("second-instance", (_, argv) => { if (!argv.includes("--hidden")) openStudio(); });
 app.on("window-all-closed", () => {}); // keeps running in the tray
-app.on("will-quit", () => { audio.setEnabled(false); music.stop(); videos.stop(); if (store) store.flush(); });
+app.on("will-quit", () => { audio.setEnabled(false); music.stop(); videos.stop(); platform.quit(); if (store) store.flush(); });
 app.whenReady().then(() => {
   store = new Store(app.getPath("userData"));
   buildTray();

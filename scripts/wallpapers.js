@@ -8,9 +8,14 @@ const { Store } = require("../src/main/store");
 
 const home = process.env.WALLPAPERS_HOME || os.homedir();
 const videos = path.join(home, "Videos", "Widget Studio");
-const configDir = path.join(home, ".config", "widget-studio");
+const windows = process.platform === "win32";
+const configDir = windows && process.env.APPDATA && home === os.homedir()
+  ? path.join(process.env.APPDATA, "widget-studio") : path.join(home, ".config", "widget-studio");
+const running = () => (windows
+  ? String(spawnSync("tasklist", ["/FI", "IMAGENAME eq Widget Studio.exe"]).stdout).includes("Widget Studio.exe")
+  : spawnSync("pgrep", ["-f", "(/opt/Widget Studio/widget-studio|dist/electron .*widget-studio)"]).status === 0);
 
-if (home === os.homedir() && spawnSync("pgrep", ["-f", "(/opt/Widget Studio/widget-studio|dist/electron .*widget-studio)"]).status === 0) {
+if (home === os.homedir() && running()) {
   console.error("Hãy thoát Widget Studio từ khay hệ thống rồi chạy lại, nếu không app sẽ ghi đè preset.");
   process.exit(1);
 }
@@ -28,7 +33,7 @@ let added = 0;
 for (const preset of require("../presets/wallpapers.json")) {
   if (config.presets.some((p) => p.name === preset.name)) continue;
   const video = preset.wallpaper.props.video;
-  if (video) video.src = video.src.replace(/^~/, home);
+  if (video) video.src = path.normalize(video.src.replace(/^~/, () => home));
   config.presets.push(preset);
   added++;
 }

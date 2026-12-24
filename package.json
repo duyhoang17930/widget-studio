@@ -1,15 +1,16 @@
 {
   "name": "widget-studio",
   "productName": "Widget Studio",
-  "version": "0.2.1",
-  "description": "Live wallpaper and desktop widgets for Linux, customised from a visual editor",
+  "version": "0.3.0",
+  "description": "Live wallpaper and desktop widgets for Linux and Windows, customised from a visual editor",
   "main": "src/main/main.js",
   "scripts": {
     "start": "node scripts/start.js",
     "setup:sandbox": "sudo chown root:root node_modules/electron/dist/chrome-sandbox && sudo chmod 4755 node_modules/electron/dist/chrome-sandbox",
     "test": "node --test test/*.test.js",
     "dist": "electron-builder --linux deb",
-    "wallpapers": "node scripts/wallpapers.js"
+    "wallpapers": "node scripts/wallpapers.js",
+    "dist:win": "electron-builder --win nsis --publish never"
   },
   "author": "duyhoang17930 <154894788+duyhoang17930@users.noreply.github.com>",
   "homepage": "https://github.com/duyhoang17930/widget-studio",
@@ -24,7 +25,11 @@
     ],
     "linux": {
       "category": "Utility",
-      "icon": "assets/icon.png"
+      "icon": "assets/icon.png",
+      "files": [
+        "!node_modules/koffi/**",
+        "!node_modules/@koromix/**"
+      ]
     },
     "deb": {
       "depends": [
@@ -44,6 +49,26 @@
       "recommends": [
         "ffmpeg"
       ]
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "files": [
+        "!node_modules/koffi/{src,vendor,doc}/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "widget-studio-setup-${version}.${ext}"
     }
   },
   "dependencies": {
@@ -57,7 +82,8 @@
     "@fontsource/be-vietnam-pro": "^5.3.1",
     "@fontsource/bebas-neue": "^5.3.1",
     "@fontsource/great-vibes": "^5.3.1",
-    "@fontsource/kaushan-script": "^5.3.1"
+    "@fontsource/kaushan-script": "^5.3.1",
+    "koffi": "^3.5.1"
   },
   "devDependencies": {
     "electron": "^44.4.5",
