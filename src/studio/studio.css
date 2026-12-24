@@ -53,3 +53,4 @@ aside { scrollbar-width: thin; scrollbar-color: #3a3a47 transparent; }
 .chips button:hover { color: var(--text); } .chips button[aria-pressed=true] { background: var(--field); color: var(--text); }
 .palettes { display: flex; flex-wrap: wrap; gap: 8px; } .palettes button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid #555563; cursor: pointer; padding: 0; }
 .palettes button:hover { box-shadow: 0 0 0 2px var(--red); }
+.tiles { align-items: start; }

@@ -298,7 +298,19 @@
     changed(); render();
     showStatus(`Đã áp dụng “${p.name}”`);
   }
-  const presetTile = (p) => tile(p.name, PLAIN[p.wallpaper.type] ? "" : thumb(p.wallpaper.type), PLAIN[p.wallpaper.type], false, () => applyPreset(p));
+  function presetTile(p) {
+    const { type, props } = p.wallpaper, src = (props[type] || {}).src;
+    const node = tile(p.name, PLAIN[type] ? "" : thumb(type), PLAIN[type], type === config.wallpaper.type && Boolean(src) && src === config.wallpaper.props[type].src, () => applyPreset(p));
+    const show = (file) => {
+      if (!file) return;
+      const box = node.querySelector(".thumb");
+      box.textContent = "";
+      box.style.background = `url("${Util.fileUrl(file)}") center/cover`;
+    };
+    if (type === "image") show(src);
+    if (type === "video" && src) api.poster(src).then(show);
+    return node;
+  }
   function presetLibrary() {
     return [el("h2", {}, "Preset"), el("h3", {}, "Có sẵn"), el("div", { className: "tiles" }, ...S.PRESETS.map(presetTile)),
       el("h3", {}, "Của bạn"), config.presets.length ? el("div", { className: "tiles" }, ...config.presets.map(presetTile))

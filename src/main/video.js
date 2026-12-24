@@ -51,6 +51,18 @@ class VideoCache {
     job.on("exit", end);
     return src;
   }
+  // A small still of the video for the editor, or null.
+  async poster(src) {
+    if (!path.isAbsolute(src)) return null;
+    let st;
+    try { st = await fs.promises.stat(src); } catch { return null; }
+    const out = path.join(this.dir, `${crypto.createHash("sha1").update([src, st.size, st.mtimeMs].join("|")).digest("hex")}.jpg`);
+    if (!fs.existsSync(out)) {
+      fs.mkdirSync(this.dir, { recursive: true });
+      await run("ffmpeg", ["-v", "error", "-nostdin", "-y", "-ss", "1", "-i", `file:${src}`, "-frames:v", "1", "-vf", "scale=360:-2", out]);
+    }
+    return fs.existsSync(out) ? out : null;
+  }
   stop() { for (const job of this.jobs.values()) if (job) job.kill(); }
 }
 module.exports = { VideoCache, plan };

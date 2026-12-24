@@ -324,6 +324,7 @@ handle("video", (_, src) => {
   const tallest = Math.max(...screen.getAllDisplays().map((d) => Math.round(d.bounds.height * d.scaleFactor)));
   return videos.best(String(src), video === "screen" ? tallest : Math.min(tallest, Number(video)), Number(fps));
 });
+handle("poster", (_, src) => videos.poster(String(src)));
 handle("preset:export", async (_, preset) => {
   const clean = cleanPreset(preset);
   const r = await dialog.showSaveDialog(studio, { defaultPath: `${clean.name.replace(/[/\\]/g, "-")}.widgetstudio.json` });
