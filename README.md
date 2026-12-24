@@ -1,6 +1,6 @@
 # Widget Studio
 
-Hình nền động và widget cho desktop Linux, chỉnh trực tiếp trên giao diện.
+Hình nền động và widget cho desktop Linux và Windows, chỉnh trực tiếp trên giao diện.
 
 ![Trình chỉnh sửa](docs/screenshot.jpg)
 
@@ -21,7 +21,7 @@ Dành cho Windows 10/11 64-bit. Tải `widget-studio-setup-<phiên bản>.exe` �
 - **Preset:** 12 bộ có sẵn, tự lưu thêm, xuất và nhập bằng tệp JSON.
 - **Tiết kiệm tài nguyên:** giới hạn FPS, giảm độ phân giải hiệu ứng, tự dừng hình nền khi có cửa sổ toàn màn hình hoặc khi dùng pin. Video nặng được tạo một bản sao nhẹ (vừa màn hình, 900p hoặc 720p; cần `ffmpeg`), tệp gốc giữ nguyên.
 
-## Yêu cầu
+## Yêu cầu trên Linux
 
 Phiên X11 (đã thử trên Ubuntu, GNOME 46), Node.js 22 trở lên và:
 
@@ -29,7 +29,7 @@ Phiên X11 (đã thử trên Ubuntu, GNOME 46), Node.js 22 trở lên và:
 sudo apt install playerctl pulseaudio-utils x11-utils python3 ffmpeg
 ```
 
-## Chạy
+## Chạy trên Linux
 
 ```bash
 npm install
@@ -59,8 +59,8 @@ App chỉ ra mạng khi bạn dùng thứ cần mạng: widget thời tiết g�
 
 ## Giới hạn
 
-- Chưa hỗ trợ Wayland.
-- Icon trên desktop chỉ được giữ phía trên hình nền với GNOME (extension Desktop Icons NG).
+- Trên Linux chưa hỗ trợ Wayland.
+- Trên Linux, icon desktop chỉ được giữ phía trên hình nền với GNOME (extension Desktop Icons NG).
 - Nhiều màn hình dùng chung một hình nền; widget chỉ hiện ở màn hình chính.
 - Một số trang web chặn nhúng nên không dùng làm hình nền được.
 - Không đọc được hình nền tải từ Wallpaper Engine.
