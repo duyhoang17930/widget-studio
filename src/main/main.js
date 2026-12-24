@@ -1,5 +1,4 @@
 const { app, BrowserWindow, ipcMain, screen, dialog, Tray, Menu, nativeImage, net, powerMonitor } = require("electron");
-const { execFile } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const { fileURLToPath, pathToFileURL } = require("url");
@@ -8,15 +7,23 @@ const { Store } = require("./store");
 const { Music } = require("./music");
 const { Audio } = require("./audio");
 const { System } = require("./system");
+const { VideoCache } = require("./video");
+const { Stacking, xprop } = require("./stacking");
 
 const SRC = path.join(__dirname, "..");
 const ASSETS = path.join(SRC, "..", "assets");
 const IMAGE = /\.(jpe?g|png|webp|gif|avif|bmp|svg)$/i;
 
-if (process.env.WIDGET_STUDIO_DATA) app.setPath("userData", process.env.WIDGET_STUDIO_DATA);
+app.setPath("userData", process.env.WIDGET_STUDIO_DATA || path.join(app.getPath("appData"), "widget-studio"));
 if (!app.requestSingleInstanceLock()) app.exit(0);
 // Wallpaper videos with sound have to start without a click.
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");
+// Memory: the wallpaper, widget and editor pages share one renderer process, no idle spare one is kept.
+app.commandLine.appendSwitch("process-per-site");
+app.commandLine.appendSwitch("enable-features", "NetworkServiceInProcess2");
+app.commandLine.appendSwitch("disable-features", "SpareRendererForSitePerProcess");
+app.commandLine.appendSwitch("js-flags", "--optimize-for-size --max-semi-space-size=1");
+app.commandLine.appendSwitch("disk-cache-size", "20000000");
 
 let store, studio, tray;
 let layers = []; // [{ role: "wallpaper" | "widgets", win }]
@@ -25,6 +32,8 @@ const live = { music: null, cover: null, paused: false };
 const music = new Music();
 const audio = new Audio();
 audio.on("data", (levels) => { if (!live.paused) broadcast("audio", levels); });
+const stacking = new Stacking();
+const videos = new VideoCache(path.join(app.getPath("userData"), "video-cache"), (src) => broadcast("video", src));
 const system = new System((data) => broadcast("system", data));
 
 // ---------- messaging ----------
@@ -37,6 +46,7 @@ function refreshPaused() {
   const paused = userPaused || autoPaused;
   if (paused === live.paused) return;
   live.paused = paused;
+  updateSources();
   broadcast("paused", paused);
 }
 
@@ -85,12 +95,17 @@ function openStudio() {
 // ---------- config ----------
 const usesParallax = () => store.config.wallpaper.effects.parallax > 0;
 function applyConfig(previousType) {
-  const { wallpaper, widgets, settings } = store.config;
+  const { wallpaper, settings } = store.config;
   if (previousType !== undefined && (previousType === "none") !== (wallpaper.type === "none")) rebuildLayers();
-  const props = wallpaper.props[wallpaper.type];
-  audio.setEnabled(wallpaper.type === "spectrum" || props.audio > 0 || widgets.some((w) => w.type === "visualizer"));
-  system.setEnabled(widgets.some((w) => w.type === "system"));
+  updateSources();
   setAutostart(settings.autostart);
+}
+// Nothing is captured or measured unless something on screen shows it.
+function updateSources() {
+  const { wallpaper, widgets } = store.config;
+  const props = wallpaper.props[wallpaper.type];
+  audio.setEnabled(!live.paused && (wallpaper.type === "spectrum" || props.audio > 0 || widgets.some((w) => w.type === "visualizer")));
+  system.setEnabled(!live.paused && widgets.some((w) => w.type === "system"));
 }
 let autostart = null;
 function setAutostart(on) {
@@ -122,8 +137,9 @@ async function loadCover(url) {
     const mime = bytes.subarray(8, 12).toString("latin1") === "WEBP" ? "image/webp" : null;
     return mime && { src: `data:${mime};base64,${bytes.toString("base64")}`, accent: null };
   }
-  if (image.getSize().width > 640) image = image.resize({ width: 640 });
-  return { src: image.toDataURL(), accent: accentOf(image) };
+  if (image.getSize().width > 400) image = image.resize({ width: 400 });
+  // JPEG, not the much larger PNG that toDataURL gives: every window holds a copy of this string.
+  return { src: `data:image/jpeg;base64,${image.toJPEG(88).toString("base64")}`, accent: accentOf(image) };
 }
 // The most vivid common colour, lifted so it stays readable on a dark background.
 function accentOf(image) {
@@ -151,12 +167,15 @@ music.on("change", (state) => {
 });
 
 // ---------- auto pause ----------
-const xprop = (args) => new Promise((resolve) => execFile("xprop", args, { timeout: 2000 }, (e, out) => resolve(e ? "" : out)));
+const ids = (role) => layers.filter((l) => l.role === role && l.win.isVisible()).map((l) => l.win.getNativeWindowHandle().readUInt32LE(0));
 async function checkPause() {
   const { pause, battery } = store.config.settings;
   let result = battery && powerMonitor.isOnBatteryPower();
+  const root = await xprop(["-root", "_NET_ACTIVE_WINDOW", "_NET_CLIENT_LIST_STACKING"]);
+  const [active = "", order = ""] = root.split("\n");
+  await stacking.fix(order.slice(order.indexOf("#")), ids("wallpaper"), ids("widgets"));
   if (!result && pause !== "never") {
-    const id = ((await xprop(["-root", "_NET_ACTIVE_WINDOW"])).match(/0x[0-9a-f]+/i) || [])[0];
+    const id = (active.match(/0x[0-9a-f]+/i) || [])[0];
     if (id && !/^0x0+$/.test(id)) {
       const state = await xprop(["-id", id, "_NET_WM_STATE"]);
       const hidden = state.includes("_HIDDEN");
@@ -165,6 +184,8 @@ async function checkPause() {
     }
   }
   autoPaused = Boolean(result);
+  // Widgets are covered too, unless the pause is only about the battery.
+  music.setSlow(autoPaused && !(battery && powerMonitor.isOnBatteryPower()) && !studio);
   refreshPaused();
   setTimeout(checkPause, 1500);
 }
@@ -239,6 +260,11 @@ handle("folder", async (_, dir) => {
     return names.filter((n) => IMAGE.test(n)).sort().slice(0, 2000).map((n) => pathToFileURL(path.join(dir, n)).href);
   } catch { return []; }
 });
+handle("video", (_, src) => {
+  if (!store.config.settings.optimize) return src;
+  const tallest = Math.max(...screen.getAllDisplays().map((d) => Math.round(d.bounds.height * d.scaleFactor)));
+  return videos.best(String(src), tallest, Number(store.config.settings.fps));
+});
 handle("preset:export", async (_, preset) => {
   const clean = cleanPreset(preset);
   const r = await dialog.showSaveDialog(studio, { defaultPath: `${clean.name.replace(/[/\\]/g, "-")}.widgetstudio.json` });
@@ -259,7 +285,7 @@ handle("preset:import", async () => {
 // ---------- lifecycle ----------
 app.on("second-instance", (_, argv) => { if (!argv.includes("--hidden")) openStudio(); });
 app.on("window-all-closed", () => {}); // keeps running in the tray
-app.on("will-quit", () => { audio.setEnabled(false); music.stop(); if (store) store.flush(); });
+app.on("will-quit", () => { audio.setEnabled(false); music.stop(); videos.stop(); if (store) store.flush(); });
 app.whenReady().then(() => {
   store = new Store(app.getPath("userData"));
   buildTray();

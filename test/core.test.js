@@ -62,3 +62,16 @@ test("store round-trips and keeps an unreadable file", () => {
   assert.equal(fs.readFileSync(path.join(dir, "config.json.broken"), "utf8"), "{oops");
   fs.rmSync(dir, { recursive: true });
 });
+test("video copies are made only for files heavier than the screen needs", () => {
+  const { plan } = require("../src/main/video");
+  assert.equal(plan({ width: 3840, height: 2160, fps: 60 }, 1080, 30), "scale=-2:1080,fps=30");
+  assert.equal(plan({ width: 1920, height: 1080, fps: 30 }, 1080, 30), null);
+  assert.equal(plan({ width: 1920, height: 1080, fps: 60 }, 1080, 30), "fps=30");
+});
+test("layers are reordered only when they are wrong", () => {
+  const { moves } = require("../src/main/stacking");
+  assert.deepEqual(moves([1, 2, 3], 2, [1], [3]), []);
+  assert.deepEqual(moves([2, 1, 3], 2, [1], [3]), [[1, 2, 1]]);
+  assert.deepEqual(moves([1, 3, 2], 2, [1], [3]), [[3, 2, 0]]);
+  assert.deepEqual(moves([1, 3], 2, [1], [3]), []);
+});

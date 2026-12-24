@@ -282,20 +282,78 @@ void main(){ vec2 uv=gl_FragCoord.xy/res; vec3 c=scene(uv,(gl_FragCoord.xy-.5*re
     return { changed, pause: (on) => { paused = on; }, destroy() { dead = true; clearTimeout(timer); } };
   }
   function video(host, ctx) {
-    const el = add(host, "video", "fill");
-    el.loop = true;
-    let src = null, paused = false;
-    const play = () => { if (!paused && src) el.play().catch(() => {}); };
-    const changed = () => {
+    let el = null, src = null, file = null, paused = false, still = null, timer, resumeAt = 0;
+    const style = () => {
+      if (!el) return;
       const p = ctx.p;
       el.muted = ctx.preview || p.volume === 0;
       el.volume = p.volume / 100;
       el.style.objectFit = p.fit;
-      if (src !== p.src) { src = p.src; if (src) el.src = fileUrl(src); else el.removeAttribute("src"); play(); }
       el.playbackRate = el.defaultPlaybackRate = p.rate;
     };
+    const drop = () => { if (el) { el.pause(); el.removeAttribute("src"); el.load(); el.remove(); el = null; } };
+    const open = () => {
+      drop();
+      if (!file) return;
+      el = document.createElement("video");
+      el.className = "fill";
+      el.loop = true;
+      el.src = fileUrl(file);
+      host.prepend(el);
+      style();
+      if (resumeAt) el.currentTime = resumeAt;
+      // The frozen frame stays on top until the video has a picture again.
+      el.addEventListener("playing", () => { if (still) { still.remove(); still = null; } }, { once: true });
+      if (!paused) el.play().catch(() => {});
+    };
+    // A paused decoder still holds its frames, so after a while keep one picture and let the rest go.
+    const release = () => {
+      if (!paused || !el || el.readyState < 2) return;
+      resumeAt = el.currentTime;
+      const w = Math.min(el.videoWidth, Math.round(host.clientWidth * devicePixelRatio)), h = Math.round((w * el.videoHeight) / el.videoWidth);
+      const canvas = new OffscreenCanvas(w, h), from = el;
+      canvas.getContext("2d").drawImage(el, 0, 0, w, h);
+      // As a JPEG the browser can throw the decoded pixels away again; a canvas would keep them.
+      canvas.convertToBlob({ type: "image/jpeg", quality: 0.9 }).then(async (blob) => {
+        canvas.width = canvas.height = 1;
+        const img = new Image();
+        img.className = "fill";
+        img.style.objectFit = ctx.p.fit;
+        img.src = URL.createObjectURL(blob);
+        await img.decode().catch(() => {});
+        URL.revokeObjectURL(img.src);
+        if (!paused || el !== from) return;
+        if (still) still.remove();
+        still = img;
+        host.append(img);
+        drop();
+      });
+    };
+    const load = async () => {
+      const wanted = src, best = wanted ? await window.api.video(wanted) : "";
+      if (src !== wanted || best === file) return;
+      if (el) resumeAt = file ? el.currentTime : 0;
+      file = best;
+      if (!(paused && still)) open();
+    };
+    const changed = () => {
+      if (src !== ctx.p.src) { src = ctx.p.src; resumeAt = 0; drop(); file = null; if (still) { still.remove(); still = null; } load(); }
+      if (still) still.style.objectFit = ctx.p.fit;
+      style();
+    };
     changed();
-    return { changed, pause(on) { paused = on; if (on) el.pause(); else play(); }, destroy() { el.pause(); el.removeAttribute("src"); el.load(); } };
+    return {
+      changed,
+      videoReady(done) { if (done === src) load(); },
+      pause(on) {
+        paused = on;
+        clearTimeout(timer);
+        if (on) { if (el) el.pause(); timer = setTimeout(release, 5000); }
+        else if (el) el.play().catch(() => {});
+        else open();
+      },
+      destroy() { clearTimeout(timer); src = null; drop(); },
+    };
   }
   function web(host, ctx) {
     let current = null, timer;

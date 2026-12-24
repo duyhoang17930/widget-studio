@@ -24,12 +24,18 @@ function parse(stdout) {
 class Music extends EventEmitter {
   state = null;
   start() {
-    const poll = async () => {
+    const poll = this.poll = async () => {
+      clearTimeout(this.timer);
       this.state = parse(await playerctl(["-a", "metadata", "--format", FORMAT]));
       this.emit("change", this.state);
-      this.timer = setTimeout(poll, 1000);
+      this.timer = setTimeout(poll, this.slow ? 5000 : 1000);
     };
     poll();
+  }
+  setSlow(on) {
+    if (Boolean(this.slow) === on) return;
+    this.slow = on;
+    if (!on) this.poll();
   }
   stop() { clearTimeout(this.timer); }
   async control(action, value) {

@@ -10,14 +10,14 @@ Hình nền động và widget cho desktop Linux, chỉnh trực tiếp trên gi
 - **Hậu kỳ:** độ sáng, tương phản, bão hòa, xoay màu, làm nhòe, tối viền, trôi theo chuột.
 - **9 widget:** trình phát nhạc (4 bố cục), đồng hồ, ngày tháng, thứ, chữ/trích dẫn, visualizer, hệ thống, lịch, ảnh. Kéo thả để đặt vị trí; đổi font, màu, cỡ, góc xoay, nền kính.
 - **Preset:** 6 bộ có sẵn, tự lưu thêm, xuất và nhập bằng tệp JSON.
-- **Tiết kiệm tài nguyên:** giới hạn FPS, giảm độ phân giải hiệu ứng, tự dừng hình nền khi có cửa sổ toàn màn hình hoặc khi dùng pin.
+- **Tiết kiệm tài nguyên:** giới hạn FPS, giảm độ phân giải hiệu ứng, tự dừng hình nền khi có cửa sổ toàn màn hình hoặc khi dùng pin. Video 4K được tạo một bản sao nhẹ vừa màn hình (cần `ffmpeg`), tệp gốc giữ nguyên.
 
 ## Yêu cầu
 
 Phiên X11 (đã thử trên Ubuntu, GNOME 46), Node.js 22 trở lên và:
 
 ```bash
-sudo apt install playerctl pulseaudio-utils x11-utils
+sudo apt install playerctl pulseaudio-utils x11-utils python3 ffmpeg
 ```
 
 ## Chạy
@@ -36,7 +36,7 @@ Trên Ubuntu 24.04 trở lên, lần đầu cần chạy thêm `npm run setup:sa
 ## Giới hạn
 
 - Chưa hỗ trợ Wayland.
-- Hình nền của app che các icon trên desktop. Chọn hình nền "Không dùng" nếu cần thấy icon.
+- Icon trên desktop chỉ được giữ phía trên hình nền với GNOME (extension Desktop Icons NG).
 - Nhiều màn hình dùng chung một hình nền; widget chỉ hiện ở màn hình chính.
 - Một số trang web chặn nhúng nên không dùng làm hình nền được.
 - Không đọc được hình nền tải từ Wallpaper Engine.

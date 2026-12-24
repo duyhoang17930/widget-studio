@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require("electron");
 
-const EVENTS = ["config", "music", "cover", "audio", "system", "mouse", "paused", "reshape"];
+const EVENTS = ["config", "music", "cover", "audio", "system", "mouse", "paused", "reshape", "video"];
 contextBridge.exposeInMainWorld("api", {
   init: () => ipcRenderer.invoke("init"),
   setConfig: (config) => ipcRenderer.invoke("config:set", config),
@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld("api", {
   shape: (rects) => ipcRenderer.invoke("shape", rects),
   pick: (kind) => ipcRenderer.invoke("pick", kind),
   folder: (dir) => ipcRenderer.invoke("folder", dir),
+  video: (src) => ipcRenderer.invoke("video", src),
   exportPreset: (preset) => ipcRenderer.invoke("preset:export", preset),
   importPreset: () => ipcRenderer.invoke("preset:import"),
   on: (event, fn) => { if (EVENTS.includes(event)) ipcRenderer.on(event, (_, data) => fn(data)); },

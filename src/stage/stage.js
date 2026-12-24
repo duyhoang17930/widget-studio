@@ -17,15 +17,20 @@ class Stage {
     this.front = div("widgets", root);
     new ResizeObserver(() => this.resize()).observe(root);
     this.resize();
-    this.last = performance.now();
-    const loop = (now) => { if (this.dead) return; requestAnimationFrame(loop); this.frame(now); };
-    requestAnimationFrame(loop);
+    this.last = 0;
+    this.loop = (now) => { this.raf = 0; this.frame(now); this.wake(); };
     this.timer = setInterval(() => this.each("second", new Date()), 1000);
+  }
+  // Runs the frame loop only while something moves: a video or a photo needs none.
+  wake() {
+    if (this.raf || this.paused || !this.config) return;
+    if ((this.scene && this.scene.frame) || this.audioDirty) this.raf = requestAnimationFrame(this.loop);
   }
   setConfig(config) {
     this.config = config;
     if (this.layer !== "widgets") this.applyWallpaper(config.wallpaper);
     if (this.layer !== "wallpaper") this.applyWidgets(config.widgets);
+    this.wake();
   }
   resize() {
     const w = this.root.clientWidth, h = this.root.clientHeight;
@@ -145,12 +150,13 @@ class Stage {
     this.each("music", this.live.music, c);
     if (this.scene && this.scene.music) this.scene.music();
   }
-  setAudio(levels) { this.audio = levels; this.audioDirty = true; }
+  setAudio(levels) { this.audio = levels; this.audioDirty = true; this.wake(); }
   setSystem(s) { this.sys = s; this.each("system", s); }
   setPaused(on) {
     this.paused = on;
     this.root.classList.toggle("paused", on);
     if (this.scene && this.scene.pause) this.scene.pause(on);
+    this.wake();
   }
   level(a, b) {
     if (!this.audio.length) return 0;
@@ -174,6 +180,7 @@ class Stage {
     api.on("audio", (a) => this.setAudio(a));
     api.on("system", (s) => this.setSystem(s));
     api.on("mouse", (m) => this.mouse(m));
+    api.on("video", (src) => { if (this.scene && this.scene.videoReady) this.scene.videoReady(src); });
     api.on("paused", (p) => this.setPaused(p));
   }
 }
