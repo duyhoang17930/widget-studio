@@ -8,6 +8,7 @@ function Shot($name) {
   $i.Save("$out\$name.png")
 }
 $failed = @()
+$ErrorActionPreference = "Continue"
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer; Start-Sleep 5 }
 (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2
 Shot before
@@ -30,7 +31,7 @@ Add-Type -Name U -Namespace W -MemberDefinition '[DllImport("user32.dll")] publi
 [W.U]::SetCursorPos(199, 700) | Out-Null; Start-Sleep 1; [W.U]::mouse_event(2,0,0,0,0); [W.U]::mouse_event(4,0,0,0,0); Start-Sleep 3
 Get-Content smoke\player.log | Select-String "action"
 if (-not (Select-String -Path smoke\player.log -Pattern "action pause" -Quiet)) { $failed += "click" }
-function Count { @(Get-Process "Widget Studio").Count }
+function Count { @(Get-Process "Widget Studio" -ErrorAction SilentlyContinue).Count }
 "--- maximized window: processes before $(Count) (audio capture stops while paused)"
 $before = Count
 $note = Start-Process notepad -WindowStyle Maximized -PassThru; Start-Sleep 6
@@ -49,7 +50,7 @@ Start-Sleep 20; "first process exited: $($app.HasExited) code $($app.ExitCode), 
 node test\windows\desktop.js; if ($LASTEXITCODE) { $failed += "explorer" }
 "--- video wallpaper"
 Stop-Process -Name "Widget Studio" -Force -ErrorAction SilentlyContinue; Start-Sleep 12
-"after a forced stop, running: $(Count), helpers: $(@(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object CommandLine -like '*media.ps1*').Count)"; if (Count) { $failed += "came back uninvited" }
+"after a forced stop, running: $(Count), helpers: $(@(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object CommandLine -match 'media.ps1').Count)"; if (Count) { $failed += "came back uninvited" }
 $clip = "$pwd\smoke-data\Video ẩn #1.mp4"; Copy-Item test\windows\clip.mp4 $clip
 node test\windows\config.js $env:WIDGET_STUDIO_DATA $clip
 $app = Start-Process $exe "--hidden" -PassThru -RedirectStandardOutput smoke\app.log -RedirectStandardError smoke\app.err

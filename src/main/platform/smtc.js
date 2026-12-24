@@ -91,8 +91,10 @@ class Smtc {
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "widget-studio-")), "media.ps1");
     fs.writeFileSync(file, "\ufeff" + SCRIPT);
     const shell = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
-    const proc = (this.proc = spawn(shell, ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file],
-      { windowsHide: true, detached: true, env: { ...process.env, ...this.env } }));
+    // Node ends its direct children together with itself. Going through cmd lets PowerShell outlive the app.
+    const command = '""%WIDGET_STUDIO_SHELL%" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%WIDGET_STUDIO_SCRIPT%""';
+    const proc = (this.proc = spawn(process.env.ComSpec || "cmd.exe", ["/d", "/s", "/c", command], { windowsHide: true, windowsVerbatimArguments: true,
+      env: { ...process.env, ...this.env, WIDGET_STUDIO_SHELL: shell, WIDGET_STUDIO_SCRIPT: file } }));
     let text = "", ended = false;
     this.errors = "";
     proc.stdout.setEncoding("utf8").on("data", (chunk) => {
