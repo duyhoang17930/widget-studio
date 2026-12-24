@@ -140,3 +140,22 @@ test("windows helpers: netstat in any language, file urls", () => {
   assert.equal(fileUrl("C:\\Video ẩn\\x.mp4"), "file:///C:/Video%20%E1%BA%A9n/x.mp4");
   assert.equal(fileUrl("\\\\nas\\v\\x.mp4"), "file://nas/v/x.mp4");
 });
+
+test("every label in the schema has a Vietnamese translation", () => {
+  const { DICTIONARIES, tr, setLanguage } = require("../src/shared/i18n");
+  const same = new Set(["English", "Tiếng Việt", "Video", "Synthwave", "Visualizer", "Poster", "CPU", "RAM", "15", "30", "60", "900p"]);
+  const texts = new Set();
+  const props = (list) => list.forEach((p) => {
+    texts.add(p.label);
+    if (p.options && !/font/i.test(p.key)) p.options.forEach(([, name]) => texts.add(name));
+  });
+  for (const def of [...Object.values(S.WALLPAPERS), ...Object.values(S.WIDGETS)]) { texts.add(def.name); if (def.group) texts.add(def.group); if (def.hint) texts.add(def.hint); props(def.props); }
+  [S.EFFECTS, S.LAYOUT, S.SETTINGS].forEach(props);
+  for (const s of [...S.STYLES, ...S.LAYOUTS, ...S.PRESETS, ...S.PALETTES]) { texts.add(s.name); if (s.group) texts.add(s.group); }
+  assert.deepEqual([...texts].filter((t) => !(t in DICTIONARIES.vi) && !same.has(t)), []);
+  assert.equal(tr("Add {0}", "$& x"), "Add $& x");
+  setLanguage("vi");
+  assert.equal(tr("Add {0}", "Đồng hồ"), "Thêm Đồng hồ");
+  assert.equal(tr("toString"), "toString");
+  setLanguage("en");
+});

@@ -1,7 +1,7 @@
 {
   "name": "widget-studio",
   "productName": "Widget Studio",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Live wallpaper and desktop widgets for Linux and Windows, customised from a visual editor",
   "main": "src/main/main.js",
   "scripts": {

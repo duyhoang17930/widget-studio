@@ -1,6 +1,7 @@
 // Widget renderers. Each gets (el, p, ctx) and returns handlers for the live data it needs:
 // { second(date), music(state, cover), audio(levels), system(data) }.
 (function () {
+  const { tr } = window.I18n;
   const h = (tag, cls, ...kids) => {
     const el = document.createElement(tag);
     if (cls) el.className = cls;
@@ -43,9 +44,9 @@
       b.onclick = () => ctx.control(action);
       return b;
     };
-    const play = button("play-pause", icon(PLAY, true), "Phát / tạm dừng");
-    const controls = h("div", "controls", button("previous", icon("M5 5v14M19 5l-9 7 9 7z"), "Bài trước"), play,
-      button("next", icon("M19 5v14M5 5l9 7-9 7z"), "Bài sau"));
+    const play = button("play-pause", icon(PLAY, true), tr("Play / pause"));
+    const controls = h("div", "controls", button("previous", icon("M5 5v14M19 5l-9 7 9 7z"), tr("Previous")), play,
+      button("next", icon("M19 5v14M5 5l9 7-9 7z"), tr("Next")));
     const info = h("div", "info", now, title, artist);
     if (p.progress) info.append(bar, times);
     if (p.controls && p.layout !== "pill") info.append(controls);
@@ -71,8 +72,8 @@
         el.classList.toggle("playing", playing);
         el.classList.toggle("idle", !state);
         el.style.display = !state && p.hideIdle && !ctx.preview ? "none" : "";
-        set(title, state ? state.title || "Không có tiêu đề" : "Chưa phát nhạc");
-        set(artist, state ? state.artist : "Mở một bài để bắt đầu");
+        set(title, state ? state.title || tr("No title") : tr("Nothing playing"));
+        set(artist, state ? state.artist : tr("Play a song to start"));
         art.style.backgroundImage = cover ? `url("${cover.src}")` : "";
         play.querySelector("path").setAttribute("d", playing ? PAUSE : PLAY);
         tick();
@@ -230,8 +231,8 @@
       return (txt, part) => { set(value, txt); fill.style.width = `${part * 100}%`; };
     };
     const cpu = p.cpu && row("CPU"), ram = p.ram && row("RAM"), netEl = p.net && h("span", "", "–");
-    if (netEl) el.append(h("div", "row", h("span", "", "Mạng"), netEl));
-    if (!cpu && !ram && !netEl) el.append("Bật ít nhất một chỉ số");
+    if (netEl) el.append(h("div", "row", h("span", "", tr("Network")), netEl));
+    if (!cpu && !ram && !netEl) el.append(tr("Turn on at least one reading"));
     const rate = (b) => (b > 1e6 ? `${(b / 1e6).toFixed(1)} MB/s` : `${Math.round(b / 1e3)} KB/s`);
     return { system(s) {
       if (cpu) cpu(`${Math.round(s.cpu * 100)}%`, s.cpu);
@@ -265,7 +266,7 @@
     const vi = p.locale === "vi", deg = (n) => `${Math.round(n)}°`;
     const note = (t) => el.replaceChildren(h("div", "empty", t));
     const show = (w) => {
-      if (!w || w.error) note(w ? w.error : "Nhập tên thành phố để xem thời tiết");
+      if (!w || w.error) note(w ? tr(w.error, w.city) : tr("Enter a city to see the weather"));
       else {
         const main = h("div", "main", sky(w.kind, w.night), h("div", "", h("div", "temp", deg(w.temp)),
           h("div", "", `${SKY_NAMES[w.kind][vi ? 1 : 0]} · ${w.city}`),
@@ -277,7 +278,7 @@
     };
     let at = 0, dead = false;
     const load = () => { at = Date.now(); ctx.weather(p.city).then((w) => { if (!dead) show(w); }); };
-    if (p.city.trim() || !ctx.preview) note("Đang tải thời tiết…"); else note("Nhập tên thành phố ở cột bên phải");
+    if (p.city.trim() || !ctx.preview) note(tr("Loading weather…")); else note(tr("Enter a city in the right column"));
     // Waits a moment, so typing a name does not look up every half-written word.
     const timer = setTimeout(load, 700);
     return { second() { if (at && Date.now() - at > 15 * 60000) load(); }, destroy() { dead = true; clearTimeout(timer); } };
@@ -316,7 +317,7 @@
     } };
   }
   function image(el, p) {
-    if (!p.src) { el.append(h("div", "empty", "Chọn tệp ảnh")); return {}; }
+    if (!p.src) { el.append(h("div", "empty", tr("Choose an image file"))); return {}; }
     const img = h("img");
     img.src = Util.fileUrl(p.src);
     img.draggable = false;

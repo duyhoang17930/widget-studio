@@ -1,10 +1,14 @@
 (async () => {
   const S = window.Schema, $ = (id) => document.getElementById(id);
+  const { tr } = I18n;
+  // Every string goes through the translation; names the user typed are wrapped in raw() to stay as they are.
   const el = (tag, props = {}, ...kids) => {
     const node = Object.assign(document.createElement(tag), props);
-    node.append(...kids);
+    for (const key of ["title", "placeholder"]) if (props[key]) node[key] = tr(props[key]);
+    node.append(...kids.map((k) => (typeof k === "string" ? tr(k) : k)));
     return node;
   };
+  const raw = (text) => document.createTextNode(text);
   const clone = (x) => JSON.parse(JSON.stringify(x));
   const { config: initial, live, screen: size } = await api.init();
   let config = initial, tab = "wallpaper", selected = null;
@@ -28,7 +32,7 @@
   document.addEventListener("visibilitychange", syncPause);
   syncPause();
   const showStatus = (text) => {
-    $("status").textContent = text || (livePaused ? "Hình nền đang tạm dừng" : "Thay đổi được áp dụng ngay lên desktop");
+    $("status").textContent = text || tr(livePaused ? "The wallpaper is paused" : "Changes apply to the desktop right away");
     clearTimeout(showStatus.timer);
     if (text) showStatus.timer = setTimeout(() => showStatus(), 4000);
   };
@@ -80,11 +84,11 @@
     const label = el("label", { htmlFor: id }, prop.label);
     const value = values[prop.key];
     if (prop.type === "range") {
-      const out = el("output"), show = (v) => { out.textContent = `${Number(v.toFixed(2))}${prop.unit}`; };
+      const out = el("output"), show = (v) => { out.textContent = `${Number(v.toFixed(2))}${tr(prop.unit)}`; };
       const input = el("input", { id, type: "range", min: prop.min, max: prop.max, step: prop.step, value });
       input.oninput = () => { show(input.valueAsNumber); update(input.valueAsNumber); };
       input.ondblclick = () => { input.value = prop.def; input.oninput(); };
-      input.title = "Nhấp đúp để về mặc định";
+      input.title = tr("Double-click to reset");
       input.dataset.key = prop.key;
       show(value);
       label.append(out);
@@ -102,15 +106,15 @@
       return el("div", { className: "field" }, label, input);
     }
     if (prop.type === "file") {
-      const shown = el("span", {}, value ? value.split(/[\\/]/).pop() : "Chưa chọn");
+      const shown = el("span", {}, value ? raw(value.split(/[\\/]/).pop()) : "Not set");
       shown.title = value;
-      const pick = el("button", { id, className: "btn" }, "Chọn");
+      const pick = el("button", { id, className: "btn" }, "Choose");
       pick.onclick = async () => { const p = await api.pick(prop.kind); if (p) { update(p); render(); } };
       const row = el("div", { className: "path" }, shown, pick);
-      if (value) row.append(el("button", { className: "btn", title: "Bỏ chọn", onclick: () => { update(""); render(); } }, "Bỏ"));
+      if (value) row.append(el("button", { className: "btn", title: "Clear", onclick: () => { update(""); render(); } }, "Clear"));
       return el("div", { className: "field" }, label, row);
     }
-    const input = prop.multiline ? el("textarea", { id, value }) : el("input", { id, type: "text", value, spellcheck: false, placeholder: { ignore: "TikTok, Facebook", url: "https://", city: "Ví dụ: Hà Nội" }[prop.key] || "" });
+    const input = prop.multiline ? el("textarea", { id, value }) : el("input", { id, type: "text", value, spellcheck: false, placeholder: { ignore: "TikTok, Facebook", url: "https://", city: "For example: London" }[prop.key] || "" });
     input.oninput = () => update(input.value);
     return el("div", { className: "field" }, label, input);
   }
@@ -136,10 +140,10 @@
     if (scene.destroy) scene.destroy();
     return thumbs[key];
   }
-  const PLAIN = { none: "Trong suốt", image: "JPG, PNG, WebP", slideshow: "Thư mục", video: "MP4, WebM", web: "URL, HTML", cover: "Ảnh bìa" };
+  const PLAIN = { none: "Transparent", image: "JPG, PNG, WebP", slideshow: "Folder", video: "MP4, WebM", web: "URL, HTML", cover: "Cover art" };
 
   // ---------- panels ----------
-  const TABS = { wallpaper: "Hình nền", layouts: "Bố cục", widgets: "Widget", presets: "Preset", settings: "Cài đặt" };
+  const TABS = { wallpaper: "Wallpaper", layouts: "Layouts", widgets: "Widgets", presets: "Presets", settings: "Settings" };
   function select(id) {
     selected = id;
     for (const [key, node] of stage.nodes) node.el.classList.toggle("sel", key === id);
@@ -163,7 +167,7 @@
   function wallpaperLibrary() {
     const groups = {};
     for (const [type, def] of Object.entries(S.WALLPAPERS)) (groups[def.group] ||= []).push([type, def]);
-    return [el("h2", {}, "Hình nền"), ...Object.entries(groups).flatMap(([group, items]) => [el("h3", {}, group),
+    return [el("h2", {}, "Wallpaper"), ...Object.entries(groups).flatMap(([group, items]) => [el("h3", {}, group),
       el("div", { className: "tiles" }, ...items.map(([type, def]) => tile(def.name, PLAIN[type] ? "" : thumb(type), PLAIN[type],
         config.wallpaper.type === type, () => {
           config.wallpaper.props[type] ||= S.cleanProps(def.props, {});
@@ -178,12 +182,12 @@
     if (def.hint) out.push(el("p", { className: "hint" }, def.hint));
     out.push(...fields(def.props, w.props[w.type]));
     if (w.type === "none") return out;
-    out.push(el("h3", {}, "Hậu kỳ"), ...fields(S.EFFECTS, w.effects));
+    out.push(el("h3", {}, "Adjustments"), ...fields(S.EFFECTS, w.effects));
     out.push(el("button", { className: "btn wide", onclick: () => {
       w.props[w.type] = { ...S.cleanProps(def.props, {}), ...Object.fromEntries(def.props.filter((p) => p.type === "file" || p.key === "url").map((p) => [p.key, w.props[w.type][p.key]])) };
       w.effects = S.cleanProps(S.EFFECTS, {});
       changed(); render();
-    } }, "Về mặc định"));
+    } }, "Reset"));
     return out;
   }
   function removeWidget(id) {
@@ -194,11 +198,11 @@
   function addWidget(w) { config.widgets.push(w); changed(); select(w.id); render(); }
   // Gallery pictures are the real widgets, mounted once with sample data and scaled to fit.
   const SAMPLE = {
-    music: { status: "Paused", position: 74, length: 203, title: "Chiều nay mưa nhẹ", artist: "Widget Studio" },
+    music: { status: "Paused", position: 74, length: 203, title: "Light rain this afternoon", artist: "Widget Studio" },
     cover: { accent: "#ff8a6b", src: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 90"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#ff9a76"/><stop offset="1" stop-color="#6a3fb5"/></linearGradient></defs><rect width="90" height="90" fill="url(#g)"/><circle cx="62" cy="30" r="13" fill="#ffe0b8"/><path d="M0 68l26-24 20 18 16-12 28 22v18H0z" fill="#2b1a4d"/></svg>') },
     audio: Array.from({ length: 48 }, (_, i) => 0.18 + 0.62 * Math.abs(Math.sin(i * 0.42 + 0.6) * Math.cos(i * 0.13)) * (1 - i / 90)),
     sys: { cpu: 0.32, mem: { used: 11 * 2 ** 30, total: 32 * 2 ** 30 }, down: 2.4e6, up: 3.1e5 },
-    weather: { city: "Đà Lạt", temp: 19, feels: 18, humidity: 74, wind: 7, kind: "partly", night: false,
+    weather: { city: "London", temp: 19, feels: 18, humidity: 74, wind: 7, kind: "partly", night: false,
       days: ["partly", "rain", "clear", "storm", "cloudy"].map((kind, i) => ({ date: `2026-01-0${i + 1}`, kind, max: 24 - i, min: 15 })) },
   };
   function mini(widgets, single) {
@@ -221,20 +225,31 @@
     minis.push(scale);
     return thumb;
   }
-  let minis = [], group = "Tất cả";
+  // Built-in looks follow the chosen language: their dates and sample text too. Saved ones stay as saved.
+  const builtIn = (p) => S.PRESETS.includes(p) || S.LAYOUTS.includes(p);
+  const nameOf = (p) => (builtIn(p) ? tr(p.name) : p.name);
+  const localise = (w) => {
+    if (I18n.language() === "en") return w;
+    const props = { ...w.props };
+    if (props.locale) props.locale = I18n.language();
+    for (const key of ["title", "items", "text"]) if (props[key]) props[key] = tr(props[key]);
+    return { ...w, props };
+  };
+  const widgetsOf = (p) => (builtIn(p) ? p.widgets.map(localise) : p.widgets);
+  let minis = [], group = "All";
   const rescale = () => minis.forEach((f) => f());
   document.fonts.addEventListener("loadingdone", rescale);
   new ResizeObserver(rescale).observe($("library"));
 
   function gallery() {
-    const names = ["Tất cả", ...new Set(S.STYLES.map((s) => s.group))];
+    const names = ["All", ...new Set(S.STYLES.map((s) => s.group))];
     const chips = el("div", { className: "chips" }, ...names.map((name) => {
       const b = el("button", { onclick: () => { group = name; render(); } }, name);
       b.setAttribute("aria-pressed", name === group);
       return b;
     }));
-    const tiles = S.STYLES.filter((s) => group === "Tất cả" || s.group === group).map((s) => el("button", { className: "tile", title: `Thêm ${s.name}`,
-      onclick: () => addWidget(S.makeWidget(s.type, {}, s.props)) }, mini([S.makeWidget(s.type, {}, s.props)], true), s.name));
+    const tiles = S.STYLES.filter((s) => group === "All" || s.group === group).map((s) => el("button", { className: "tile", title: tr("Add {0}", tr(s.name)),
+      onclick: () => addWidget(localise(S.makeWidget(s.type, {}, s.props))) }, mini([localise(S.makeWidget(s.type, {}, s.props))], true), s.name));
     return [chips, el("div", { className: "tiles" }, ...tiles)];
   }
   function palettes() {
@@ -246,9 +261,9 @@
           if (props.color2) props.color2 = p.accent;
         }
         changed(); render();
-        showStatus(`Đã đổi màu mọi widget sang “${p.name}”`);
+        showStatus(tr("Recoloured every widget to “{0}”", tr(p.name)));
       } });
-      b.setAttribute("aria-label", p.name);
+      b.setAttribute("aria-label", tr(p.name));
       b.style.background = `linear-gradient(135deg, ${p.color} 50%, ${p.accent} 50%)`;
       return b;
     }));
@@ -259,37 +274,37 @@
       const move = () => { config.widgets.splice(i, 1); config.widgets.splice(i + 1, 0, w); changed(); render(); };
       const row = el("div", { className: `layer${w.id === selected ? " on" : ""}` },
         el("button", { onclick: () => { select(w.id); render(); } }, S.WIDGETS[w.type].name));
-      if (i < config.widgets.length - 1) row.append(el("button", { title: "Đưa lên trên", onclick: move }, "↑"));
-      row.append(el("button", { title: "Xóa", onclick: () => removeWidget(w.id) }, "✕"));
+      if (i < config.widgets.length - 1) row.append(el("button", { title: "Bring forward", onclick: move }, "↑"));
+      row.append(el("button", { title: "Delete", onclick: () => removeWidget(w.id) }, "✕"));
       return row;
     }).reverse();
-    return [el("h2", {}, "Widget"),
-      ...(rows.length ? [el("h3", {}, "Đang dùng"), ...rows, el("h3", {}, "Đổi màu tất cả"), palettes()] : []),
-      el("h3", {}, "Bấm để thêm"), ...gallery()];
+    return [el("h2", {}, "Widgets"),
+      ...(rows.length ? [el("h3", {}, "In use"), ...rows, el("h3", {}, "Recolour everything"), palettes()] : []),
+      el("h3", {}, "Click to add"), ...gallery()];
   }
   function layoutLibrary() {
     const use = (l) => {
-      const list = S.cleanPreset({ widgets: clone(l.widgets) }).widgets;
+      const list = S.cleanPreset({ widgets: clone(widgetsOf(l)) }).widgets;
       list.forEach((w) => { w.id = S.newId(); });
       config.widgets = list;
       select(null);
       changed(); render();
-      showStatus(`Đã dùng bố cục “${l.name}”`);
+      showStatus(tr("Layout “{0}” applied", nameOf(l)));
     };
-    const tiles = (list) => el("div", { className: "tiles" }, ...list.map((l) => el("button", { className: "tile", onclick: () => use(l) }, mini(l.widgets, false), l.name)));
-    return [el("h2", {}, "Bố cục"), el("p", { className: "hint" }, "Thay toàn bộ widget, giữ nguyên hình nền."), tiles(S.LAYOUTS), el("h3", {}, "Lấy từ preset"),
+    const tiles = (list) => el("div", { className: "tiles" }, ...list.map((l) => el("button", { className: "tile", onclick: () => use(l) }, mini(widgetsOf(l), false), raw(nameOf(l)))));
+    return [el("h2", {}, "Layouts"), el("p", { className: "hint" }, "Replaces all widgets and keeps the wallpaper."), tiles(S.LAYOUTS), el("h3", {}, "From presets"),
       tiles([...S.PRESETS, ...config.presets])];
   }
   function widgetInspector() {
     const w = current();
-    if (!w) return [el("h2", {}, "Thuộc tính"), el("p", { className: "hint" }, "Bấm vào một widget trong khung xem trước để chỉnh. Kéo để di chuyển, phím mũi tên để nhích từng chút, giữ Alt để tắt bắt dính.")];
-    return [el("h2", {}, S.WIDGETS[w.type].name), ...fields(S.WIDGETS[w.type].props, w.props), el("h3", {}, "Vị trí"), ...fields(S.LAYOUT, w),
+    if (!w) return [el("h2", {}, "Properties"), el("p", { className: "hint" }, "Click a widget in the preview to edit it. Drag to move it, use the arrow keys to nudge it, and hold Alt to turn off snapping.")];
+    return [el("h2", {}, S.WIDGETS[w.type].name), ...fields(S.WIDGETS[w.type].props, w.props), el("h3", {}, "Position"), ...fields(S.LAYOUT, w),
       el("div", { className: "btnrow" },
-        el("button", { className: "btn", onclick: () => { const c = clone(w); c.id = S.newId(); c.x = Math.min(100, c.x + 3); c.y = Math.min(100, c.y + 3); addWidget(c); } }, "Nhân đôi"),
-        el("button", { className: "btn", onclick: () => removeWidget(w.id) }, "Xóa"))];
+        el("button", { className: "btn", onclick: () => { const c = clone(w); c.id = S.newId(); c.x = Math.min(100, c.x + 3); c.y = Math.min(100, c.y + 3); addWidget(c); } }, "Duplicate"),
+        el("button", { className: "btn", onclick: () => removeWidget(w.id) }, "Delete"))];
   }
   function applyPreset(p) {
-    const c = S.cleanPreset(clone(p));
+    const c = S.cleanPreset(clone({ ...p, widgets: widgetsOf(p) }));
     // Settings of the other wallpaper types survive a preset change.
     c.wallpaper.props = { ...config.wallpaper.props, ...c.wallpaper.props };
     c.widgets.forEach((w) => { w.id = S.newId(); });
@@ -297,7 +312,7 @@
     config.widgets = c.widgets;
     select(null);
     changed(); render();
-    showStatus(`Đã áp dụng “${p.name}”`);
+    showStatus(tr("“{0}” applied", nameOf(p)));
   }
   // Without ffmpeg the page takes the picture itself, one video at a time.
   const stills = new Map();
@@ -320,10 +335,10 @@
   }
   function presetTile(p) {
     const { type, props } = p.wallpaper, src = (props[type] || {}).src;
-    const picture = mini(p.widgets, false), plain = PLAIN[type] ? "" : thumb(type, props[type]);
+    const picture = mini(widgetsOf(p), false), plain = PLAIN[type] ? "" : thumb(type, props[type]);
     const paint = (value) => picture.style.setProperty("background", value, "important");
     if (plain) paint(plain.startsWith("url") ? `${plain} center/cover` : plain);
-    const node = tile(p.name, "", "", type === config.wallpaper.type && Boolean(src) && src === config.wallpaper.props[type].src, () => applyPreset(p));
+    const node = tile(raw(nameOf(p)), "", "", type === config.wallpaper.type && Boolean(src) && src === config.wallpaper.props[type].src, () => applyPreset(p));
     const show = (file) => {
       if (file) paint(`url("${Util.fileUrl(file)}") center/cover`);
     };
@@ -333,9 +348,9 @@
     return node;
   }
   function presetLibrary() {
-    return [el("h2", {}, "Preset"), el("h3", {}, "Có sẵn"), el("div", { className: "tiles" }, ...S.PRESETS.map(presetTile)),
-      el("h3", {}, "Của bạn"), config.presets.length ? el("div", { className: "tiles" }, ...config.presets.map(presetTile))
-        : el("p", { className: "hint" }, "Chưa lưu preset nào. Đặt tên ở cột bên phải để lưu giao diện hiện tại.")];
+    return [el("h2", {}, "Presets"), el("h3", {}, "Built in"), el("div", { className: "tiles" }, ...S.PRESETS.map(presetTile)),
+      el("h3", {}, "Yours"), config.presets.length ? el("div", { className: "tiles" }, ...config.presets.map(presetTile))
+        : el("p", { className: "hint" }, "No saved presets yet. Enter a name in the right column to save the current look.")];
   }
   function presetInspector() {
     const name = el("input", { type: "text", id: "preset-name", maxLength: 60 });
@@ -346,34 +361,38 @@
       const at = config.presets.findIndex((x) => x.name === label);
       if (at < 0) config.presets.push(p); else config.presets[at] = p;
       changed(); render();
-      showStatus(at < 0 ? `Đã lưu “${label}”` : `Đã cập nhật “${label}”`);
+      showStatus(tr(at < 0 ? "“{0}” saved" : "“{0}” updated", label));
     };
     name.onkeydown = (e) => { if (e.key === "Enter") save(); };
     const load = async () => {
       const p = await api.importPreset();
       if (!p) return;
-      if (p.error) return showStatus(p.error);
+      if (p.error) return showStatus(tr(p.error));
       config.presets.push(p);
       changed(); render();
-      showStatus(`Đã nhập “${p.name}”`);
+      showStatus(tr("“{0}” imported", p.name));
     };
-    return [el("h2", {}, "Lưu & chia sẻ"),
-      el("div", { className: "field" }, el("label", { htmlFor: "preset-name" }, "Tên preset"), name),
-      el("button", { className: "btn primary wide", onclick: save }, "Lưu giao diện hiện tại"),
-      el("div", { className: "btnrow" }, el("button", { className: "btn", onclick: load }, "Nhập từ tệp")),
-      ...(config.presets.length ? [el("h3", {}, "Quản lý")] : []),
-      ...config.presets.map((p, i) => el("div", { className: "layer" }, el("button", { onclick: () => applyPreset(p) }, p.name),
-        el("button", { onclick: async () => { if (await api.exportPreset(p)) showStatus("Đã xuất preset"); } }, "Xuất"),
-        el("button", { title: "Xóa", onclick: () => { config.presets.splice(i, 1); changed(); render(); } }, "✕")))];
+    return [el("h2", {}, "Save & share"),
+      el("div", { className: "field" }, el("label", { htmlFor: "preset-name" }, "Preset name"), name),
+      el("button", { className: "btn primary wide", onclick: save }, "Save current look"),
+      el("div", { className: "btnrow" }, el("button", { className: "btn", onclick: load }, "Import from file")),
+      ...(config.presets.length ? [el("h3", {}, "Manage")] : []),
+      ...config.presets.map((p, i) => el("div", { className: "layer" }, el("button", { onclick: () => applyPreset(p) }, raw(p.name)),
+        el("button", { onclick: async () => { if (await api.exportPreset(p)) showStatus(tr("Preset exported")); } }, "Export"),
+        el("button", { title: "Delete", onclick: () => { config.presets.splice(i, 1); changed(); render(); } }, "✕")))];
   }
   function render() {
+    if (document.documentElement.lang !== I18n.language()) { document.documentElement.lang = I18n.language(); showStatus(); }
+    $("undo").textContent = tr("Undo");
+    $("redo").textContent = tr("Redo");
+    $("tabs").setAttribute("aria-label", tr("Sections"));
     renderTabs();
     const lib = $("library"), ins = $("inspector"), keep = lib.scrollTop;
     const views = {
       wallpaper: () => [wallpaperLibrary(), wallpaperInspector()], widgets: () => [widgetLibrary(), widgetInspector()], layouts: () => [layoutLibrary(), widgetInspector()],
       presets: () => [presetLibrary(), presetInspector()],
-      settings: () => [[el("h2", {}, "Cài đặt"), ...fields(S.SETTINGS, config.settings)],
-        [el("h2", {}, "Chạy nền"), el("p", { className: "hint" }, "Đóng cửa sổ này thì hình nền và widget vẫn chạy. Mở lại, tạm dừng hoặc thoát từ biểu tượng trên thanh hệ thống.")]],
+      settings: () => [[el("h2", {}, "Settings"), ...fields(S.SETTINGS, config.settings, () => { const before = I18n.language(); changed(); if (before !== I18n.language()) render(); })],
+        [el("h2", {}, "Running in the background"), el("p", { className: "hint" }, "The wallpaper and widgets keep running when you close this window. Reopen it, pause or quit from the tray icon.")]],
     };
     minis = [];
     const [a, b] = views[tab]();

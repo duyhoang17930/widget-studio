@@ -26,21 +26,21 @@ class Weather {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }
-  get(city) {
-    const key = String(city).trim().slice(0, 80).toLowerCase();
-    if (!key) return Promise.resolve(null);
+  get(city, language = "en") {
+    const name = String(city).trim().slice(0, 80).toLowerCase(), key = `${language}:${name}`;
+    if (!name) return Promise.resolve(null);
     const hit = this.cache.get(key);
     if (hit && Date.now() - hit.at < (hit.failed ? 60000 : FRESH)) return hit.value;
     const entry = { at: Date.now(), failed: false };
-    entry.value = this.load(key).catch(() => { entry.failed = true; return { error: "Không lấy được thời tiết" }; });
+    entry.value = this.load(name, language).catch(() => { entry.failed = true; return { error: "Could not load the weather" }; });
     if (this.cache.size > 20) this.cache.clear();
     this.cache.set(key, entry);
     return entry.value;
   }
-  async load(city) {
-    const geo = await this.json(`https://geocoding-api.open-meteo.com/v1/search?count=1&language=vi&name=${encodeURIComponent(city)}`);
+  async load(city, language) {
+    const geo = await this.json(`https://geocoding-api.open-meteo.com/v1/search?count=1&language=${language}&name=${encodeURIComponent(city)}`);
     const place = geo.results && geo.results[0];
-    if (!place) return { error: `Không tìm thấy “${city}”` };
+    if (!place) return { error: "Could not find “{0}”", city };
     return shape(place, await this.json(`https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}` +
       "&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day" +
       "&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=5&timezone=auto"));

@@ -29,6 +29,7 @@ class Stage {
   }
   setConfig(config) {
     this.config = config;
+    I18n.setLanguage(config.settings.language);
     if (this.layer !== "widgets") this.applyWallpaper(config.wallpaper);
     if (this.layer !== "wallpaper") this.applyWidgets(config.widgets);
     this.wake();
@@ -111,7 +112,7 @@ class Stage {
     for (const [id, node] of this.nodes) if (!alive.has(id)) { if (node.on.destroy) node.on.destroy(); node.el.remove(); this.nodes.delete(id); }
     list.forEach((w, i) => {
       let node = this.nodes.get(w.id);
-      const key = w.type + JSON.stringify(w.props);
+      const key = I18n.language() + w.type + JSON.stringify(w.props);
       if (!node) {
         const el = document.createElement("div");
         el.dataset.id = w.id;

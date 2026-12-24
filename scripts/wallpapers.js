@@ -16,7 +16,7 @@ const running = () => (windows
   : spawnSync("pgrep", ["-f", "(/opt/Widget Studio/widget-studio|dist/electron .*widget-studio)"]).status === 0);
 
 if (home === os.homedir() && running()) {
-  console.error("Hãy thoát Widget Studio từ khay hệ thống rồi chạy lại, nếu không app sẽ ghi đè preset.");
+  console.error("Quit Widget Studio from the tray and run this again, otherwise the app will overwrite the presets.");
   process.exit(1);
 }
 fs.mkdirSync(videos, { recursive: true });
@@ -24,19 +24,21 @@ if (!process.argv.includes("--presets-only")) {
   try {
     execFileSync("gh", ["release", "download", "wallpapers", "--repo", "duyhoang17930/widget-studio", "--dir", videos, "--skip-existing", "--pattern", "*.mp4"], { stdio: "inherit" });
   } catch {
-    console.error("Không tải được video. Cần GitHub CLI đã đăng nhập vào tài khoản xem được repo: gh auth login");
+    console.error("Could not download the videos. This needs GitHub CLI signed in to an account that can see the repo: gh auth login");
     process.exit(1);
   }
 }
 const store = new Store(configDir), config = structuredClone(store.config);
 let added = 0;
 for (const preset of require("../presets/wallpapers.json")) {
-  if (config.presets.some((p) => p.name === preset.name)) continue;
   const video = preset.wallpaper.props.video;
+  // The same video under another name counts as already there.
+  const same = (p) => p.name === preset.name || (video && p.wallpaper.props.video && path.basename(p.wallpaper.props.video.src) === path.basename(video.src));
+  if (config.presets.some(same)) continue;
   if (video) video.src = path.normalize(video.src.replace(/^~/, () => home));
   config.presets.push(preset);
   added++;
 }
 store.set(config);
 store.flush();
-console.log(`Xong: thêm ${added} preset, video nằm ở ${videos}`);
+console.log(`Done: added ${added} presets, videos are in ${videos}`);

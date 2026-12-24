@@ -1,73 +1,89 @@
 # Widget Studio
 
-Hình nền động và widget cho desktop Linux và Windows, chỉnh trực tiếp trên giao diện.
+Live wallpapers and desktop widgets for Linux and Windows, customised in a visual editor.
 
-![Trình chỉnh sửa](docs/screenshot.jpg)
+![The editor](docs/screenshot.jpg)
 
-## Cài trên Windows
+## Features
 
-Dành cho Windows 10/11 64-bit. Tải `widget-studio-setup-<phiên bản>.exe` ở mục Releases rồi chạy. Bộ cài chưa có chữ ký số nên SmartScreen sẽ cảnh báo: chọn **More info → Run anyway**.
+- **15 wallpaper types:** gradient, image, folder slideshow, video, web page/HTML, album cover, audio spectrum, aurora, silk waves, nebula, synthwave, connected particles, starfield, snow/rain/cherry blossom/fireflies, and matrix rain. You can also keep your current wallpaper and only use the widgets.
+- **Adjustments:** brightness, contrast, saturation, hue, blur, vignette, mouse parallax, and an overlay of rain, snow, cherry blossom or fireflies on any wallpaper.
+- **11 widgets with 34 ready-made styles:** music player, clock, date, weekday, text/quote, visualizer, weather, to-do, system, calendar and image. Drag them into place, then change the font, colours, size, rotation and glass panel.
+- **Layouts and palettes:** replace or recolour every widget in one click while the wallpaper stays the same.
+- **Presets:** 12 built in. Save your own, and export or import them as JSON files.
+- **English and Vietnamese:** switch the language in Settings. Translations live in `src/shared/i18n.js`.
+- **Light on resources:** FPS limit, lower effect resolution, and automatic pausing behind fullscreen windows or on battery. Heavy videos get a lighter copy (screen size, 900p or 720p; needs `ffmpeg`), and the original file is left alone.
 
-- Hình nền nằm sau icon desktop, widget nằm trên icon và dưới mọi cửa sổ khác.
-- Cài thêm [ffmpeg](https://ffmpeg.org) vào PATH thì app tự tạo bản video nhẹ vừa màn hình. Không có thì phát thẳng file gốc, tốn VRAM hơn.
-- Tự đóng gói trên máy Windows: `npm ci`, rồi `npm run dist:win`. Workflow `Windows` trên GitHub Actions đóng gói và chạy thử trên desktop thật.
+## Install
 
-## Có gì
+Packages are on the Releases page.
 
-- **15 loại hình nền:** gradient, ảnh, trình chiếu thư mục, video, trang web/HTML, ảnh bìa bài đang phát, phổ âm thanh, cực quang, sóng lụa, tinh vân, synthwave, hạt kết nối, bay giữa sao, tuyết/mưa/hoa anh đào/đom đóm, mưa ma trận. Ngoài ra có thể giữ hình nền hiện tại và chỉ dùng widget.
-- **Hậu kỳ:** độ sáng, tương phản, bão hòa, xoay màu, làm nhòe, tối viền, trôi theo chuột, phủ mưa/tuyết/hoa anh đào/đom đóm lên bất kỳ hình nền nào.
-- **11 widget, 34 mẫu có sẵn:** trình phát nhạc, đồng hồ, ngày tháng, thứ, chữ/trích dẫn, visualizer, thời tiết, việc cần làm, hệ thống, lịch, ảnh. Kéo thả để đặt vị trí; đổi font, màu, cỡ, góc xoay, nền kính.
-- **Bố cục và bộ màu:** thay toàn bộ widget hoặc đổi màu tất cả bằng một lần bấm, hình nền giữ nguyên.
-- **Preset:** 12 bộ có sẵn, tự lưu thêm, xuất và nhập bằng tệp JSON.
-- **Tiết kiệm tài nguyên:** giới hạn FPS, giảm độ phân giải hiệu ứng, tự dừng hình nền khi có cửa sổ toàn màn hình hoặc khi dùng pin. Video nặng được tạo một bản sao nhẹ (vừa màn hình, 900p hoặc 720p; cần `ffmpeg`), tệp gốc giữ nguyên.
+### Windows 10/11 (64-bit)
 
-## Yêu cầu trên Linux
+Run `widget-studio-setup-<version>.exe`. The installer is not signed, so SmartScreen shows a warning: choose **More info → Run anyway**.
 
-Phiên X11 (đã thử trên Ubuntu, GNOME 46), Node.js 22 trở lên và:
+The wallpaper sits behind the desktop icons; the widgets sit above the icons and below every other window. With [ffmpeg](https://ffmpeg.org) on the PATH, the app makes lighter copies of videos. Without it, the original file is played, which uses more video memory.
+
+### Ubuntu/Debian (X11)
+
+```bash
+sudo apt install ./widget-studio_<version>_amd64.deb
+```
+
+## Run from source
+
+Needs Node.js 22 or later. On Linux it also needs an X11 session (tested on Ubuntu with GNOME 46) and:
 
 ```bash
 sudo apt install playerctl pulseaudio-utils x11-utils python3 ffmpeg
 ```
 
-## Chạy trên Linux
+Then:
 
 ```bash
 npm install
 npm start
 ```
 
-Trên Ubuntu 24.04 trở lên, lần đầu cần chạy thêm `npm run setup:sandbox`. Lệnh này dùng `sudo` để cấp quyền cho sandbox của Electron.
+On Ubuntu 24.04 and later, run `npm run setup:sandbox` once first. It uses `sudo` to set the permissions of Electron's sandbox.
 
-Đóng cửa sổ chỉnh sửa thì hình nền vẫn chạy. Mở lại hoặc thoát từ biểu tượng trên thanh hệ thống. Cấu hình nằm ở `~/.config/widget-studio/config.json`.
+The wallpaper keeps running when you close the editor. Reopen it or quit from the tray icon. Settings are stored in `~/.config/widget-studio/config.json` on Linux and `%APPDATA%\widget-studio\config.json` on Windows.
 
-`npm test` chạy kiểm thử, `npm run dist` đóng gói `.deb`.
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the tests |
+| `npm run dist` | Builds the `.deb` |
+| `npm run dist:win` | Builds the Windows installer (on Windows) |
 
-## Bộ wallpaper
+The `Windows` workflow on GitHub Actions builds the installer and tries it on a real Windows desktop.
 
-40 video và preset đi kèm được sao lưu trong release `wallpapers` của repo (cần quyền xem repo). Khôi phục trên máy mới, khi app đang tắt:
+## Wallpaper collection
+
+40 videos are backed up in this repo's `wallpapers` release, and their presets are in `presets/`. To restore them on another machine, quit the app and run:
 
 ```bash
 gh auth login
 npm run wallpapers
 ```
 
-Video thuộc bản quyền của các tác giả, chỉ để dùng cá nhân. Giữ repo ở chế độ private; nếu muốn công khai, hãy xóa release này trước.
+The videos belong to their creators and are for personal use only. Keep this repo private, or delete that release before making it public.
 
-## Kết nối mạng
+## Network use
 
-App chỉ ra mạng khi bạn dùng thứ cần mạng: widget thời tiết gửi tên thành phố bạn nhập tới [Open-Meteo](https://open-meteo.com), hình nền web tải trang bạn chọn, và ảnh bìa tải từ địa chỉ trình phát nhạc cung cấp.
+The app only goes online for features that need it: the weather widget sends the city you enter to [Open-Meteo](https://open-meteo.com), a web wallpaper loads the page you choose, and cover art is loaded from the address the music player provides.
 
-## Giới hạn
+## Limitations
 
-- Trên Linux chưa hỗ trợ Wayland.
-- Trên Linux, icon desktop chỉ được giữ phía trên hình nền với GNOME (extension Desktop Icons NG).
-- Nhiều màn hình dùng chung một hình nền; widget chỉ hiện ở màn hình chính.
-- Một số trang web chặn nhúng nên không dùng làm hình nền được.
-- Không đọc được hình nền tải từ Wallpaper Engine.
+- Wayland is not supported.
+- On Linux, desktop icons only stay above the wallpaper on GNOME (Desktop Icons NG extension).
+- All monitors share one wallpaper, and widgets only appear on the primary monitor.
+- Some websites refuse to be embedded and cannot be used as a wallpaper.
+- Wallpaper Engine wallpapers cannot be imported.
 
-## Cấu trúc
+## Project structure
 
-- `src/shared/schema.js`: khai báo mọi hình nền, widget và tùy chọn. Giao diện chỉnh sửa tự sinh từ đây.
-- `src/stage/`: phần vẽ, dùng chung cho desktop và khung xem trước.
-- `src/studio/`: trình chỉnh sửa.
-- `src/main/`: cửa sổ, nhạc, âm thanh, thông số hệ thống, lưu cấu hình.
+- `src/shared/schema.js`: declares every wallpaper, widget and option. The editor is generated from it.
+- `src/stage/`: drawing code shared by the desktop and the preview.
+- `src/studio/`: the editor.
+- `src/main/`: windows, music, audio, system readings and saved settings.
+- `src/main/platform/`: the parts that differ between Linux and Windows.

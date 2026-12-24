@@ -3,6 +3,7 @@ const fs = require("fs");
 const path = require("path");
 const { fileURLToPath, pathToFileURL } = require("url");
 const { cleanPreset, toggleTodo } = require("../shared/schema");
+const { tr, setLanguage } = require("../shared/i18n");
 const { Store } = require("./store");
 const { Music } = require("./music");
 const { Audio } = require("./audio");
@@ -154,6 +155,7 @@ function applyConfig(previousType) {
   if (previousType !== undefined && (previousType === "none") !== (wallpaper.type === "none")) rebuildLayers();
   updateSources();
   setAutostart(settings.autostart);
+  if (setLanguage(settings.language)) buildTray();
   arrangeSoon();
 }
 // Nothing is captured or measured unless something on screen shows it.
@@ -247,12 +249,12 @@ function buildTray() {
   tray = tray || new Tray(path.join(ASSETS, "tray.png"));
   tray.setToolTip("Widget Studio");
   tray.setContextMenu(Menu.buildFromTemplate([
-    { label: "Mở trình chỉnh sửa", click: openStudio },
+    { label: tr("Open editor"), click: openStudio },
     { type: "separator" },
-    { label: "Tạm dừng hình nền", type: "checkbox", checked: userPaused, click: (i) => { userPaused = i.checked; refreshPaused(); } },
-    { label: "Ẩn widget", type: "checkbox", checked: widgetsHidden, click: (i) => { widgetsHidden = i.checked; arrange(); } },
+    { label: tr("Pause wallpaper"), type: "checkbox", checked: userPaused, click: (i) => { userPaused = i.checked; refreshPaused(); } },
+    { label: tr("Hide widgets"), type: "checkbox", checked: widgetsHidden, click: (i) => { widgetsHidden = i.checked; arrange(); } },
     { type: "separator" },
-    { label: "Thoát", click: () => app.quit() },
+    { label: tr("Quit"), click: () => app.quit() },
   ]));
 }
 
@@ -287,13 +289,13 @@ handle("shape", (event, list) => {
   arrangeSoon();
 });
 const FILTERS = {
-  image: [{ name: "Ảnh", extensions: ["jpg", "jpeg", "png", "webp", "gif", "avif", "bmp", "svg"] }],
+  image: [{ name: "Image", extensions: ["jpg", "jpeg", "png", "webp", "gif", "avif", "bmp", "svg"] }],
   video: [{ name: "Video", extensions: ["mp4", "webm", "mkv", "mov", "m4v", "ogv"] }],
   html: [{ name: "HTML", extensions: ["html", "htm"] }],
 };
 handle("pick", async (_, kind) => {
   const folder = kind === "folder";
-  const r = await dialog.showOpenDialog(studio, { properties: [folder ? "openDirectory" : "openFile"], filters: folder ? [] : FILTERS[kind] });
+  const r = await dialog.showOpenDialog(studio, { properties: [folder ? "openDirectory" : "openFile"], filters: folder ? [] : FILTERS[kind].map((f) => ({ ...f, name: tr(f.name) })) });
   return r.canceled ? null : r.filePaths[0];
 });
 handle("folder", async (_, dir) => {
@@ -302,7 +304,7 @@ handle("folder", async (_, dir) => {
     return names.filter((n) => IMAGE.test(n)).sort().slice(0, 2000).map((n) => pathToFileURL(path.join(dir, n)).href);
   } catch { return []; }
 });
-handle("weather", (_, city) => weather.get(city));
+handle("weather", (_, city) => weather.get(city, store.config.settings.language));
 handle("todo", (_, id, index) => {
   const next = structuredClone(store.config), widget = next.widgets.find((w) => w.id === id && w.type === "todo");
   if (!widget) return;
@@ -334,7 +336,7 @@ handle("preset:import", async () => {
     const data = JSON.parse(await fs.promises.readFile(r.filePaths[0], "utf8"));
     if (!data || !data.wallpaper || !Array.isArray(data.widgets)) throw new Error();
     return cleanPreset(data);
-  } catch { return { error: "Tệp này không phải preset của Widget Studio." }; }
+  } catch { return { error: "This file is not a Widget Studio preset." }; }
 });
 
 // ---------- lifecycle ----------
@@ -343,6 +345,7 @@ app.on("window-all-closed", () => {}); // keeps running in the tray
 app.on("will-quit", () => { audio.setEnabled(false); music.stop(); videos.stop(); platform.quit(); if (store) store.flush(); });
 app.whenReady().then(() => {
   store = new Store(app.getPath("userData"));
+  setLanguage(store.config.settings.language);
   buildTray();
   rebuildLayers();
   applyConfig();
