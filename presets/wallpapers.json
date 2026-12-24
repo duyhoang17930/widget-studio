@@ -1,0 +1,4566 @@
+[
+ {
+  "name": "Video 9046",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/9046_4K.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Video 4921",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/4921_4K.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Ronin cô độc",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/lone-ronin.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 0,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#0c0c10",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#0c0c10",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#0c0c10",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#0c0c10",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   }
+  ]
+ },
+ {
+  "name": "Samurai dưới trăng",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/samurai-spirit-under-the-moon.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Lãng khách",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/wandering-samurai.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 0,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#0c0c10",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#0c0c10",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#0c0c10",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "card",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Trăng tròn",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/full-moon-samurai.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Nữ kiếm sĩ",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/silent-swordswoman.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Miyamoto Musashi",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/miyamoto-musashi.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Gothic đơn sắc",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/monochrome-gothic-beauty.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Trăng máu",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/crimson-moon-samurai.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Mặt nạ Oni",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/oni-mask-warrior.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 0,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#0c0c10",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#0c0c10",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#0c0c10",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 0
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "card",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Thiên thần tối",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/dark-angel-rising.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy1200vi0",
+    "type": "weekday",
+    "x": 17,
+    "y": 7,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": false,
+     "size": 44,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj1",
+    "type": "text",
+    "x": 17.5,
+    "y": 13,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "“If you want to shine like a sun, first burn like a sun.”\n— A.P.J. Abdul Kalam —",
+     "font": "Space Grotesk Variable",
+     "color": "#d0d0d0",
+     "size": 17,
+     "weight": 400,
+     "italic": false,
+     "align": "left",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj2",
+    "type": "date",
+    "x": 86,
+    "y": 11,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   },
+   {
+    "id": "wmy1200vj3",
+    "type": "music",
+    "x": 50,
+    "y": 82,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "classic",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 40
+    }
+   }
+  ]
+ },
+ {
+  "name": "Phi hành gia",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/astronaut-near-planet.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u43v",
+    "type": "clock",
+    "x": 9.5,
+    "y": 23,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "stacked",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#5fd0d8",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 170,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u43w",
+    "type": "date",
+    "x": 14,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Be Vietnam Pro",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#5fd0d8",
+     "coverAccent": false,
+     "locale": "vi",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u43x",
+    "type": "todo",
+    "x": 13,
+    "y": 62,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "title": "Hôm nay",
+     "items": "Uống đủ nước\nHọc 30 phút\n[x] Dọn bàn",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#5fd0d8",
+     "coverAccent": false,
+     "size": 17,
+     "width": 280,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u43y",
+    "type": "music",
+    "x": 16.5,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#5fd0d8",
+     "coverAccent": false,
+     "width": 480,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Hồ tuyết",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/lake-and-mountain-in-snow.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u43z",
+    "type": "clock",
+    "x": 50,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#9fd8d0",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 170,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u440",
+    "type": "date",
+    "x": 50,
+    "y": 57,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#9fd8d0",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Hồ sương",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/misty-mountain-lake.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u441",
+    "type": "weekday",
+    "x": 16,
+    "y": 14,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Dancing Script Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "vi",
+     "upper": false,
+     "vertical": false,
+     "size": 100,
+     "spacing": 0,
+     "weight": 600,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u442",
+    "type": "clock",
+    "x": 16,
+    "y": 25,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#8fd0e0",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 80,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u443",
+    "type": "text",
+    "x": 16,
+    "y": 35,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "Chậm lại một chút,\nhôm nay vẫn còn dài.",
+     "font": "Be Vietnam Pro",
+     "color": "#ffffff",
+     "size": 18,
+     "weight": 400,
+     "italic": false,
+     "align": "center",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u444",
+    "type": "calendar",
+    "x": 88,
+    "y": 20,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "titleFont": "Dancing Script Variable",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#8fd0e0",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 16,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u445",
+    "type": "music",
+    "x": 84,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#8fd0e0",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Cô gái và trăng",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/full-moon.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u446",
+    "type": "clock",
+    "x": 12,
+    "y": 84,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ffd98a",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 130,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u447",
+    "type": "date",
+    "x": 12,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ffd98a",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u448",
+    "type": "visualizer",
+    "x": 50,
+    "y": 91,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "soft",
+     "color": "#ffffff",
+     "accent": "#ffd98a",
+     "coverAccent": false,
+     "width": 620,
+     "height": 110,
+     "bars": 48,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u449",
+    "type": "music",
+    "x": 85,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ffd98a",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Vườn Nhật mưa",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/japanese-garden-rain.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44a",
+    "type": "clock",
+    "x": 50,
+    "y": 38,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "greeting",
+     "font": "Kaushan Script",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#9fd48a",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 190,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44b",
+    "type": "visualizer",
+    "x": 50,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "bars",
+     "color": "#ffffff",
+     "accent": "#9fd48a",
+     "coverAccent": false,
+     "width": 900,
+     "height": 90,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Tokyo sau mưa",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/tokyo-rain-reflections.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44c",
+    "type": "weekday",
+    "x": 5,
+    "y": 27,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#a7f08c",
+     "gradient": true,
+     "color2": "#2fa8a0",
+     "locale": "en",
+     "upper": true,
+     "vertical": true,
+     "size": 40,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44d",
+    "type": "clock",
+    "x": 21,
+    "y": 20,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#a7f08c",
+     "gradient": true,
+     "color2": "#2fa8a0",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 150,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44e",
+    "type": "date",
+    "x": 18,
+    "y": 31,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#a7f08c",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44f",
+    "type": "music",
+    "x": 50,
+    "y": 91,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "minimal",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#5fd39a",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Sakura Miko",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/sakura-miko.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44g",
+    "type": "clock",
+    "x": 9.5,
+    "y": 23,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "stacked",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff3b5c",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 170,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44h",
+    "type": "date",
+    "x": 14,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Be Vietnam Pro",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff3b5c",
+     "coverAccent": false,
+     "locale": "vi",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44i",
+    "type": "todo",
+    "x": 13,
+    "y": 62,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "title": "Hôm nay",
+     "items": "Uống đủ nước\nHọc 30 phút\n[x] Dọn bàn",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#ff3b5c",
+     "coverAccent": false,
+     "size": 17,
+     "width": 280,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44j",
+    "type": "music",
+    "x": 16.5,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff3b5c",
+     "coverAccent": false,
+     "width": 480,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Chuyến tàu đêm",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/arlecchino-night-train.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44k",
+    "type": "music",
+    "x": 16,
+    "y": 68,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "vinyl",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#d24a55",
+     "coverAccent": false,
+     "width": 400,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44l",
+    "type": "visualizer",
+    "x": 64,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "reflect",
+     "color": "#ffffff",
+     "accent": "#d24a55",
+     "coverAccent": false,
+     "width": 1100,
+     "height": 170,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44m",
+    "type": "clock",
+    "x": 90,
+    "y": 12,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "stacked",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#d24a55",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 110,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Tàu hồng",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/japanese-train.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44n",
+    "type": "weekday",
+    "x": 16,
+    "y": 14,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Dancing Script Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "vi",
+     "upper": false,
+     "vertical": false,
+     "size": 100,
+     "spacing": 0,
+     "weight": 600,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44o",
+    "type": "clock",
+    "x": 16,
+    "y": 25,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff9db5",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 80,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44p",
+    "type": "text",
+    "x": 16,
+    "y": 35,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "Chậm lại một chút,\nhôm nay vẫn còn dài.",
+     "font": "Be Vietnam Pro",
+     "color": "#ffffff",
+     "size": 18,
+     "weight": 400,
+     "italic": false,
+     "align": "center",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44q",
+    "type": "calendar",
+    "x": 88,
+    "y": 20,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "titleFont": "Dancing Script Variable",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#ff9db5",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 16,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44r",
+    "type": "music",
+    "x": 84,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff9db5",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Cổng Torii",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/torii-gate-ghostwire-tokyo.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44s",
+    "type": "clock",
+    "x": 50,
+    "y": 38,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "greeting",
+     "font": "Kaushan Script",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#7fd4ff",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 190,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44t",
+    "type": "visualizer",
+    "x": 50,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "bars",
+     "color": "#ffffff",
+     "accent": "#7fd4ff",
+     "coverAccent": false,
+     "width": 900,
+     "height": 90,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Thác đêm",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/blue-forest-waterfalls.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44u",
+    "type": "clock",
+    "x": 14,
+    "y": 17,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "card",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#5cc0ff",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 76,
+     "weight": 700,
+     "h24": true,
+     "seconds": false,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44v",
+    "type": "system",
+    "x": 11.5,
+    "y": 43,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#5cc0ff",
+     "coverAccent": false,
+     "width": 330,
+     "cpu": true,
+     "ram": true,
+     "net": true,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44w",
+    "type": "calendar",
+    "x": 89,
+    "y": 20,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "titleFont": "",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#5cc0ff",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 16,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44x",
+    "type": "todo",
+    "x": 89,
+    "y": 52,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "title": "Hôm nay",
+     "items": "Uống đủ nước\nHọc 30 phút\n[x] Dọn bàn",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#5cc0ff",
+     "coverAccent": false,
+     "size": 17,
+     "width": 280,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u44y",
+    "type": "music",
+    "x": 50,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "card",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#5cc0ff",
+     "coverAccent": false,
+     "width": 480,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Hố đen",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/black-hole2.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u44z",
+    "type": "clock",
+    "x": 12,
+    "y": 84,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#9db4ff",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 130,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u450",
+    "type": "date",
+    "x": 12,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#9db4ff",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u451",
+    "type": "visualizer",
+    "x": 50,
+    "y": 91,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "soft",
+     "color": "#ffffff",
+     "accent": "#9db4ff",
+     "coverAccent": false,
+     "width": 620,
+     "height": 110,
+     "bars": 48,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u452",
+    "type": "music",
+    "x": 85,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#9db4ff",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Phố mưa",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/anime-girl-rain.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u453",
+    "type": "music",
+    "x": 16,
+    "y": 68,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "vinyl",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff9a6b",
+     "coverAccent": false,
+     "width": 400,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u454",
+    "type": "visualizer",
+    "x": 64,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "reflect",
+     "color": "#ffffff",
+     "accent": "#ff9a6b",
+     "coverAccent": false,
+     "width": 1100,
+     "height": 170,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u455",
+    "type": "clock",
+    "x": 90,
+    "y": 12,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "stacked",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff9a6b",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 110,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Rừng thu",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/fall-forest.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u456",
+    "type": "weekday",
+    "x": 50,
+    "y": 17,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Great Vibes",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": false,
+     "vertical": false,
+     "size": 150,
+     "spacing": 0,
+     "weight": 400,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u457",
+    "type": "clock",
+    "x": 50,
+    "y": 31,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff8a2b",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 110,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u458",
+    "type": "date",
+    "x": 87,
+    "y": 25,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "poster",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff8a2b",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u459",
+    "type": "visualizer",
+    "x": 17,
+    "y": 50,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "soft",
+     "color": "#ffffff",
+     "accent": "#ff8a2b",
+     "coverAccent": false,
+     "width": 600,
+     "height": 160,
+     "bars": 48,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45a",
+    "type": "calendar",
+    "x": 13,
+    "y": 80,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "titleFont": "Great Vibes",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#ff8a2b",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 16,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45b",
+    "type": "music",
+    "x": 83,
+    "y": 88,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff8a2b",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Làng Nhật",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/japanese-village.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45c",
+    "type": "clock",
+    "x": 50,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ffb0c4",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 170,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45d",
+    "type": "date",
+    "x": 50,
+    "y": 57,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ffb0c4",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Mèo hoàng hôn",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/sunset-cat.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45e",
+    "type": "clock",
+    "x": 50,
+    "y": 38,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "greeting",
+     "font": "Kaushan Script",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff8f6b",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 190,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45f",
+    "type": "visualizer",
+    "x": 50,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "bars",
+     "color": "#ffffff",
+     "accent": "#ff8f6b",
+     "coverAccent": false,
+     "width": 900,
+     "height": 90,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Đêm Giáng sinh",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/glowing-christmas-tree.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "snow",
+    "overlayCount": 60
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45g",
+    "type": "weekday",
+    "x": 16,
+    "y": 14,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Dancing Script Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "vi",
+     "upper": false,
+     "vertical": false,
+     "size": 100,
+     "spacing": 0,
+     "weight": 600,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45h",
+    "type": "clock",
+    "x": 16,
+    "y": 25,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ffc35c",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 80,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45i",
+    "type": "text",
+    "x": 16,
+    "y": 35,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "text": "Chậm lại một chút,\nhôm nay vẫn còn dài.",
+     "font": "Be Vietnam Pro",
+     "color": "#ffffff",
+     "size": 18,
+     "weight": 400,
+     "italic": false,
+     "align": "center",
+     "rotate": 60,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45j",
+    "type": "calendar",
+    "x": 88,
+    "y": 20,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "titleFont": "Dancing Script Variable",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#ffc35c",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 16,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45k",
+    "type": "music",
+    "x": 84,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ffc35c",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Hồ tĩnh lặng",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/tranquil-japan-lake-view.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45l",
+    "type": "weekday",
+    "x": 50,
+    "y": 17,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Great Vibes",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "locale": "en",
+     "upper": false,
+     "vertical": false,
+     "size": 150,
+     "spacing": 0,
+     "weight": 400,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45m",
+    "type": "clock",
+    "x": 50,
+    "y": 31,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff7f9e",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 110,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45n",
+    "type": "date",
+    "x": 87,
+    "y": 25,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "poster",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff7f9e",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45o",
+    "type": "visualizer",
+    "x": 17,
+    "y": 50,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "soft",
+     "color": "#ffffff",
+     "accent": "#ff7f9e",
+     "coverAccent": false,
+     "width": 600,
+     "height": 160,
+     "bars": 48,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45p",
+    "type": "calendar",
+    "x": 13,
+    "y": 80,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "titleFont": "Great Vibes",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#ff7f9e",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 16,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45q",
+    "type": "music",
+    "x": 83,
+    "y": 88,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff7f9e",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Ga mưa cẩm tú cầu",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/hydrangeas-rain.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45r",
+    "type": "clock",
+    "x": 9.5,
+    "y": 23,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "stacked",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#8fa8ff",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 170,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45s",
+    "type": "date",
+    "x": 14,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Be Vietnam Pro",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#8fa8ff",
+     "coverAccent": false,
+     "locale": "vi",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45t",
+    "type": "todo",
+    "x": 13,
+    "y": 62,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "title": "Hôm nay",
+     "items": "Uống đủ nước\nHọc 30 phút\n[x] Dọn bàn",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#8fa8ff",
+     "coverAccent": false,
+     "size": 17,
+     "width": 280,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45u",
+    "type": "music",
+    "x": 16.5,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#8fa8ff",
+     "coverAccent": false,
+     "width": 480,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Ô đỏ",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/witch-on-the-holy-night.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45v",
+    "type": "date",
+    "x": 51,
+    "y": 36,
+    "scale": 1.7,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "poster",
+     "font": "Montserrat Variable",
+     "color": "#14141a",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#e0333f",
+     "coverAccent": false,
+     "locale": "en",
+     "time": true,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45w",
+    "type": "music",
+    "x": 50,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "minimal",
+     "font": "Montserrat Variable",
+     "color": "#14141a",
+     "accent": "#e0333f",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Mèo ngắm trăng",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/moonlit-solitude.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45x",
+    "type": "clock",
+    "x": 50,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#8fdcff",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 170,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u45y",
+    "type": "date",
+    "x": 50,
+    "y": 57,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#8fdcff",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Trạm chờ",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/waiting-with-stars.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u45z",
+    "type": "clock",
+    "x": 12,
+    "y": 84,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff9a7a",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 130,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u460",
+    "type": "date",
+    "x": 12,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff9a7a",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u461",
+    "type": "visualizer",
+    "x": 50,
+    "y": 91,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "soft",
+     "color": "#ffffff",
+     "accent": "#ff9a7a",
+     "coverAccent": false,
+     "width": 620,
+     "height": 110,
+     "bars": 48,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u462",
+    "type": "music",
+    "x": 85,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff9a7a",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Mây Tokyo",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/cloud-towers-above-tokyo.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u463",
+    "type": "clock",
+    "x": 50,
+    "y": 38,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "greeting",
+     "font": "Kaushan Script",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ffcf8a",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 190,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u464",
+    "type": "visualizer",
+    "x": 50,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "bars",
+     "color": "#ffffff",
+     "accent": "#ffcf8a",
+     "coverAccent": false,
+     "width": 900,
+     "height": 90,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Đêm tím",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/urban-calm-cat.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u465",
+    "type": "clock",
+    "x": 50,
+    "y": 14,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Orbitron Variable",
+     "color": "#7df9ff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cf2037",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 110,
+     "weight": 700,
+     "h24": true,
+     "seconds": true,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u466",
+    "type": "system",
+    "x": 90,
+    "y": 14,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#ff2fa0",
+     "coverAccent": false,
+     "width": 260,
+     "cpu": true,
+     "ram": true,
+     "net": true,
+     "panel": 45,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u467",
+    "type": "music",
+    "x": 14.5,
+    "y": 87,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "card",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff2fa0",
+     "coverAccent": false,
+     "width": 460,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u468",
+    "type": "visualizer",
+    "x": 68,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "mirror",
+     "color": "#7df9ff",
+     "accent": "#ff2fa0",
+     "coverAccent": false,
+     "width": 1000,
+     "height": 130,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Thu Kyoto",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/autumn-stillness-in-japan.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u469",
+    "type": "clock",
+    "x": 9.5,
+    "y": 23,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "stacked",
+     "font": "Anton",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff7a3c",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 170,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46a",
+    "type": "date",
+    "x": 14,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Be Vietnam Pro",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ff7a3c",
+     "coverAccent": false,
+     "locale": "vi",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46b",
+    "type": "todo",
+    "x": 13,
+    "y": 62,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "title": "Hôm nay",
+     "items": "Uống đủ nước\nHọc 30 phút\n[x] Dọn bàn",
+     "font": "Space Grotesk Variable",
+     "color": "#ffffff",
+     "accent": "#ff7a3c",
+     "coverAccent": false,
+     "size": 17,
+     "width": 280,
+     "panel": 40,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46c",
+    "type": "music",
+    "x": 16.5,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "pill",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#ff7a3c",
+     "coverAccent": false,
+     "width": 480,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Rừng đom đóm",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/whispering-lights-forest.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "fireflies",
+    "overlayCount": 60
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u46d",
+    "type": "clock",
+    "x": 50,
+    "y": 38,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "greeting",
+     "font": "Kaushan Script",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#ffc35c",
+     "coverAccent": false,
+     "locale": "vi",
+     "size": 190,
+     "weight": 400,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46e",
+    "type": "visualizer",
+    "x": 50,
+    "y": 93,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "bars",
+     "color": "#ffffff",
+     "accent": "#ffc35c",
+     "coverAccent": false,
+     "width": 900,
+     "height": 90,
+     "bars": 72,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Nguyệt ca",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/columbina-moonlit-requiem.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u46f",
+    "type": "weekday",
+    "x": 5,
+    "y": 27,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": true,
+     "color2": "#cfe6ff",
+     "locale": "en",
+     "upper": true,
+     "vertical": true,
+     "size": 40,
+     "spacing": 0.45,
+     "weight": 500,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46g",
+    "type": "clock",
+    "x": 21,
+    "y": 20,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": true,
+     "color2": "#cfe6ff",
+     "accent": "#cfe6ff",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 150,
+     "weight": 600,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46h",
+    "type": "date",
+    "x": 18,
+    "y": 31,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#cfe6ff",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46i",
+    "type": "music",
+    "x": 50,
+    "y": 91,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "minimal",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#cfe6ff",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ },
+ {
+  "name": "Mèo trăng",
+  "wallpaper": {
+   "type": "video",
+   "props": {
+    "video": {
+     "src": "~/Videos/Widget Studio/moon-cat.mp4",
+     "fit": "cover",
+     "rate": 1,
+     "volume": 0
+    }
+   },
+   "effects": {
+    "brightness": 100,
+    "contrast": 100,
+    "saturate": 100,
+    "hue": 0,
+    "blur": 0,
+    "vignette": 25,
+    "parallax": 0,
+    "overlay": "none",
+    "overlayCount": 80
+   }
+  },
+  "widgets": [
+   {
+    "id": "wmy13m9u46j",
+    "type": "visualizer",
+    "x": 50,
+    "y": 45,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "circle",
+     "color": "#ffffff",
+     "accent": "#8f9dff",
+     "coverAccent": false,
+     "width": 600,
+     "height": 600,
+     "bars": 96,
+     "gain": 1,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46k",
+    "type": "clock",
+    "x": 50,
+    "y": 43,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "digital",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#8f9dff",
+     "coverAccent": false,
+     "locale": "en",
+     "size": 92,
+     "weight": 700,
+     "h24": true,
+     "seconds": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46l",
+    "type": "date",
+    "x": 50,
+    "y": 49.5,
+    "scale": 0.65,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "line",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "gradient": false,
+     "color2": "#7aa2ff",
+     "accent": "#8f9dff",
+     "coverAccent": false,
+     "locale": "en",
+     "time": false,
+     "h24": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   },
+   {
+    "id": "wmy13m9u46m",
+    "type": "music",
+    "x": 50,
+    "y": 90,
+    "scale": 1,
+    "rotation": 0,
+    "opacity": 100,
+    "props": {
+     "layout": "minimal",
+     "font": "Montserrat Variable",
+     "color": "#ffffff",
+     "accent": "#8f9dff",
+     "coverAccent": false,
+     "width": 520,
+     "controls": true,
+     "progress": true,
+     "hideIdle": false,
+     "panel": 0,
+     "panelColor": "#0c0c12",
+     "shadow": 70
+    }
+   }
+  ]
+ }
+]

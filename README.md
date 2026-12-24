@@ -34,6 +34,17 @@ Trên Ubuntu 24.04 trở lên, lần đầu cần chạy thêm `npm run setup:sa
 
 `npm test` chạy kiểm thử, `npm run dist` đóng gói `.deb`.
 
+## Bộ wallpaper
+
+40 video và preset đi kèm được sao lưu trong release `wallpapers` của repo (cần quyền xem repo). Khôi phục trên máy mới, khi app đang tắt:
+
+```bash
+gh auth login
+npm run wallpapers
+```
+
+Video thuộc bản quyền của các tác giả, chỉ để dùng cá nhân. Giữ repo ở chế độ private; nếu muốn công khai, hãy xóa release này trước.
+
 ## Kết nối mạng
 
 App chỉ ra mạng khi bạn dùng thứ cần mạng: widget thời tiết gửi tên thành phố bạn nhập tới [Open-Meteo](https://open-meteo.com), hình nền web tải trang bạn chọn, và ảnh bìa tải từ địa chỉ trình phát nhạc cung cấp.
