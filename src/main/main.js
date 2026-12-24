@@ -72,6 +72,12 @@ function createLayer(role, display, bounds = display.bounds) {
   // Clicks on the wallpaper belong to the desktop underneath.
   if (role === "wallpaper") win.setIgnoreMouseEvents(true);
   win.loadFile(path.join(SRC, "stage", "layer.html"), { query: { role } });
+  // A window that joins an already running renderer can miss its transparent background and
+  // paint white. Setting it again to a different value and back makes the page pick it up.
+  if (role === "widgets") win.webContents.on("did-finish-load", () => {
+    win.setBackgroundColor("#01000000");
+    win.setBackgroundColor("#00000000");
+  });
   if (role === "wallpaper") win.once("ready-to-show", () => { win.showInactive(); win.setBounds(display.bounds); });
   const layer = { role, win, display, bounds, ids: [] };
   win.on("closed", () => { layers = layers.filter((l) => l !== layer); });

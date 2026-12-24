@@ -10,7 +10,7 @@ Hình nền động và widget cho desktop Linux, chỉnh trực tiếp trên gi
 - **Hậu kỳ:** độ sáng, tương phản, bão hòa, xoay màu, làm nhòe, tối viền, trôi theo chuột, phủ mưa/tuyết/hoa anh đào/đom đóm lên bất kỳ hình nền nào.
 - **11 widget, 34 mẫu có sẵn:** trình phát nhạc, đồng hồ, ngày tháng, thứ, chữ/trích dẫn, visualizer, thời tiết, việc cần làm, hệ thống, lịch, ảnh. Kéo thả để đặt vị trí; đổi font, màu, cỡ, góc xoay, nền kính.
 - **Bố cục và bộ màu:** thay toàn bộ widget hoặc đổi màu tất cả bằng một lần bấm, hình nền giữ nguyên.
-- **Preset:** 6 bộ có sẵn, tự lưu thêm, xuất và nhập bằng tệp JSON.
+- **Preset:** 12 bộ có sẵn, tự lưu thêm, xuất và nhập bằng tệp JSON.
 - **Tiết kiệm tài nguyên:** giới hạn FPS, giảm độ phân giải hiệu ứng, tự dừng hình nền khi có cửa sổ toàn màn hình hoặc khi dùng pin. Video nặng được tạo một bản sao nhẹ (vừa màn hình, 900p hoặc 720p; cần `ffmpeg`), tệp gốc giữ nguyên.
 
 ## Yêu cầu

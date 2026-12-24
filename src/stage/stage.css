@@ -75,7 +75,7 @@
 .clock .top, .clock .foot { font-size: 20px; line-height: 1.5; font-weight: 500; font-family: "Be Vietnam Pro", sans-serif; }
 .clock-card .top { color: var(--accent); font-weight: 600; } .clock-card .head.foot { font-size: 14px; opacity: .75; }
 .clock .bar { margin: 14px 0 6px; } .clock-greeting { text-align: center; } .clock-greeting .top, .clock-greeting .foot { font-size: 24px; }
-.date-poster { position: relative; text-align: left; width: 420px; height: 270px; }
+.date-poster { position: relative; text-align: left; width: 420px; height: 320px; }
 .date-poster .day { position: absolute; left: 40px; top: -20px; font: 400 250px/1.1 "Anton"; }
 .date-poster .month { position: absolute; left: 92px; top: 124px; margin: 0; font-size: 50px; line-height: 1.1; text-transform: uppercase; }
 .date-poster .line { position: absolute; left: 96px; top: 182px; font-weight: 700; }

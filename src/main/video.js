@@ -52,7 +52,9 @@ class VideoCache {
     return src;
   }
   // A small still of the video for the editor, or null.
-  async poster(src) {
+  // One at a time: the preset page asks for all of them at once.
+  poster(src) { return (this.queue = (this.queue || Promise.resolve()).then(() => this.makePoster(src)).catch(() => null)); }
+  async makePoster(src) {
     if (!path.isAbsolute(src)) return null;
     let st;
     try { st = await fs.promises.stat(src); } catch { return null; }

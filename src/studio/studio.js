@@ -118,11 +118,12 @@
 
   // ---------- thumbnails: one real frame of each effect ----------
   const thumbs = {};
-  function thumb(type) {
-    if (type in thumbs) return thumbs[type];
-    thumbs[type] = "";
-    if (type === "gradient") return (thumbs[type] = "linear-gradient(135deg,#16161c,#5c1322,#0d1b2a)");
-    const host = el("div"), p = S.cleanProps(S.WALLPAPERS[type].props, {});
+  function thumb(type, own) {
+    const p = S.cleanProps(S.WALLPAPERS[type].props, own), key = type + JSON.stringify(p);
+    if (key in thumbs) return thumbs[key];
+    thumbs[key] = "";
+    if (type === "gradient") return (thumbs[key] = `linear-gradient(${p.angle}deg, ${p.c1}, ${p.c2}, ${p.c3})`);
+    const host = el("div");
     const wave = Array.from({ length: 48 }, () => 0.3);
     const scene = Scenes[type](host, { p, preview: true, still: true, live: stage.live, audio: wave, level: () => 0.3 });
     const canvas = host.querySelector("canvas");
@@ -130,10 +131,10 @@
       scene.resize(256, 144, 1);
       scene.frame(0.03);
       scene.frame(0.03);
-      thumbs[type] = `url(${canvas.toDataURL("image/jpeg", 0.85)})`;
+      thumbs[key] = `url(${canvas.toDataURL("image/jpeg", 0.85)})`;
     }
     if (scene.destroy) scene.destroy();
-    return thumbs[type];
+    return thumbs[key];
   }
   const PLAIN = { none: "Trong suốt", image: "JPG, PNG, WebP", slideshow: "Thư mục", video: "MP4, WebM", web: "URL, HTML", cover: "Ảnh bìa" };
 
@@ -300,13 +301,14 @@
   }
   function presetTile(p) {
     const { type, props } = p.wallpaper, src = (props[type] || {}).src;
-    const node = tile(p.name, PLAIN[type] ? "" : thumb(type), PLAIN[type], type === config.wallpaper.type && Boolean(src) && src === config.wallpaper.props[type].src, () => applyPreset(p));
+    const picture = mini(p.widgets, false), plain = PLAIN[type] ? "" : thumb(type, props[type]);
+    const paint = (value) => picture.style.setProperty("background", value, "important");
+    if (plain) paint(plain.startsWith("url") ? `${plain} center/cover` : plain);
+    const node = tile(p.name, "", "", type === config.wallpaper.type && Boolean(src) && src === config.wallpaper.props[type].src, () => applyPreset(p));
     const show = (file) => {
-      if (!file) return;
-      const box = node.querySelector(".thumb");
-      box.textContent = "";
-      box.style.background = `url("${Util.fileUrl(file)}") center/cover`;
+      if (file) paint(`url("${Util.fileUrl(file)}") center/cover`);
     };
+    node.querySelector(".thumb").replaceWith(picture);
     if (type === "image") show(src);
     if (type === "video" && src) api.poster(src).then(show);
     return node;

@@ -306,10 +306,45 @@
       put("music", 16, 68, { layout: "vinyl", coverAccent: true, width: 400 }), put("visualizer", 64, 90, { layout: "reflect", coverAccent: true, width: 1100, height: 170, bars: 72 }),
       put("clock", 90, 12, { layout: "stacked", font: "Anton", weight: 400, size: 110, coverAccent: true })] },
     { name: "Tối giản", widgets: [put("clock", 50, 45, { weight: 200, size: 170 }), put("date", 50, 57, { layout: "line", time: false })] },
+    { name: "Cột trái", widgets: [
+      put("clock", 9.5, 23, { layout: "stacked", font: "Anton", weight: 400, size: 170 }), put("date", 14, 45, { layout: "line", time: false, locale: "vi", font: "Be Vietnam Pro" }),
+      put("todo", 13, 62, { panel: 40 }), put("music", 16.5, 90, { layout: "pill", width: 480 })] },
+    { name: "Poster giữa", widgets: [
+      { ...put("date", 51, 36, { layout: "poster" }), scale: 1.7 }, put("music", 50, 90, { layout: "minimal" })] },
+    { name: "Bảng điều khiển", widgets: [
+      put("clock", 50, 14, { font: "Orbitron Variable", size: 110, seconds: true, color: "#7df9ff" }), put("system", 90, 14, { accent: "#ff2fa0", panel: 45 }),
+      put("music", 14.5, 87, { layout: "card", accent: "#ff2fa0", width: 460 }), put("visualizer", 68, 90, { layout: "mirror", color: "#7df9ff", accent: "#ff2fa0", width: 1000, height: 130, bars: 72 })] },
+    { name: "Nhật ký", widgets: [
+      put("weekday", 16, 14, { font: "Dancing Script Variable", upper: false, spacing: 0, size: 100, weight: 600, locale: "vi" }), put("clock", 16, 25, { weight: 300, size: 80 }),
+      put("text", 16, 35, { text: "Chậm lại một chút,\nhôm nay vẫn còn dài.", align: "center", font: "Be Vietnam Pro", size: 18 }),
+      put("calendar", 88, 20, { titleFont: "Dancing Script Variable", locale: "vi", accent: "#f0a7b8" }), put("music", 84, 90, { layout: "pill", width: 460, accent: "#f0a7b8" })] },
+    { name: "Sân khấu", widgets: [
+      put("visualizer", 50, 45, { layout: "circle", width: 600, height: 600, bars: 96, coverAccent: true }), put("clock", 50, 43, { size: 92 }),
+      { ...put("date", 50, 49.5, { layout: "line", time: false }), scale: 0.65 }, put("music", 50, 90, { layout: "minimal", coverAccent: true })] },
+    { name: "Dải dưới", widgets: [
+      put("clock", 12, 84, { weight: 200, size: 130 }), put("date", 12, 93, { layout: "line", time: false }),
+      put("visualizer", 50, 91, { layout: "soft", color: "#ffffff", accent: "#8cc4ff", width: 620, height: 110 }), put("music", 85, 90, { layout: "pill", width: 460 })] },
   ];
+  // Fresh copies of a layout's widgets, optionally recoloured.
+  function layoutWidgets(name, color, accent) {
+    return LAYOUTS.find((l) => l.name === name).widgets.map((w) => {
+      const props = { ...w.props };
+      if (color && props.color) props.color = color;
+      if (accent && props.accent) Object.assign(props, { accent, coverAccent: false });
+      return { ...w, id: newId(), props };
+    });
+  }
+  PRESETS.push(
+    { name: "Hoa anh đào", wallpaper: wall("gradient", { c1: "#1f1630", c2: "#7a3b5e", c3: "#e59ab0" }, { overlay: "petals", overlayCount: 120 }), widgets: layoutWidgets("Nhật ký") },
+    { name: "Sóng đêm", wallpaper: wall("waves", { c1: "#4da3ff", c2: "#1b2a6b" }), widgets: layoutWidgets("Dải dưới") },
+    { name: "Xuyên không", wallpaper: wall("starfield"), widgets: layoutWidgets("Sân khấu", "#ffffff", "#7d7dff") },
+    { name: "Mưa đêm", wallpaper: wall("snow", { kind: "rain", bg: "#070b14", bg2: "#1d2c42", count: 420 }), widgets: layoutWidgets("Cột trái", "#ffffff", "#6db8ff") },
+    { name: "Mạng lưới", wallpaper: wall("particles", { c2: "#ff2fa0", c1: "#7df9ff" }), widgets: layoutWidgets("Bảng điều khiển") },
+    { name: "Phổ nhạc", wallpaper: wall("spectrum", { height: 45 }), widgets: layoutWidgets("Poster giữa").slice(0, 1).concat(put("music", 50, 72, { layout: "card" })) },
+  );
   const PALETTES = [["Trắng", "#ffffff", "#ffffff"], ["Đỏ", "#ffffff", "#cf2037"], ["Biển", "#e6f2ff", "#4d9fff"], ["Hoàng hôn", "#fff0e6", "#ff7a59"],
     ["Ngân hà", "#f0eaff", "#9b7bff"], ["Bạc hà", "#e9fff4", "#3ecf8e"], ["Vàng kim", "#fff8e1", "#e8b923"], ["Mực đen", "#0c0c10", "#0c0c10"]]
     .map(([name, color, accent]) => ({ name, color, accent }));
 
-  return { STYLES, LAYOUTS, PALETTES, toggleTodo, WALLPAPERS, WIDGETS, EFFECTS, LAYOUT, SETTINGS, PRESETS, FONTS, cleanConfig, cleanPreset, cleanProps, makeWidget, newId };
+  return { layoutWidgets, STYLES, LAYOUTS, PALETTES, toggleTodo, WALLPAPERS, WIDGETS, EFFECTS, LAYOUT, SETTINGS, PRESETS, FONTS, cleanConfig, cleanPreset, cleanProps, makeWidget, newId };
 });
