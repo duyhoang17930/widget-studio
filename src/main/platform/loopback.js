@@ -1,16 +1,15 @@
 // Windows has no monitor device to record from. Chromium can capture the system's sound itself,
 // so a hidden page records it and sends the samples back.
-const { BrowserWindow, desktopCapturer, ipcMain, session } = require("electron");
+const { BrowserWindow, ipcMain, session } = require("electron");
 const path = require("path");
 const { RATE, SIZE } = require("../audio");
 
 function captureLoopback({ onFrame, onEnd }) {
   const ses = session.fromPartition("widget-studio-audio");
   ses.setPermissionRequestHandler((_, permission, done) => done(["media", "display-capture"].includes(permission)));
-  ses.setDisplayMediaRequestHandler((_, done) => {
-    desktopCapturer.getSources({ types: ["screen"], thumbnailSize: { width: 0, height: 0 } })
-      .then(([screen]) => done({ video: screen, audio: "loopback" }), () => done({}));
-  });
+  // A picture is required along with the sound. The hidden page itself will do: capturing the
+  // screen would cost memory and make Windows draw a yellow border around it.
+  ses.setDisplayMediaRequestHandler((request, done) => done({ video: request.frame, audio: "loopback" }));
   const win = new BrowserWindow({ show: false, width: 100, height: 100, webPreferences: { session: ses, preload: path.join(__dirname, "loopback-preload.js"), backgroundThrottling: false } });
   let ended = false;
   const end = (reason) => {

@@ -8,15 +8,21 @@ const Vis = u.func("bool __stdcall IsWindowVisible(intptr w)"), Parent = u.func(
 const R = koffi.struct("R", { l: "long", t: "long", r: "long", b: "long" }), Rect = u.func("bool __stdcall GetWindowRect(intptr w, _Out_ R *r)");
 const str = (f, w) => { const b = Buffer.alloc(200); return b.toString("latin1", 0, f(w, b, 200)); };
 const line = (w) => { const r = {}; Rect(w, r); return `${str(Cls, w)} "${str(Txt, w)}" visible=${Vis(w)} ${r.l},${r.t} ${r.r - r.l}x${r.b - r.t}`; };
-const seen = [];
+// The wallpaper has to be inside the desktop (Progman or WorkerW), the widgets a visible window of their own.
+let wallpaper = false, widgets = 0;
 Enum((w) => {
-  const c = str(Cls, w), t = str(Txt, w);
-  if (["Progman", "WorkerW"].includes(c) || t.startsWith("Widget Studio")) {
-    console.log(line(w)); if (Vis(w)) seen.push(t);
-    EnumChild(w, (k) => { if (Parent(k, 1) === w) { console.log("   └", line(k)); seen.push(str(Txt, k)); } return true; }, 0);
+  const host = ["Progman", "WorkerW"].includes(str(Cls, w)), ours = str(Txt, w).startsWith("Widget Studio");
+  if ((host || ours) && Vis(w)) {
+    console.log(line(w));
+    if (ours) widgets++;
+    if (host) EnumChild(w, (k) => {
+      if (Parent(k, 1) !== w) return true;
+      console.log("   └", line(k));
+      if (str(Txt, k).startsWith("Widget Studio") && Vis(k)) wallpaper = true;
+      return true;
+    }, 0);
   }
   return true;
 }, 0);
-const ok = seen.includes("Widget Studio wallpaper") && seen.includes("Widget Studio widgets");
-console.log(ok ? "both layers present" : "LAYER MISSING");
-process.exit(ok ? 0 : 1);
+console.log(`wallpaper=${wallpaper} widget windows=${widgets}`);
+process.exit(wallpaper && widgets ? 0 : 1);

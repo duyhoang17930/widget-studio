@@ -17,6 +17,7 @@ const ASSETS = path.join(SRC, "..", "assets");
 const IMAGE = /\.(jpe?g|png|webp|gif|avif|bmp|svg)$/i;
 
 app.setPath("userData", process.env.WIDGET_STUDIO_DATA || path.join(app.getPath("appData"), "widget-studio"));
+if (process.platform === "win32") app.setAppUserModelId("io.github.duyhoang17930.widgetstudio");
 if (!app.requestSingleInstanceLock()) app.exit(0);
 // Wallpaper videos with sound have to start without a click.
 app.commandLine.appendSwitch("autoplay-policy", "no-user-gesture-required");

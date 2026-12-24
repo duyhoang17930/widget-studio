@@ -50,11 +50,15 @@ function desktop() {
     if (behind) return (desk = { progman, parent: behind, icons: 0 });
   }
   // Windows 11 24H2 and later keep the icons inside Progman: go in as a sibling just below them.
-  return (desk = { progman, parent: progman, icons: FindWindowEx(progman, 0, "SHELLDLL_DefView", null) });
+  // No icons at all means Explorer is still starting.
+  const icons = FindWindowEx(progman, 0, "SHELLDLL_DefView", null);
+  return (desk = icons ? { progman, parent: progman, icons } : null);
 }
+let attachedTo = null;
 function attach(role, win, area) {
   const d = desktop(), w = hwnd(win);
   if (!d) return;
+  attachedTo = d;
   if (role === "widgets") {
     // Owned by the desktop: stays above the icons, below every app, and survives Win+D.
     SetStyle(w, GWLP_OWNER, d.progman);
@@ -76,12 +80,10 @@ const className = (w) => {
   const buffer = Buffer.alloc(128);
   return buffer.toString("latin1", 0, GetClassName(w, buffer, buffer.length));
 };
-let lastDesk = null;
 async function check(mode, { widgets, rebuild }) {
-  // Explorer restarts take our wallpaper windows down with them.
+  // An Explorer restart takes our wallpaper down with it, and at login we may be up before Explorer.
   const now = desktop();
-  if (lastDesk && now && now !== lastDesk) rebuild();
-  lastDesk = now || lastDesk;
+  if (now && now !== attachedTo) { attachedTo = now; rebuild(); }
   const front = GetForeground();
   if (mode === "never" || !front || widgets.some((win) => hwnd(win) === front)) return false;
   if (["Progman", "WorkerW", "Shell_TrayWnd", "XamlExplorerHostIslandWindow"].includes(className(front))) return false;
@@ -102,9 +104,8 @@ module.exports = {
   net: () => new Promise((resolve) => execFile("netstat", ["-e"], { windowsHide: true }, (e, out) => resolve(netstatBytes(e ? "" : out)))),
   memory: async () => ({ total: os.totalmem(), used: os.totalmem() - os.freemem() }),
   setAutostart(on) {
-    app.setLoginItemSettings({ openAtLogin: on, path: process.execPath, args: [...(app.isPackaged ? [] : [app.getAppPath()]), "--hidden"] });
+    app.setLoginItemSettings({ openAtLogin: on, name: "Widget Studio", path: process.execPath, args: [...(app.isPackaged ? [] : [app.getAppPath()]), "--hidden"] });
   },
   // Repaints the user's own wallpaper once ours is gone.
   quit() { SystemParameters(20, 0, null, 3); },
-  debug: { desktop, className, hwnd },
 };
