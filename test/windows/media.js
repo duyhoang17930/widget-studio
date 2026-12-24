@@ -9,5 +9,5 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   console.log("stderr:", s.errors || "(none)", "alive:", Boolean(s.proc));
   const ok = Boolean(s.proc);
   s.stop();
-  process.exit(ok ? 0 : 1);
+  setTimeout(() => process.exit(ok ? 0 : 1), 500);
 })();

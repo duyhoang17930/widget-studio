@@ -1,5 +1,7 @@
 // Reads "now playing" from Windows' media controls through one long-lived PowerShell process:
 // each request is a line on stdin, each answer one line of JSON.
+// The same process brings the app back after an Explorer restart: Explorer destroys the windows
+// living inside its desktop, and that takes Electron down with it.
 const { spawn } = require("child_process");
 const fs = require("fs");
 const os = require("os");
@@ -7,6 +9,8 @@ const path = require("path");
 
 const SCRIPT = String.raw`
 $ErrorActionPreference = 'Stop'
+$explorer = Get-Process explorer -ErrorAction SilentlyContinue | Select-Object -First 1
+$quit = $false
 $out = New-Object System.IO.StreamWriter([Console]::OpenStandardOutput(), (New-Object System.Text.UTF8Encoding($false)))
 $out.AutoFlush = $true
 Add-Type -AssemblyName System.Runtime.WindowsRuntime
@@ -36,6 +40,7 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
   $players = @()
   try {
     $request = $line | ConvertFrom-Json
+    if ($request.quit) { $quit = $true; break }
     foreach ($session in $manager.GetSessions()) {
       $id = $session.SourceAppUserModelId
       if ($request.action) {
@@ -69,9 +74,16 @@ while ($null -ne ($line = [Console]::In.ReadLine())) {
   } catch {}
   $out.WriteLine((ConvertTo-Json -Compress -InputObject @($players)))
 }
+Remove-Item -Recurse -Force $PSScriptRoot -ErrorAction SilentlyContinue
+if (-not $quit -and $env:WIDGET_STUDIO_EXE -and $explorer -and $explorer.HasExited) {
+  for ($i = 0; $i -lt 60 -and -not (Get-Process explorer -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+  Start-Sleep 4
+  Start-Process $env:WIDGET_STUDIO_EXE $env:WIDGET_STUDIO_ARGS
+}
 `;
 
 class Smtc {
+  constructor(relaunch = {}) { this.env = relaunch; }
   queue = [];
   art = { key: null, src: "" };
   start() {
@@ -79,7 +91,8 @@ class Smtc {
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "widget-studio-")), "media.ps1");
     fs.writeFileSync(file, "\ufeff" + SCRIPT);
     const shell = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "WindowsPowerShell", "v1.0", "powershell.exe");
-    const proc = (this.proc = spawn(shell, ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file], { windowsHide: true }));
+    const proc = (this.proc = spawn(shell, ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", file],
+      { windowsHide: true, detached: true, env: { ...process.env, ...this.env } }));
     let text = "", ended = false;
     this.errors = "";
     proc.stdout.setEncoding("utf8").on("data", (chunk) => {
@@ -119,6 +132,6 @@ class Smtc {
     });
   }
   control(player, action, value) { return this.ask({ player, action, value }); }
-  stop() { if (this.proc) this.proc.kill(); }
+  stop() { if (this.proc) this.proc.stdin.end('{"quit":true}\n'); }
 }
 module.exports = { Smtc };

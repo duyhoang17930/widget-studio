@@ -45,10 +45,11 @@ $shell.ToggleDesktop(); Start-Sleep 1
 "--- explorer restart"
 Stop-Process -Name explorer -Force; Start-Sleep 8
 if (-not (Get-Process explorer -ErrorAction SilentlyContinue)) { Start-Process explorer }
-Start-Sleep 12; (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2; Shot explorer
+Start-Sleep 20; "first process exited: $($app.HasExited) code $($app.ExitCode), running now: $(Count)"; (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 2; Shot explorer
 node test\windows\desktop.js; if ($LASTEXITCODE) { $failed += "explorer" }
 "--- video wallpaper"
-Stop-Process -Name "Widget Studio" -Force; Start-Sleep 3
+Stop-Process -Name "Widget Studio" -Force -ErrorAction SilentlyContinue; Start-Sleep 12
+"after a forced stop, running: $(Count), helpers: $(@(Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object CommandLine -like '*media.ps1*').Count)"; if (Count) { $failed += "came back uninvited" }
 $clip = "$pwd\smoke-data\Video ẩn #1.mp4"; Copy-Item test\windows\clip.mp4 $clip
 node test\windows\config.js $env:WIDGET_STUDIO_DATA $clip
 $app = Start-Process $exe "--hidden" -PassThru -RedirectStandardOutput smoke\app.log -RedirectStandardError smoke\app.err
@@ -58,5 +59,9 @@ Start-Process $exe; Start-Sleep 8; Shot studio
 "--- player"; Get-Content smoke\player.log
 "--- app output"; Get-Content smoke\app.log, smoke\app.err
 if ($app.HasExited) { $failed += "app exited" }
-Stop-Process -Id $app.Id, $player.Id -Force -ErrorAction SilentlyContinue
+"--- uninstall"
+Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue; Start-Sleep 2
+Start-Process (Join-Path (Split-Path $exe) "Uninstall Widget Studio.exe") "/S" -Wait; Start-Sleep 6
+"still there: $(Test-Path $exe)"
+Stop-Process -Id $player.Id -Force -ErrorAction SilentlyContinue
 if ($failed) { "FAILED: $failed"; exit 1 }

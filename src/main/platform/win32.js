@@ -99,7 +99,7 @@ module.exports = {
   windowOptions: (role) => ({ thickFrame: false, roundedCorners: false, ...(role === "widgets" ? { type: "toolbar", focusable: false } : {}) }),
   attach,
   check,
-  music: new Smtc(),
+  music: new Smtc({ WIDGET_STUDIO_EXE: process.execPath, WIDGET_STUDIO_ARGS: app.isPackaged ? "--hidden" : `"${app.getAppPath()}" --hidden` }),
   captureAudio: captureLoopback,
   net: () => new Promise((resolve) => execFile("netstat", ["-e"], { windowsHide: true }, (e, out) => resolve(netstatBytes(e ? "" : out)))),
   memory: async () => ({ total: os.totalmem(), used: os.totalmem() - os.freemem() }),
